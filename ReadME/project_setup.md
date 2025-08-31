@@ -53,7 +53,11 @@ pip install -r requirements.txt
 cd aibackend
 poetry install
 ```
----
+
+### To start a project run command
+```aiignore
+poetry run uvicorn aibackend.main:app --reload
+```
 
 
 ## ✅ You're All Set!
