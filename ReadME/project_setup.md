@@ -64,7 +64,7 @@ You should now be able to access the application at `http://127.0.0.1:8000/` ğŸš
 
 ### Run Test case
 ```bash
-poetry run --directory aibackend pytest -s -vv 
+poetry run --directory aibackend pytest -s -vv
 ```
 
 ## ğŸ¤ Contributing
