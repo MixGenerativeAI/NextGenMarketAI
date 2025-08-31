@@ -33,7 +33,7 @@ jobs:
 
       - name: Install Dependencies
         run: |
-          cd backend
+          cd aibackend
           sudo apt-get update
           poetry install
 
