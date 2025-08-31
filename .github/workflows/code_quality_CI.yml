@@ -13,7 +13,7 @@ concurrency:
 
 jobs:
   backend-code-quality:
-    name: Code Quality Checks
+    name: Lint and Test
     runs-on: ubuntu-latest
 
     steps:
