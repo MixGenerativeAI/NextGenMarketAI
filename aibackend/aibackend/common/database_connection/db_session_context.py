@@ -11,6 +11,7 @@ Classes:
 Dependencies:
     - sqlalchemy.orm.Session: Required for database session interaction.
 """
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 
@@ -24,6 +25,7 @@ class DBSessionContext:
     :ivar db: Database session object used for interacting with the database.
     :type db: Session
     """
+
     def __init__(self, db: Session):
         """
         Initialize the instance with a database session.
@@ -39,15 +41,11 @@ class DBSessionContext:
     def __enter__(self):
         return self.db
 
-    def handle_commit(self, exc_type):
-        if exc_type:
+    def handle_commit(self):
+        try:
+            self.db.commit()
+        except Exception as e:
             self.db.rollback()
-        else:
-            try:
-                self.db.commit()
-            except Exception:
-                self.db.rollback()
-                raise
-            finally:
-                self.db.close()
-        return False
+            raise
+        finally:
+            self.db.close()

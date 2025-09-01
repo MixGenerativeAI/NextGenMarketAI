@@ -12,6 +12,7 @@ class LoggingLevelEnum(str, Enum):
     The values of the enumeration correspond to commonly used logging levels.
 
     """
+
     DEBUG = "DEBUG"
     INFO = "INFO"
     WARNING = "WARNING"
