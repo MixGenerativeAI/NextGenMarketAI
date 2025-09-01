@@ -34,7 +34,8 @@ class BaseLogger:
         log_text: Optional[str] = None,
         logger_type: "LoggingLevelEnum" = LoggingLevelEnum.INFO,
         arguments: Optional[dict] = None,
-        state: "LogFunctionStateEnum" = LogFunctionStateEnum.ENTRY,
+        state: Optional["LogFunctionStateEnum"] = None,
+        is_entry: Optional[bool] = None,
     ) -> None:
         """
         Log a message indicating the state of function execution.
@@ -52,11 +53,23 @@ class BaseLogger:
                 Defaults to None.
         :param
             state: Indicates the state of function execution using LogFunctionStateEnum.
-                Defaults to LogFunctionStateEnum.ENTRY.
+                Defaults to LogFunctionStateEnum.ENTRY if neither state nor is_entry is provided.
+        :param
+            is_entry: DEPRECATED. Use 'state' parameter instead. 
+                Indicates whether the log is for function start (True) or completion (False).
         :return:
             None, as the function performs logging without returning any value.
         """
         function_name = inspect.currentframe().f_back.f_code.co_name
+        
+        # Handle backward compatibility with is_entry parameter
+        if state is None:
+            if is_entry is None:
+                # Default to ENTRY if nothing specified
+                state = LogFunctionStateEnum.ENTRY
+            else:
+                # Convert old is_entry boolean to new enum
+                state = LogFunctionStateEnum.ENTRY if is_entry else LogFunctionStateEnum.EXIT
         
         # Map state enum to appropriate message prefix
         state_messages = {
