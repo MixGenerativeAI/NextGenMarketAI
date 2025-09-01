@@ -53,7 +53,28 @@ pip install -r requirements.txt
 cd aibackend
 poetry install
 ```
----
+
+### Run Migrations
+
+Before starting the development server, run the following command to apply database migrations:
+
+```bash
+alembic upgrade head
+```
+
+
+### Note
+
+If you want to create new migrations after changing the models or created new models, run the following command:
+
+```bash
+alembic revision --autogenerate -m "your custom message"
+```
+
+### To start a project run command
+```aiignore
+poetry run uvicorn aibackend.main:app --reload
+```
 
 
 ## ✅ You're All Set!
