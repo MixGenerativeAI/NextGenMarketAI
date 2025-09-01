@@ -1,1 +1,2 @@
+from .log_function_state_enum import LogFunctionStateEnum
 from .logging_level_enum import LoggingLevelEnum

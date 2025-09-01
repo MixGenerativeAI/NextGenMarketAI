@@ -4,7 +4,7 @@ from typing import Optional
 
 import structlog
 
-from ..enums import LoggingLevelEnum
+from ..enums import LogFunctionStateEnum, LoggingLevelEnum
 
 
 class BaseLogger:
@@ -34,14 +34,14 @@ class BaseLogger:
         log_text: Optional[str] = None,
         logger_type: "LoggingLevelEnum" = LoggingLevelEnum.INFO,
         arguments: Optional[dict] = None,
-        is_entry: bool = True,
+        state: "LogFunctionStateEnum" = LogFunctionStateEnum.ENTRY,
     ) -> None:
         """
         Log a message indicating the state of function execution.
 
         Logs a message that includes the name of the calling function, a custom log text (if provided),
-        function state (executing or executed), and any additional arguments. The logged message is
-        categorized by the specified logging level.
+        function state (entry, exit, in_processing, or error), and any additional arguments. The logged 
+        message is categorized by the specified logging level.
 
         :param
             log_text: Optional custom log message to append to the log.
@@ -51,14 +51,23 @@ class BaseLogger:
             arguments: Optional dictionary of additional context or arguments to log.
                 Defaults to None.
         :param
-            is_entry: Indicates whether the log is for function start (True) or
-                function completion (False). Defaults to True.
+            state: Indicates the state of function execution using LogFunctionStateEnum.
+                Defaults to LogFunctionStateEnum.ENTRY.
         :return:
             None, as the function performs logging without returning any value.
         """
         function_name = inspect.currentframe().f_back.f_code.co_name
-        state = "Executing" if is_entry else "Executed"
-        message = f"__{state} function__: {function_name}"
+        
+        # Map state enum to appropriate message prefix
+        state_messages = {
+            LogFunctionStateEnum.ENTRY: "Executing",
+            LogFunctionStateEnum.EXIT: "Executed",
+            LogFunctionStateEnum.IN_PROCESSING: "Processing",
+            LogFunctionStateEnum.ERROR: "Error in"
+        }
+        
+        state_prefix = state_messages.get(state, "Executing")
+        message = f"__{state_prefix} function__: {function_name}"
         if log_text:
             message += f" : {log_text}."
         return self._log(logger_type.value.lower(), message, arguments)

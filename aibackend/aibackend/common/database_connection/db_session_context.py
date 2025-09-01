@@ -1,7 +1,7 @@
 """Manage database sessions and transactions with context management."""
 from typing import TYPE_CHECKING
 
-from common.enums import LoggingLevelEnum
+from common.enums import LogFunctionStateEnum, LoggingLevelEnum
 from common.logger import BaseLogger
 from settings import DatabaseSessionManager
 
@@ -58,7 +58,7 @@ class DBSessionContext:
         self.logger.log_function(
             log_text="Executing commit operation",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         try:
             self.db.commit()

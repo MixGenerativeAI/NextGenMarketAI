@@ -2,7 +2,7 @@
 import uuid
 from typing import Any, Dict, Generic, List, Optional, Tuple, Type, TypeVar
 
-from common.enums import LoggingLevelEnum
+from common.enums import LogFunctionStateEnum, LoggingLevelEnum
 from common.logger import BaseLogger
 from sqlalchemy import update
 from sqlalchemy.orm import joinedload, selectinload
@@ -64,7 +64,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Creating new instance of {self.model.__name__} with data: {data}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         instance = self.model(**data)
 
@@ -78,7 +78,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Created instance of {self.model.__name__} with id: {instance.id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return instance
 
@@ -105,7 +105,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Retrieving instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         queryset = self.db.query(self.model)
         if select_related_fields:
@@ -131,14 +131,14 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Retrieving instances of {self.model.__name__} with filters: {filters}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         queryset = self.db.query(self.model).filter_by(**filters)
         results = queryset.all()
         self.logger.log_function(
             log_text=f"Retrieved {len(results)} {self.model.__name__} instances.",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return results
 
@@ -181,7 +181,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Updating instance of {self.model.__name__} with ID {obj_id} using data: {data}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         instance = self.get_by_id(obj_id)
         if not instance:
@@ -195,7 +195,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
                 self.logger.log_function(
                     log_text=f"Skipping invalid field {key} for {self.model.__name__}",
                     logger_type=LoggingLevelEnum.WARNING,
-                    is_entry=False,
+                    state=LogFunctionStateEnum.EXIT,
                 )
         if hasattr(instance, "last_updated_by") and updated_by:
             instance.last_updated_by = updated_by
@@ -205,7 +205,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Updated instance of {self.model.__name__} with ID {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return instance
 
@@ -228,7 +228,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Updating instance of {self.model.__name__} matching filters: {filters} with data: {update_data}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         stmt = (
             update(self.model)
@@ -243,7 +243,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Updated {updated_count} {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return updated_count
 
@@ -269,7 +269,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Updating or creating instance of {self.model.__name__} with data: {data} and default data: {defaults}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         instance = self.db.query(self.model).filter_by(**data).first()
         created = False
@@ -292,7 +292,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
                 f"with data: {data} and default data: {defaults}"
             ),
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return instance, created
 
@@ -312,14 +312,14 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Deleting instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         instance = self.db.query(self.model).filter(self.model.id == obj_id).first()
         if not instance:
             self.logger.log_function(
                 log_text=f"No instance found of {self.model.__name__} with ID: {obj_id}",
                 logger_type=LoggingLevelEnum.DEBUG,
-                is_entry=False,
+                state=LogFunctionStateEnum.EXIT,
             )
             return False
         self.db.delete(instance)
@@ -327,7 +327,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             log_text=f"Deleted instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return True
 
@@ -353,7 +353,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
             self.logger.log_function(
                 f"Retrieved existing {self.model.__name__} instance with ID: {instance.id}",
                 logger_type=LoggingLevelEnum.DEBUG,
-                is_entry=True,
+                state=LogFunctionStateEnum.ENTRY,
             )
             return instance, False
 
@@ -365,7 +365,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             f"Created new {self.model.__name__} instance with ID: {instance.id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return instance, True
 
@@ -383,14 +383,14 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             f"Bulk creating {len(instances)} {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         self.db.add_all(instances)
         self.handle_commit()
         self.logger.log_function(
             f"Bulk created {len(instances)} {self.model.__name__} instances successfully",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
 
     def bulk_update(self, instances: List[T], fields: List[str]) -> None:
@@ -409,7 +409,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             f"Bulk updating {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         mappings = []
         for instance in instances:
@@ -426,5 +426,5 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.logger.log_function(
             f"Successfully bulk updated {len(mappings)} {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.INFO,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
