@@ -1,4 +1,5 @@
 """Define the structure and behavior of a base model using SQLModel."""
+
 from typing import Optional
 
 from fastapi_babel import lazy_gettext as _

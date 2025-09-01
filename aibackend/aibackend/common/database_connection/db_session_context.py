@@ -1,4 +1,5 @@
 """Manage database sessions and transactions with context management."""
+
 from typing import TYPE_CHECKING
 
 from common.enums import LoggingLevelEnum

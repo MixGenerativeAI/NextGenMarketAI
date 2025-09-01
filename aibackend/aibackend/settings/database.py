@@ -6,6 +6,7 @@ and manage database sessions using SQLAlchemy and SQLModel. It defines constants
 the database file location, the database URL, and initializes the database engine
 and session maker.
 """
+
 from pathlib import Path
 
 from sqlalchemy.orm import Session, sessionmaker

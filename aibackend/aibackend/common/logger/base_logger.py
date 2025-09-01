@@ -1,4 +1,5 @@
 """This module proides a base logger class for logging functionality in the application."""
+
 import inspect
 from typing import Optional
 
@@ -41,7 +42,7 @@ class BaseLogger:
         Log a message indicating the state of function execution.
 
         Logs a message that includes the name of the calling function, a custom log text (if provided),
-        function state (entry, exit, in_processing, or error), and any additional arguments. The logged 
+        function state (entry, exit, in_processing, or error), and any additional arguments. The logged
         message is categorized by the specified logging level.
 
         :param
@@ -55,13 +56,13 @@ class BaseLogger:
             state: Indicates the state of function execution using LogFunctionStateEnum.
                 Defaults to LogFunctionStateEnum.ENTRY if neither state nor is_entry is provided.
         :param
-            is_entry: DEPRECATED. Use 'state' parameter instead. 
+            is_entry: DEPRECATED. Use 'state' parameter instead.
                 Indicates whether the log is for function start (True) or completion (False).
         :return:
             None, as the function performs logging without returning any value.
         """
         function_name = inspect.currentframe().f_back.f_code.co_name
-        
+
         # Handle backward compatibility with is_entry parameter
         if state is None:
             if is_entry is None:
@@ -69,16 +70,20 @@ class BaseLogger:
                 state = LogFunctionStateEnum.ENTRY
             else:
                 # Convert old is_entry boolean to new enum
-                state = LogFunctionStateEnum.ENTRY if is_entry else LogFunctionStateEnum.EXIT
-        
+                state = (
+                    LogFunctionStateEnum.ENTRY
+                    if is_entry
+                    else LogFunctionStateEnum.EXIT
+                )
+
         # Map state enum to appropriate message prefix
         state_messages = {
             LogFunctionStateEnum.ENTRY: "Executing",
             LogFunctionStateEnum.EXIT: "Executed",
             LogFunctionStateEnum.IN_PROCESSING: "Processing",
-            LogFunctionStateEnum.ERROR: "Error in"
+            LogFunctionStateEnum.ERROR: "Error in",
         }
-        
+
         state_prefix = state_messages.get(state, "Executing")
         message = f"__{state_prefix} function__: {function_name}"
         if log_text:

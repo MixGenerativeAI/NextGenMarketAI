@@ -1,4 +1,5 @@
 """Facilitate managing the lifecycle of database sessions."""
+
 from typing import TYPE_CHECKING, Any, Optional
 
 from .database import SessionLocal

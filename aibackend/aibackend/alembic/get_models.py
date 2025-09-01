@@ -8,6 +8,7 @@ recognize the database schema.
 :return: The BaseModel class needed for Alembic migrations.
 :rtype: BaseModel
 """
+
 from typing import TYPE_CHECKING
 
 from aibackend.common.models import BaseModel

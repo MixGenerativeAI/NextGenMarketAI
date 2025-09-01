@@ -5,6 +5,7 @@ This module sets up the environment for database migrations by configuring the A
 importing the project models, and defining migration strategies for both offline and online modes.
 It utilizes SQLModel for metadata management and supports logging configuration via an .ini file.
 """
+
 import sys
 from logging.config import fileConfig
 from pathlib import Path

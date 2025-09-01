@@ -1,4 +1,5 @@
 """This module defines the `BaseRepository` for managing common CRUD operations."""
+
 import uuid
 from typing import Any, Dict, Generic, List, Optional, Tuple, Type, TypeVar
 
