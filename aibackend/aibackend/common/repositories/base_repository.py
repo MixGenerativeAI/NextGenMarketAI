@@ -7,7 +7,7 @@ from common.logger import BaseLogger
 from sqlalchemy import update
 from sqlalchemy.orm import joinedload, selectinload
 
-from aibackend.common.database_connection import DBSessionContext
+from aibackend.settings import DBSessionContext
 
 T = TypeVar("T")
 
