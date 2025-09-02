@@ -3,7 +3,8 @@ from typing import TYPE_CHECKING
 
 from common.enums import LoggingLevelEnum
 from common.logger import BaseLogger
-from settings import DatabaseSessionManager
+
+from .database_session_manager import DatabaseSessionManager
 
 if TYPE_CHECKING:
     from sqlalchemy.orm import Session
