@@ -8,13 +8,14 @@ supported databases, making it suitable for scenarios requiring non-standardized
 from typing import Any, Dict, Optional
 
 from fastapi_babel import lazy_gettext as _
+from sqlalchemy import Column
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlmodel import Field
 
-from .abstract_base import AbstractBase
+from .abstract_base_model import AbstractBaseModel
 
 
-class JSONDataModel(AbstractBase):
+class JSONDataModel(AbstractBaseModel):
     """
     Represent a data model with additional JSON data support.
 
@@ -25,10 +26,7 @@ class JSONDataModel(AbstractBase):
     """
 
     json_data: Optional[Dict[str, Any]] = Field(
-        sa_column=Field(
-            sa_column_kwargs={"nullable": True, "default": dict},
-            sa_column=JSONB,
-        ),
+        sa_column=Column(JSONB, nullable=True, default=dict),
         default_factory=dict,
-        description=_("Additional JSON data for flexible schema support."),
+        description=_("Additional JSON data for data support."),
     )

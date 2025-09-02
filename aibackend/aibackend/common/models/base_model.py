@@ -4,10 +4,10 @@ from uuid import UUID, uuid4
 from fastapi_babel import lazy_gettext as _
 from sqlmodel import Field
 
-from .abstract_base import AbstractBase
+from .abstract_base_model import AbstractBaseModel
 
 
-class BaseModel(AbstractBase):
+class BaseModel(AbstractBaseModel):
     """
     Represent the base model for database entities.
 

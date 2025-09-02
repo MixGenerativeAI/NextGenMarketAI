@@ -8,7 +8,7 @@ class to inherit common properties and behaviors defined here.
 from sqlmodel import SQLModel
 
 
-class AbstractBase(SQLModel):
+class AbstractBaseModel(SQLModel):
     """
     Provide an abstract base class for models using SQLModel.
 
