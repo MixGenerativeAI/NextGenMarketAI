@@ -1,1 +1,1 @@
-from .base_mdoel import BaseModel
+from .base_model import BaseModel
