@@ -20,18 +20,18 @@ Follow these steps to get the project running locally:
 
 Open your terminal or command prompt and run:
 
-```bash
+```aiignore
 # Create virtual environment
 python3.10 -m venv venv
 ````
 
-```bash
+```aiignore
 # Activate virtual environment
 # Windows:
 venv\Scripts\activate
 ```
 
-```bash
+```aiignore
 # macOS/Linux:
 source venv/bin/activate
 ```
@@ -42,14 +42,14 @@ source venv/bin/activate
 
 Use the official installation method and then install the specific version:
 
-```bash
+```aiignore
 pip install -r requirements.txt
 ```
 
 ### Navigate inside Directory and Install Dependencies
 
 
-```bash
+```aiignore
 cd aibackend
 poetry install
 ```
@@ -58,7 +58,10 @@ poetry install
 
 Before starting the development server, run the following command to apply database migrations:
 
-```bash
+```aiignore
+cd NextGenMarketAI\aibackend\aibackend>
+```
+```aiignore
 alembic upgrade head
 ```
 
@@ -67,7 +70,10 @@ alembic upgrade head
 
 If you want to create new migrations after changing the models or created new models, run the following command:
 
-```bash
+```aiignore
+cd NextGenMarketAI\aibackend\aibackend>
+```
+```aiignore
 alembic revision --autogenerate -m "your custom message"
 ```
 
@@ -84,7 +90,7 @@ You should now be able to access the application at `http://127.0.0.1:8000/` ðŸš
 ---
 
 ### Run Test case
-```bash
+```aiignore
 poetry run --directory aibackend pytest -s -vv
 ```
 
