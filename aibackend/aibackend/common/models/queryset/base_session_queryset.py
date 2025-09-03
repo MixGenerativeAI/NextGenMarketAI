@@ -41,7 +41,7 @@ class BaseSessionQuerySet(Session):
         if not erase:
             for attr, value in self._soft_delete_handler.get_delete_payload().items():
                 setattr(instance, attr, value)
-            self.add(instance)
+                self.add(instance)
         else:
             super().delete(instance)
 

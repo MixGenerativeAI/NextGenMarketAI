@@ -22,7 +22,7 @@ class SoftDeleteHandler:
 
         :return: A dictionary with deletion status and timestamp.
         """
-        return {"is_deleted": True, "deleted_at": datetime.datetime.utcnow()}
+        return {"is_deleted": True, "deleted_at": datetime.utcnow()}
 
     def get_rollback_payload(self) -> Dict[str, bool | None]:
         """

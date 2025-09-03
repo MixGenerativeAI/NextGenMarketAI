@@ -298,6 +298,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         )
         instance = self.get_by_id(obj_id)
         self.db.delete(instance)
+        self.handle_commit(instance)
         self.logger.log_function(
             log_text=f"Deleted instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
