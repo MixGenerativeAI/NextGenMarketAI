@@ -1,9 +1,10 @@
 """Extend Session to add customized query and delete functionality."""
-import datetime
 from typing import Any, Dict, Optional
 
 from sqlalchemy.exc import NoResultFound
 from sqlalchemy.orm import Session
+
+from ..utils import SoftDeleteHandler
 
 
 class BaseSessionQuerySet(Session):
@@ -15,19 +16,34 @@ class BaseSessionQuerySet(Session):
     query methods to account for the delete status of objects.
     """
 
-    def delete(self, instance: Any) -> None:
+    def __init__(self, *args: Any, **kwargs: Any) -> None:
         """
-        Mark an instance as deleted.
+        Initialize the class and configure the soft delete handler.
 
-        This method sets the `is_deleted` flag of the provided instance to True and assigns the current UTC
-        datetime to its `deleted_at` attribute. The instance is then added to the session, and the session is
-        flushed and expired for the instance.
+        This constructor initializes the class and sets up the soft delete handler for managing deletion
+        operations in a controlled manner.
 
-        :param instance: The instance to be marked as deleted.
+        :param args: Positional arguments are passed to the parent class initializer.
+        :param kwargs: Keyword arguments are passed to the parent class initializer.
         """
-        instance.is_deleted = True
-        instance.deleted_at = datetime.datetime.utcnow()
-        self.add(instance)
+        super().__init__(*args, **kwargs)
+        self._soft_delete_handler = SoftDeleteHandler()
+
+    def delete(self, instance: Any, erase: bool = False) -> None:
+        """
+        Delete an instance or mark it as deleted.
+
+        :param instance: The instance to delete or mark as deleted.
+        :param erase: Flag indicating whether to permanently erase the instance (True) or just mark it as
+            deleted (False). Defaults to False.
+        :return: None
+        """
+        if not erase:
+            for attr, value in self._soft_delete_handler.get_delete_payload().items():
+                setattr(instance, attr, value)
+            self.add(instance)
+        else:
+            super().delete(instance)
 
     def get(self, entity: object, ident: Any) -> Optional[Any]:
         """
@@ -61,3 +77,13 @@ class BaseSessionQuerySet(Session):
         """
         kwargs.update({"is_deleted": False})
         return super().query(entity).filter_by(**kwargs)
+
+    def restore(self, instance: Any) -> None:
+        """
+        Restore a given instance to its previous state.
+
+        :param instance: The instance to be restored.
+        """
+        for attr, value in self._soft_delete_handler.get_rollback_payload().items():
+            setattr(instance, attr, value)
+        self.add(instance)
