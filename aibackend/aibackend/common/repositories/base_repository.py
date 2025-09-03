@@ -5,7 +5,6 @@ from typing import Any, Dict, Generic, List, Optional, Tuple, Type, TypeVar
 from common.enums import LoggingLevelEnum
 from common.logger import BaseLogger
 from sqlalchemy import update
-from sqlalchemy.orm import joinedload, selectinload
 
 from aibackend.settings import DBSessionContext
 
@@ -72,8 +71,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
             instance.created_by = created_by
 
         self.db.add(instance)
-        self.handle_commit()
-        self.db.refresh(instance)
+        self.handle_commit(instance)
 
         self.logger.log_function(
             log_text=f"Created instance of {self.model.__name__} with id: {instance.id}",
@@ -85,20 +83,14 @@ class BaseRepository(DBSessionContext, Generic[T]):
     def get_by_id(
         self,
         obj_id: uuid.UUID | str,
-        select_related_fields: Optional[List[str]] = None,
-        prefetch_related_fields: Optional[List[str]] = None,
     ) -> Optional[T]:
         """
         Retrieve an instance of the specified model by its ID.
 
-        This method fetches an instance of the model associated with given `obj_id` from the database. It allows
-        specifying fields for select-related and prefetch-related loading to optimize query performance by
-        eagerly loading related data.
+        This method fetches an instance of the model associated with given `obj_id` from the database.
 
         :param
             obj_id: The unique identifier (UUID or string representation) of the instance to retrieve.
-            select_related_fields: A list of related fields to load using joined-load strategy (optional).
-            prefetch_related_fields: A list of related fields to load using select-in load strategy (optional).
         :return:
             The instance of the model associated with the given `obj_id`, or None if no instance is found.
         """
@@ -107,14 +99,8 @@ class BaseRepository(DBSessionContext, Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        queryset = self.db.query(self.model)
-        if select_related_fields:
-            for field in select_related_fields:
-                queryset = queryset.options(joinedload(field))
-        if prefetch_related_fields:
-            for field in prefetch_related_fields:
-                queryset = queryset.options(selectinload(field))
-        return queryset.filter(self.model.id == obj_id).first()
+        instance = self.db.get(self.model, obj_id)
+        return instance
 
     def get_all(self, filters: Dict[str, Any]) -> List[T]:
         """
@@ -133,14 +119,13 @@ class BaseRepository(DBSessionContext, Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        queryset = self.db.query(self.model).filter_by(**filters)
-        results = queryset.all()
+        queryset = self.db.filter_by(self.model, **filters).all()
         self.logger.log_function(
-            log_text=f"Retrieved {len(results)} {self.model.__name__} instances.",
+            log_text=f"Retrieved {len(queryset)} {self.model.__name__} instances.",
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=False,
         )
-        return results
+        return queryset
 
     def exists(self, filters: Dict[str, Any]) -> bool:
         """
@@ -154,7 +139,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
             filters: A dictionary of filter criteria used to query the database.
         :return: True if the record exists, otherwise False.
         """
-        return self.db.query(self.model).filter_by(**filters).first() is not None
+        return self.db.filter_by(self.model, **filters).first() is not None
 
     def update(
         self,
@@ -200,8 +185,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         if hasattr(instance, "last_updated_by") and updated_by:
             instance.last_updated_by = updated_by
         self.db.add(instance)
-        self.handle_commit()
-        self.db.refresh(instance)
+        self.handle_commit(instance)
         self.logger.log_function(
             log_text=f"Updated instance of {self.model.__name__} with ID {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
@@ -239,7 +223,6 @@ class BaseRepository(DBSessionContext, Generic[T]):
         )
         result = self.db.execute(stmt)
         updated_count = result.rowcount
-        self.handle_commit()
         self.logger.log_function(
             log_text=f"Updated {updated_count} {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
@@ -271,7 +254,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        instance = self.db.query(self.model).filter_by(**data).first()
+        instance = self.db.filter_by(self.model, **data).first()
         created = False
 
         if instance:
@@ -284,8 +267,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
             created = True
 
         self.db.add(instance)
-        self.handle_commit()
-        self.db.refresh(instance)
+        self.handle_commit(instance)
         self.logger.log_function(
             log_text=(
                 f"{'Created' if created else 'Updated'} {self.model.__name__} instance"
@@ -314,16 +296,8 @@ class BaseRepository(DBSessionContext, Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        instance = self.db.query(self.model).filter(self.model.id == obj_id).first()
-        if not instance:
-            self.logger.log_function(
-                log_text=f"No instance found of {self.model.__name__} with ID: {obj_id}",
-                logger_type=LoggingLevelEnum.DEBUG,
-                is_entry=False,
-            )
-            return False
+        instance = self.get_by_id(obj_id)
         self.db.delete(instance)
-        self.handle_commit()
         self.logger.log_function(
             log_text=f"Deleted instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
@@ -348,7 +322,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         :return:
         A tuple containing the instance of the model and a boolean indicating if a new instance was created.
         """
-        instance = self.db.query(self.model).filter_by(**lookup).first()
+        instance = self.db.filter_by(self.model, **lookup).first()
         if instance:
             self.logger.log_function(
                 f"Retrieved existing {self.model.__name__} instance with ID: {instance.id}",
@@ -359,8 +333,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
 
         instance = self.model(**{**lookup, **data})
         self.db.add(instance)
-        self.handle_commit()
-        self.db.refresh(instance)
+        self.handle_commit(instance)
 
         self.logger.log_function(
             f"Created new {self.model.__name__} instance with ID: {instance.id}",
@@ -386,7 +359,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
             is_entry=True,
         )
         self.db.add_all(instances)
-        self.handle_commit()
+        self.handle_commit(instances)
         self.logger.log_function(
             f"Bulk created {len(instances)} {self.model.__name__} instances successfully",
             logger_type=LoggingLevelEnum.DEBUG,
