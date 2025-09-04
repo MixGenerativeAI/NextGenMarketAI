@@ -1,0 +1,23 @@
+"""This module defines the base user model with common attributes and behaviors."""
+from fastapi_babel import lazy_gettext as _
+from sqlmodel import Field
+
+from .base_model import BaseModel
+from .soft_delete_model import SoftDeleteModel
+from .timestamp_model import TimestampModel
+
+
+class BaseUser(BaseModel, TimestampModel, SoftDeleteModel):
+    """
+    Base model for users.
+
+    This model defines the common attributes and behaviors for users in the application.
+    """
+
+    email: str = Field(
+        unique=True,
+        nullable=False,
+        description=_("The email address of the user."),
+    )
+    password: str = Field(nullable=False, description=_("The password of the user."))
+    is_active: bool = Field(default=True, description=_("The user is active."))

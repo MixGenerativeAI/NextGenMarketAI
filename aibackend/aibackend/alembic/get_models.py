@@ -10,7 +10,7 @@ recognize the database schema.
 """
 from typing import TYPE_CHECKING
 
-from aibackend.common.models import BaseModel
+from aibackend.administrator.models import AppUser
 
 if TYPE_CHECKING:
     from sqlmodel import SQLModel
@@ -26,4 +26,4 @@ def import_models_for_alembic() -> "SQLModel":
     :return: The base SQLModel class for Alembic to use for migrations.
     :rtype: SQLModel
     """
-    return BaseModel
+    return AppUser
