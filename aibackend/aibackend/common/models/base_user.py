@@ -2,12 +2,13 @@
 from fastapi_babel import lazy_gettext as _
 from sqlmodel import Field
 
+from .abstract_base_model import AbstractBaseModel
 from .base_model import BaseModel
 from .soft_delete_model import SoftDeleteModel
 from .timestamp_model import TimestampModel
 
 
-class BaseUser(BaseModel, TimestampModel, SoftDeleteModel):
+class BaseUser(BaseModel, TimestampModel, SoftDeleteModel, AbstractBaseModel):
     """
     Base model for users.
 

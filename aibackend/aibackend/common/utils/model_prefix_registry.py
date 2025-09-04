@@ -59,5 +59,10 @@ class ModelPrefixRegistry:
             The fully qualified table name as a string.
         """
         parts = module_name.split(".")
-        app_name = parts[1] if len(parts) > 1 else parts[0]
+
+        if "models" in parts:
+            app_index = parts.index("models") - 1
+            app_name = parts[app_index]
+        else:
+            app_name = parts[-2]
         return cls.get_tablename(app_name, model_name)
