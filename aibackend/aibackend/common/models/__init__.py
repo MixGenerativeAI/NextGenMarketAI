@@ -1,3 +1,4 @@
+from .base_char_lengths import BaseCharLengths
 from .base_model import BaseModel
 from .base_user import BaseUser
 from .json_data_model import JSONDataModel

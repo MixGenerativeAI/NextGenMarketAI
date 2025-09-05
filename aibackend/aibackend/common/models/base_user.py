@@ -1,5 +1,6 @@
 """This module defines the base user model with common attributes and behaviors."""
 from fastapi_babel import lazy_gettext as _
+from pydantic import EmailStr
 from sqlmodel import Field
 
 from .abstract_base_model import AbstractBaseModel
@@ -16,7 +17,7 @@ class BaseUser(BaseModel, TimestampModel, SoftDeleteModel, AbstractBaseModel):
     This model defines the common attributes and behaviors for users in the application.
     """
 
-    email: str = Field(
+    email: EmailStr = Field(
         unique=True,
         nullable=False,
         max_length=BaseCharLengths.CHAR_LEN_50,
