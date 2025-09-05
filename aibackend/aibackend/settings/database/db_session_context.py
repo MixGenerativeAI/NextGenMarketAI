@@ -33,7 +33,8 @@ class DBSessionContext:
         logger : BaseLogger
             Logger instance configured for the object.
         """
-        self.db: "Session" = DatabaseSessionManager().session
+        self.database_manager = DatabaseSessionManager()
+        self.db: "Session" = self.database_manager.get_session()
         self.logger = BaseLogger(instance=self)
 
     def __enter__(self) -> "Session":
@@ -67,6 +68,12 @@ class DBSessionContext:
             self.db.flush()
             self.db.expire(instance)
             self.db.refresh(instance)
+            self.db.invalidate()
+            self.logger.log_function(
+                log_text="database operation",
+                logger_type=LoggingLevelEnum.DEBUG,
+                is_entry=False,
+            )
         except Exception:
             self.db.rollback()
             raise

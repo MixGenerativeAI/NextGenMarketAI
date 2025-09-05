@@ -1,10 +1,4 @@
-"""
-Configure and execute database migrations using Alembic.
-
-This module sets up the environment for database migrations by configuring the Alembic context,
-importing the project models, and defining migration strategies for both offline and online modes.
-It utilizes SQLModel for metadata management and supports logging configuration via an .ini file.
-"""
+"""Configure and execute database migrations using Alembic."""
 import sys
 from logging.config import fileConfig
 from pathlib import Path
@@ -13,32 +7,17 @@ from alembic import context
 from sqlalchemy import engine_from_config, pool
 from sqlmodel import SQLModel
 
-from aibackend.alembic.get_models import import_models_for_alembic
+import aibackend.administrator.models  # noqa: F401
 
-# Add project root to path
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(PROJECT_ROOT))
-import_models_for_alembic()
-# this is the Alembic Config object, which provides
-# access to the values within the .ini file in use.
+
 config = context.config
 
-# Interpret the config file for Python logging.
-# This line sets up loggers basically.
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
 
-# add your model's MetaData object here
-# for 'autogenerate' support
-# from myapp import mymodel
-# target_metadata = mymodel.Base.metadata
 target_metadata = SQLModel.metadata
-
-
-# other values from the config, defined by the needs of env.py,
-# can be acquired:
-# my_important_option = config.get_main_option("my_important_option")
-# ... etc.
 
 
 def run_migrations_offline() -> None:

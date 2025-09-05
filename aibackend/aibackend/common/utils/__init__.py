@@ -1,0 +1,1 @@
+from .model_prefix_registry import ModelPrefixRegistry
