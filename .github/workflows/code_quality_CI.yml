@@ -43,5 +43,5 @@ jobs:
 
       - name: Run Test
         run: |
-          cd aibackend
-          poetry run --directory aibackend pytest -s -vv
+          cd aibackend/aibackend
+          poetry run pytest -s -vv
