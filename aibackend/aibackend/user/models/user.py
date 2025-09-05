@@ -1,9 +1,16 @@
 """This module contains the User model for the application."""
+from typing import TYPE_CHECKING, List
+
 from common.models import BaseCharLengths, BaseUser
 from common.utils import ModelPrefixRegistry
 from fastapi_babel import lazy_gettext as _
-from sqlmodel import Field
+from sqlmodel import Field, Relationship
 from user.enums import Gender, UserType
+
+if TYPE_CHECKING:
+    from business.models import BusinessDetails
+
+    from .user_address import UserAddress
 
 
 class User(BaseUser, table=True):
@@ -30,3 +37,5 @@ class User(BaseUser, table=True):
         default=UserType.CONSUMER,
         description=_("The type of the user."),
     )
+    user_address: List["UserAddress"] = Relationship(back_populates="user")
+    business_details: List["BusinessDetails"] = Relationship(back_populates="user")
