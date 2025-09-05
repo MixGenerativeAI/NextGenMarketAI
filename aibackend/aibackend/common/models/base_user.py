@@ -3,6 +3,7 @@ from fastapi_babel import lazy_gettext as _
 from sqlmodel import Field
 
 from .abstract_base_model import AbstractBaseModel
+from .base_char_lengths import BaseCharLengths
 from .base_model import BaseModel
 from .soft_delete_model import SoftDeleteModel
 from .timestamp_model import TimestampModel
@@ -18,6 +19,7 @@ class BaseUser(BaseModel, TimestampModel, SoftDeleteModel, AbstractBaseModel):
     email: str = Field(
         unique=True,
         nullable=False,
+        max_length=BaseCharLengths.CHAR_LEN_50,
         description=_("The email address of the user."),
     )
     password: str = Field(nullable=False, description=_("The password of the user."))
