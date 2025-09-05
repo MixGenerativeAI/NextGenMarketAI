@@ -1,5 +1,6 @@
 """This module defines the BusinessDetails model, which represents business details associated with a user if the user type is Business."""
 from typing import TYPE_CHECKING, List
+from uuid import UUID
 
 from common.models import BaseCharLengths, BaseModel, SoftDeleteModel, TimestampModel
 from common.utils import ModelPrefixRegistry
@@ -24,6 +25,12 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, table=True):
         max_length=BaseCharLengths.CHAR_LEN_50,
         nullable=False,
         description=_("Business name."),
+    )
+    user_id: UUID = Field(
+        foreign_key=ModelPrefixRegistry.resolve("aibackend.user.models.user", "user")
+        + ".id",
+        nullable=False,
+        description=_("User ID who owns this business."),
     )
     user: "User" = Relationship(back_populates="business_details")
     business_address: List["BusinessAddress"] = Relationship(
