@@ -6,7 +6,7 @@ import sqlmodel
 from alembic import op
 
 # revision identifiers, used by Alembic.
-revision: str = "d3bc38c9b1bc"
+revision: str = "fd1037b95a67"
 down_revision: Union[str, Sequence[str], None] = None
 branch_labels: Union[str, Sequence[str], None] = None
 depends_on: Union[str, Sequence[str], None] = None
@@ -33,6 +33,26 @@ def upgrade() -> None:
     op.create_index(
         op.f("ix_administrator_appuser_id"),
         "administrator_appuser",
+        ["id"],
+        unique=False,
+    )
+    op.create_table(
+        "business_business_category",
+        sa.Column("created_at", sa.DateTime(), nullable=False),
+        sa.Column("updated_at", sa.DateTime(), nullable=True),
+        sa.Column("is_deleted", sa.Boolean(), nullable=False),
+        sa.Column("deleted_at", sa.DateTime(), nullable=True),
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column(
+            "category_name", sqlmodel.sql.sqltypes.AutoString(length=20), nullable=False
+        ),
+        sa.Column("description", sqlmodel.sql.sqltypes.AutoString(), nullable=True),
+        sa.PrimaryKeyConstraint("id"),
+        comment="Business category for the business/business details.",
+    )
+    op.create_index(
+        op.f("ix_business_business_category_id"),
+        "business_business_category",
         ["id"],
         unique=False,
     )
@@ -64,26 +84,27 @@ def upgrade() -> None:
     )
     op.create_index(op.f("ix_user_user_id"), "user_user", ["id"], unique=False)
     op.create_table(
-        "business_business_details",
+        "business_business_sub_category",
         sa.Column("created_at", sa.DateTime(), nullable=False),
         sa.Column("updated_at", sa.DateTime(), nullable=True),
         sa.Column("is_deleted", sa.Boolean(), nullable=False),
         sa.Column("deleted_at", sa.DateTime(), nullable=True),
         sa.Column("id", sa.Uuid(), nullable=False),
         sa.Column(
-            "business_name", sqlmodel.sql.sqltypes.AutoString(length=50), nullable=False
+            "category_name", sqlmodel.sql.sqltypes.AutoString(length=20), nullable=False
         ),
-        sa.Column("user_id", sa.Uuid(), nullable=False),
+        sa.Column("description", sqlmodel.sql.sqltypes.AutoString(), nullable=True),
+        sa.Column("business_category_id", sa.Uuid(), nullable=False),
         sa.ForeignKeyConstraint(
-            ["user_id"],
-            ["user_user.id"],
+            ["business_category_id"],
+            ["business_business_category.id"],
         ),
         sa.PrimaryKeyConstraint("id"),
-        comment="Business details associated with a user if user type is Business.",
+        comment="Business sub-category for the business/business details.",
     )
     op.create_index(
-        op.f("ix_business_business_details_id"),
-        "business_business_details",
+        op.f("ix_business_business_sub_category_id"),
+        "business_business_sub_category",
         ["id"],
         unique=False,
     )
@@ -143,6 +164,43 @@ def upgrade() -> None:
     op.create_index(
         op.f("ix_user_user_finance_log_id"),
         "user_user_finance_log",
+        ["id"],
+        unique=False,
+    )
+    op.create_table(
+        "business_business_details",
+        sa.Column("created_at", sa.DateTime(), nullable=False),
+        sa.Column("updated_at", sa.DateTime(), nullable=True),
+        sa.Column("is_deleted", sa.Boolean(), nullable=False),
+        sa.Column("deleted_at", sa.DateTime(), nullable=True),
+        sa.Column("id", sa.Uuid(), nullable=False),
+        sa.Column(
+            "business_name", sqlmodel.sql.sqltypes.AutoString(length=50), nullable=False
+        ),
+        sa.Column("user_id", sa.Uuid(), nullable=False),
+        sa.Column("business_category", sa.Uuid(), nullable=False),
+        sa.Column("business_sub_category", sa.Uuid(), nullable=False),
+        sa.Column(
+            "business_url", sqlmodel.sql.sqltypes.AutoString(length=75), nullable=True
+        ),
+        sa.ForeignKeyConstraint(
+            ["business_category"],
+            ["business_business_category.id"],
+        ),
+        sa.ForeignKeyConstraint(
+            ["business_sub_category"],
+            ["business_business_sub_category.id"],
+        ),
+        sa.ForeignKeyConstraint(
+            ["user_id"],
+            ["user_user.id"],
+        ),
+        sa.PrimaryKeyConstraint("id"),
+        comment="Business details associated with a user if user type is Business.",
+    )
+    op.create_index(
+        op.f("ix_business_business_details_id"),
+        "business_business_details",
         ["id"],
         unique=False,
     )
@@ -224,17 +282,27 @@ def downgrade() -> None:
     )
     op.drop_table("business_business_address")
     op.drop_index(
+        op.f("ix_business_business_details_id"), table_name="business_business_details"
+    )
+    op.drop_table("business_business_details")
+    op.drop_index(
         op.f("ix_user_user_finance_log_id"), table_name="user_user_finance_log"
     )
     op.drop_table("user_user_finance_log")
     op.drop_index(op.f("ix_user_user_address_id"), table_name="user_user_address")
     op.drop_table("user_user_address")
     op.drop_index(
-        op.f("ix_business_business_details_id"), table_name="business_business_details"
+        op.f("ix_business_business_sub_category_id"),
+        table_name="business_business_sub_category",
     )
-    op.drop_table("business_business_details")
+    op.drop_table("business_business_sub_category")
     op.drop_index(op.f("ix_user_user_id"), table_name="user_user")
     op.drop_table("user_user")
+    op.drop_index(
+        op.f("ix_business_business_category_id"),
+        table_name="business_business_category",
+    )
+    op.drop_table("business_business_category")
     op.drop_index(
         op.f("ix_administrator_appuser_id"), table_name="administrator_appuser"
     )

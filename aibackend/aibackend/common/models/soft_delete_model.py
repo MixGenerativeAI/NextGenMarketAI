@@ -23,10 +23,8 @@ class SoftDeleteModel(AbstractBaseModel):
     is_deleted: bool = Field(
         default=False,
         description=_("Flag representing whether the object is deleted."),
-        nullable=False,
     )
     deleted_at: Optional[datetime.datetime] = Field(
-        default=None,
         description=_("Timestamp when the object was deleted."),
         nullable=True,
     )
