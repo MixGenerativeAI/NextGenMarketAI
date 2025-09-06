@@ -40,3 +40,14 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, table=True):
     business_finance_log: List["BusinessFinanceLog"] = Relationship(
         back_populates="business_details"
     )
+    business_category: UUID = Field(
+        foreign_key=ModelPrefixRegistry.resolve(__name__, "business_category") + ".id",
+        nullable=False,
+        description=_("Business category associated with this business."),
+    )
+    business_sub_category: UUID = Field(
+        foreign_key=ModelPrefixRegistry.resolve(__name__, "business_sub_category")
+        + ".id",
+        nullable=False,
+        description=_("Business associated with this subcategory."),
+    )
