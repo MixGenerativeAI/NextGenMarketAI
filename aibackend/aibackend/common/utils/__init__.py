@@ -1,2 +1,1 @@
 from .model_module_resolver import ModelModuleResolver
-from .model_prefix_registry import ModelPrefixRegistry
