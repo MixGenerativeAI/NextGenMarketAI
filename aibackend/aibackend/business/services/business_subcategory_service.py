@@ -1,6 +1,6 @@
 """Defines a business subcategory service."""
-from business.repository import BusinessSubcategoryRepository
-from common.services import BaseService
+from aibackend.business.repository import BusinessSubcategoryRepository
+from aibackend.common.services import BaseService
 
 
 class BusinessSubcategoryService(BaseService):

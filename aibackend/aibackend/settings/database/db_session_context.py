@@ -1,8 +1,8 @@
 """Manage database sessions and transactions with context management."""
 from typing import TYPE_CHECKING
 
-from common.enums import LoggingLevelEnum
-from common.logger import BaseLogger
+from aibackend.common.enums import LoggingLevelEnum
+from aibackend.common.logger import BaseLogger
 
 from .database_session_manager import DatabaseSessionManager
 

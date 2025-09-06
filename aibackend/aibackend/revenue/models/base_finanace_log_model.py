@@ -1,10 +1,11 @@
 """This module define BaseFinanceLog."""
 from decimal import Decimal
 
-from common.models import BaseModel, SoftDeleteModel, TimestampModel
 from fastapi_babel import lazy_gettext as _
-from revenue.enums import DurationType, TransactionType
 from sqlmodel import Field
+
+from aibackend.common.models import BaseModel, SoftDeleteModel, TimestampModel
+from aibackend.revenue.enums import DurationType, TransactionType
 
 
 class BaseFinanceLogModel(BaseModel, SoftDeleteModel, TimestampModel):

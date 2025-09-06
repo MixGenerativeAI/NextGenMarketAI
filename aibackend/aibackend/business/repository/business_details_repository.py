@@ -1,6 +1,6 @@
 """This module defines the `BusinessDetailsRepository` class."""
-from business.models import BusinessDetails
-from common.repositories import BaseRepository
+from aibackend.business.models import BusinessDetails
+from aibackend.common.repositories import BaseRepository
 
 
 class BusinessDetailsRepository(BaseRepository):

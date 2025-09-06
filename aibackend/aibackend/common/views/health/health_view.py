@@ -1,7 +1,7 @@
 """Provide health-related functionalities for a service."""
 from typing import Dict
 
-from common.dataclass import BaseAPIResponse
+from aibackend.common.dataclass import BaseAPIResponse
 
 
 class HealthView:

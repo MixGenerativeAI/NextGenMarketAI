@@ -2,10 +2,10 @@
 import uuid
 from typing import Any, Dict, Generic, List, Optional, Tuple, Type, TypeVar
 
-from common.enums import LoggingLevelEnum
-from common.logger import BaseLogger
 from sqlalchemy import update
 
+from aibackend.common.enums import LoggingLevelEnum
+from aibackend.common.logger import BaseLogger
 from aibackend.settings import DBSessionContext
 
 T = TypeVar("T")
