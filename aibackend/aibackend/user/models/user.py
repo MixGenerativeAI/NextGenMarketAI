@@ -1,11 +1,12 @@
 """This module contains the User model for the application."""
 from typing import TYPE_CHECKING, List
 
-from common.models import BaseCharLengths, BaseUser
-from common.utils import ModelPrefixRegistry
 from fastapi_babel import lazy_gettext as _
 from sqlmodel import Field, Relationship
-from user.enums import Gender, UserType
+
+from aibackend.common.models import BaseCharLengths, BaseUser
+from aibackend.common.utils import ModelPrefixRegistry
+from aibackend.user.enums import Gender, UserType
 
 if TYPE_CHECKING:
     from business.models import BusinessDetails

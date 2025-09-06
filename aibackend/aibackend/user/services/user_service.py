@@ -1,6 +1,6 @@
 """This module defines the `UserService` class."""
-from common.services import BaseService
-from user.repository import UserRepository
+from aibackend.common.services import BaseService
+from aibackend.user.repository import UserRepository
 
 
 class UserService(BaseService):

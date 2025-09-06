@@ -39,7 +39,6 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, table=True):
         nullable=False,
         description=_("User ID who owns this business."),
     )
-    user: "User" = Relationship(back_populates="business_details")
     business_address: List["BusinessAddress"] = Relationship(
         back_populates="business_details"
     )
@@ -62,3 +61,4 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, table=True):
         nullable=True,
         description=_("Business website URL."),
     )
+    user: "User" = Relationship(back_populates="business_details")

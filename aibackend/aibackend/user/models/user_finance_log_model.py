@@ -2,10 +2,11 @@
 from typing import TYPE_CHECKING
 from uuid import UUID
 
-from common.utils import ModelPrefixRegistry
 from fastapi_babel import lazy_gettext as _
-from revenue.models import BaseFinanceLogModel
 from sqlmodel import Field, Relationship
+
+from aibackend.common.utils import ModelPrefixRegistry
+from aibackend.revenue.models import BaseFinanceLogModel
 
 if TYPE_CHECKING:
     from .user import User

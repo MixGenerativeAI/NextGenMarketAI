@@ -1,3 +1,3 @@
-from common.utils import ModelPrefixRegistry
+from aibackend.common.utils import ModelPrefixRegistry
 
 ModelPrefixRegistry.register("user", "user")

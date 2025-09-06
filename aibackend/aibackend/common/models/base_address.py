@@ -9,7 +9,7 @@ from .soft_delete_model import SoftDeleteModel
 from .timestamp_model import TimestampModel
 
 
-class BaseAddress(BaseModel, SoftDeleteModel, TimestampModel, table=False):
+class BaseAddress(BaseModel, SoftDeleteModel, TimestampModel):
     """This class represents a base address model that can be extended by other address models."""
 
     city: str = Field(
