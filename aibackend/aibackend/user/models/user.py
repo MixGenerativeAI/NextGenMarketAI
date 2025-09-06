@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from business.models import BusinessDetails
 
     from .user_address import UserAddress
+    from .user_finance_log_model import UserFinanceLog
 
 
 class User(BaseUser, table=True):
@@ -39,3 +40,4 @@ class User(BaseUser, table=True):
     )
     user_address: List["UserAddress"] = Relationship(back_populates="user")
     business_details: List["BusinessDetails"] = Relationship(back_populates="user")
+    user_finance_log: List["UserFinanceLog"] = Relationship(back_populates="user")

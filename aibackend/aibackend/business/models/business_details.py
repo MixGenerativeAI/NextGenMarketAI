@@ -11,6 +11,7 @@ if TYPE_CHECKING:
     from user.models import User
 
     from .business_address import BusinessAddress
+    from .business_finance_log import BusinessFinanceLog
 
 
 class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, table=True):
@@ -34,5 +35,8 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, table=True):
     )
     user: "User" = Relationship(back_populates="business_details")
     business_address: List["BusinessAddress"] = Relationship(
+        back_populates="business_details"
+    )
+    business_finance_log: List["BusinessFinanceLog"] = Relationship(
         back_populates="business_details"
     )

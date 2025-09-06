@@ -9,7 +9,8 @@ from sqlmodel import SQLModel
 
 import aibackend.administrator.models  # noqa: F401
 import aibackend.business.models  # noqa: F401
-import aibackend.user.models  # noqa: F401\
+import aibackend.revenue.models  # noqa: F401
+import aibackend.user.models  # noqa: F401\; noqa: F401
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
 sys.path.append(str(PROJECT_ROOT))
