@@ -14,5 +14,5 @@ class BusinessFinanceLog(BaseFinanceLogModel, Model):
     )
 
     class Meta:
-        table = "business_finance_log"
+        table = "business_business_finance_log"
         table_description = "Business Finance Log."

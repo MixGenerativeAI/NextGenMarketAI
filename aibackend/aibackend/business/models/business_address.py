@@ -14,5 +14,5 @@ class BusinessAddress(BaseAddress, Model):
     )
 
     class Meta:
-        table = "business_address"
+        table = "business_business_address"
         table_description = "Business address associated with a business user."

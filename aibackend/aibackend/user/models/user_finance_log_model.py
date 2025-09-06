@@ -16,5 +16,5 @@ class UserFinanceLog(BaseFinanceLogModel, Model):
     )
 
     class Meta:
-        table = "user_address"
+        table = "user_user_finance_log"
         table_description = "User Finance Log of individual user."

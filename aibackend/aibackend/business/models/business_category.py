@@ -18,5 +18,5 @@ class BusinessCategory(BaseModel, SoftDeleteModel, TimestampModel, Model):
     )
 
     class Meta:
-        table = "business_category"
+        table = "business_business_category"
         table_description = "Business category for the business/business details."

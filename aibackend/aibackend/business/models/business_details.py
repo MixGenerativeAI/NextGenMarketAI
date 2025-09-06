@@ -38,7 +38,7 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, Model):
     class Meta:
         """Meta class definition."""
 
-        table = "business_details"
+        table = "business_business_details"
         table_description = (
             "Business details associated with a user if user type is Business."
         )

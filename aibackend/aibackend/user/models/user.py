@@ -16,7 +16,7 @@ class User(BaseUser, Model):
     gender: Gender = CharEnumField(
         Gender,
         default=Gender.MALE,
-        description="The gender of the user. Choices: Male, Female, Other",
+        description="The gender of the user",
     )
 
     phone: str = IntField(
@@ -30,5 +30,5 @@ class User(BaseUser, Model):
     )
 
     class Meta:
-        table = "user"  # TODO: This need to check as this is not working
-        table_description = "Real time user/customer."
+        table = "user_user"
+        table_description = "User model"

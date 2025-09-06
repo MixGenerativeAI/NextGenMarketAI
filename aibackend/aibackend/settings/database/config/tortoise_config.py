@@ -1,54 +1,24 @@
 """Tortoise database configuration."""
-from typing import Dict, List
+from typing import Dict
 
-from business.models import (
-    BusinessAddress,
-    BusinessCategory,
-    BusinessDetails,
-    BusinessFinanceLog,
-    BusinessSubCategory,
-)
-from user.models import User, UserAddress
+from common.utils import ModelModuleResolver
 
 DATABASE_URL: str = "postgres://postgres:root@localhost:5432/nextgen"
 
-
-def get_user_models() -> List:
-    """Get all models."""
-    app_models = [
-        User,
-        UserAddress,
-    ]
-    models_list = list({model.__module__ for model in app_models})
-    models_list.append("aerich.models")
-    return models_list
-
-
-def get_business_models() -> List:
-    """Get all models."""
-    app_models = [
-        BusinessCategory,
-        BusinessSubCategory,
-        BusinessDetails,
-        BusinessAddress,
-        BusinessFinanceLog,
-    ]
-    models_list = list({model.__module__ for model in app_models})
-    models_list.append("aerich.models")
-    return models_list
-
+USER_MODELS = ModelModuleResolver.modules_for_app("user")
+BUSINESS_MODELS = ModelModuleResolver.modules_for_app("business")
 
 TORTOISE_ORM: Dict = {
     "connections": {
         "default": DATABASE_URL,
     },
     "apps": {
-        "user": {  # ← This is the app name
-            "models": get_user_models(),  # user models
+        "user": {
+            "models": USER_MODELS,
             "default_connection": "default",
         },
-        "business": {  # ← This is the app name
-            "models": get_business_models(),
+        "business": {
+            "models": BUSINESS_MODELS,
             "default_connection": "default",
         },
     },
