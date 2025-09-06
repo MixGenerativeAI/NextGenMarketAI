@@ -1,10 +1,9 @@
 """Database configuration and initialization module."""
 import os
 
+from common.models.queryset import BaseSessionQuerySet
 from sqlalchemy.orm import sessionmaker
 from sqlmodel import create_engine
-
-from aibackend.common.models.queryset import BaseSessionQuerySet
 
 DATABASE_URL: str = "postgresql+psycopg2://postgres:root@localhost:5432/nextgen"  # TODO: This would be dynamic [env config]
 

@@ -1,26 +1,20 @@
 """This module define UserFinanceLog."""
-from typing import TYPE_CHECKING
 from uuid import UUID
 
-from fastapi_babel import lazy_gettext as _
-from sqlmodel import Field, Relationship
-
-from aibackend.common.utils import ModelPrefixRegistry
-from aibackend.revenue.models import BaseFinanceLogModel
-
-if TYPE_CHECKING:
-    from .user import User
+from revenue.models import BaseFinanceLogModel
+from tortoise.fields import ForeignKeyField
+from tortoise.models import Model
 
 
-class UserFinanceLog(BaseFinanceLogModel, table=True):
+class UserFinanceLog(BaseFinanceLogModel, Model):
     """Define UserFinanceLog model."""
 
-    __tablename__ = ModelPrefixRegistry.resolve(__name__, "user_finance_log")
-    __table_args__ = {"comment": "User Finance Log of individual user."}
-
-    user_id: UUID = Field(
-        foreign_key=ModelPrefixRegistry.resolve(__name__, "user") + ".id",
+    user_id: UUID = ForeignKeyField(
+        "user.User",
         nullable=False,
-        description=_("User ID associated with this finance log."),
+        description="User ID associated with this finance log.",
     )
-    user: "User" = Relationship(back_populates="user_finance_log")
+
+    class Meta:
+        table = "user_address"
+        table_description = "User Finance Log of individual user."

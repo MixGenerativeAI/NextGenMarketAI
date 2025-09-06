@@ -1,6 +1,6 @@
 """This module define `BusinessDetailsService`."""
-from aibackend.business.repository import BusinessDetailsRepository
-from aibackend.common.services import BaseService
+from business.repository import BusinessDetailsRepository
+from common.services import BaseService
 
 
 class BusinessDetailsService(BaseService):

@@ -1,25 +1,27 @@
 """This module define BaseFinanceLog."""
 from decimal import Decimal
 
-from fastapi_babel import lazy_gettext as _
-from sqlmodel import Field
-
-from aibackend.common.models import BaseModel, SoftDeleteModel, TimestampModel
-from aibackend.revenue.enums import DurationType, TransactionType
+from common.models import BaseCharLengths, BaseModel, SoftDeleteModel, TimestampModel
+from revenue.enums import DurationType, TransactionType
+from tortoise.fields import CharEnumField, DecimalField
 
 
 class BaseFinanceLogModel(BaseModel, SoftDeleteModel, TimestampModel):
     """Define BaseFinanceLogModel."""
 
-    duration_type: DurationType = Field(
+    duration_type: DurationType = CharEnumField(
+        DurationType,
         default=DurationType.MONTH,
-        description=_("Duration of transaction duration."),
+        description="Duration of transaction duration.",
     )
-    transaction_type: TransactionType = Field(
+    transaction_type: TransactionType = CharEnumField(
+        TransactionType,
         default=TransactionType.INCOME,
-        description=_("Transaction type of person/business."),
+        description="Transaction type of person/business.",
     )
-    amount: Decimal = Field(
+    amount: Decimal = DecimalField(
+        max_digits=BaseCharLengths.CHAR_LEN_5,
+        decimal_places=BaseCharLengths.CHAR_LEN_5,
         nullable=False,
-        description=_("Amount of money paid/spend in the transaction."),
+        description="Amount of money paid/spend in the transaction.",
     )

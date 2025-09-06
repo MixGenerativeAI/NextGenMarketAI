@@ -1,6 +1,6 @@
 """Defines a business category repository."""
-from aibackend.business.models import BusinessCategory
-from aibackend.common.repositories import BaseRepository
+from business.models import BusinessCategory
+from common.repositories import BaseRepository
 
 
 class BusinessCategoryRepository(BaseRepository):

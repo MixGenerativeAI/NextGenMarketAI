@@ -1,28 +1,18 @@
 """This module defines the BusinessAddress model, which extends the BaseAddress model."""
-from typing import TYPE_CHECKING
-from uuid import UUID
-
-from fastapi_babel import lazy_gettext as _
-from sqlmodel import Field, Relationship
-
-from aibackend.common.models import BaseAddress
-from aibackend.common.utils import ModelPrefixRegistry
-
-if TYPE_CHECKING:
-    from .business_details import BusinessDetails
+from common.models import BaseAddress
+from tortoise.fields import ForeignKeyField
+from tortoise.models import Model
 
 
-class BusinessAddress(BaseAddress, table=True):
+class BusinessAddress(BaseAddress, Model):
     """This class represents a business address associated with a business user."""
 
-    __tablename__ = ModelPrefixRegistry.resolve(__name__, "business_address")
-    __table_args__ = {"comment": "Business address associated with a business user."}
-
-    business_details_id: UUID = Field(
-        foreign_key=ModelPrefixRegistry.resolve(__name__, "business_details") + ".id",
+    business_details = ForeignKeyField(
+        "business.BusinessDetails",
         nullable=False,
-        description=_("Business details ID associated with a user."),
+        description="Business details ID associated with a user.",
     )
-    business_details: "BusinessDetails" = Relationship(
-        back_populates="business_address"
-    )
+
+    class Meta:
+        table = "business_address"
+        table_description = "Business address associated with a business user."

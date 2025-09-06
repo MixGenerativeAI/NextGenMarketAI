@@ -20,6 +20,7 @@ dependencies = [
     "psycopg2-binary (>=2.9.10,<3.0.0)",
     "sqlalchemy-utils (>=0.42.0,<0.43.0)",
     "pydantic[email] (>=2.11.7,<3.0.0)",
+    "typer (>=0.17.4,<0.18.0)",
 ]
 
 [tool.poetry]
@@ -32,3 +33,8 @@ httpx = "^0.28.1"
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.aerich]
+tortoise_orm = "aibackend.settings.database.config.tortoise_config.TORTOISE_ORM"
+location = "./migrations"
+src_folder = "./."

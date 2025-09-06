@@ -1,13 +1,10 @@
 """Define the structure and behavior of a base model using SQLModel."""
-from uuid import UUID, uuid4
+from uuid import uuid4
 
-from fastapi_babel import lazy_gettext as _
-from sqlmodel import Field
-
-from .abstract_base_model import AbstractBaseModel
+from tortoise.fields import UUIDField
 
 
-class BaseModel(AbstractBaseModel):
+class BaseModel:
     """
     Represent the base model for database entities.
 
@@ -18,9 +15,9 @@ class BaseModel(AbstractBaseModel):
     :ivar id: The unique identifier for the model instance.
     """
 
-    id: UUID = Field(
-        default_factory=uuid4,
-        primary_key=True,
-        description=_("ID"),
-        index=True,
+    id = UUIDField(
+        pk=True, default=uuid4, description="Unique ID associated with this instance."
     )
+
+    class Meta:
+        abstract = True

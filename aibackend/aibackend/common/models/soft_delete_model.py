@@ -2,13 +2,10 @@
 import datetime
 from typing import Optional
 
-from fastapi_babel import lazy_gettext as _
-from sqlmodel import Field
-
-from .abstract_base_model import AbstractBaseModel
+from tortoise.fields import BooleanField, DatetimeField
 
 
-class SoftDeleteModel(AbstractBaseModel):
+class SoftDeleteModel:
     """
     Represent a model with soft delete functionality.
 
@@ -20,11 +17,14 @@ class SoftDeleteModel(AbstractBaseModel):
     :ivar deleted_at: Timestamp indicating when the object was deleted.
     """
 
-    is_deleted: bool = Field(
+    is_deleted: bool = BooleanField(
         default=False,
-        description=_("Flag representing whether the object is deleted."),
+        description="Flag representing whether the object is deleted.",
     )
-    deleted_at: Optional[datetime.datetime] = Field(
-        description=_("Timestamp when the object was deleted."),
+    deleted_at: Optional[datetime.datetime] = DatetimeField(
+        description="Timestamp when the object was deleted.",
         nullable=True,
     )
+
+    class Meta:
+        abstract = True

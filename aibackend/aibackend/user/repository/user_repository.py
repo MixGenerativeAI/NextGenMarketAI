@@ -1,6 +1,6 @@
 """This module defines `UserRepository` class."""
-from aibackend.common.repositories import BaseRepository
-from aibackend.user.models import User
+from common.repositories import BaseRepository
+from user.models import User
 
 
 class UserRepository(BaseRepository):
