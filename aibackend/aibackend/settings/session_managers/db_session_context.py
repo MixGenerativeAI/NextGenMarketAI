@@ -4,8 +4,7 @@ from typing import TYPE_CHECKING
 
 from aibackend.common.enums import LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
-
-from .database_initializer import DatabaseInitializer
+from aibackend.settings.database.database_initializer import DatabaseInitializer
 
 if TYPE_CHECKING:
     from types import TracebackType

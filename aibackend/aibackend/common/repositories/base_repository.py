@@ -6,7 +6,7 @@ from sqlalchemy import update
 
 from aibackend.common.enums import LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
-from aibackend.settings import DBSessionContext
+from aibackend.settings.session_managers import DBSessionContext
 
 T = TypeVar("T")
 

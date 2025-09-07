@@ -25,7 +25,7 @@ class DatabaseInitializer:
         self.db_url = db_url
         self.apps = INSTALLED_APPS
 
-    def _generate_tortoise_orm_dict(self) -> Dict:
+    def generate_tortoise_orm_dict(self) -> Dict:
         return {
             "connections": {"default": self.db_url},
             "apps": {
@@ -43,7 +43,7 @@ class DatabaseInitializer:
 
         The configuration is generated using the `_generate_tortoise_orm_dict` method.
         """
-        await Tortoise.init(config=self._generate_tortoise_orm_dict())
+        await Tortoise.init(config=self.generate_tortoise_orm_dict())
         await Tortoise.generate_schemas()
 
     async def close(self) -> None:
