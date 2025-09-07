@@ -19,12 +19,11 @@ class TimestampModel:
     """
 
     created_at: datetime.datetime = DatetimeField(
-        default_factory=datetime.datetime.utcnow,
-        nullable=False,
+        auto_now_add=True,
         description="Timestamp when the record was created.",
     )
     updated_at: Optional[datetime.datetime] = DatetimeField(
-        default=None,
+        auto_now=True,
         description="Timestamp when the record was last updated.",
     )
 

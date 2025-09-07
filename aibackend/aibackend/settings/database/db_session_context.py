@@ -1,13 +1,14 @@
 """Manage database sessions and transactions with context management."""
+
 from typing import TYPE_CHECKING
 
 from aibackend.common.enums import LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
 
-from .database_session_manager import DatabaseSessionManager
+from .database_initializer import DatabaseInitializer
 
 if TYPE_CHECKING:
-    from sqlalchemy.orm import Session
+    from types import TracebackType
 
 
 class DBSessionContext:
@@ -33,22 +34,42 @@ class DBSessionContext:
         logger : BaseLogger
             Logger instance configured for the object.
         """
-        self.database_manager = DatabaseSessionManager()
-        self.db: "Session" = self.database_manager.get_session()
+        self.database_manager = DatabaseInitializer()
         self.logger = BaseLogger(instance=self)
 
-    def __enter__(self) -> "Session":
+    async def __aenter__(self):
         """
-        Establish a context management protocol for the session.
+        Async context entry for DB operations.
 
-        This method allows the object to be used in a `with` statement, providing the database session for the
-        duration of the block.
-
-        :return: The database session managed by the context.
+        Ensures the database is initialized and ready.
         """
-        return self.db
+        await self.database_manager.init()
+        return self
 
-    def handle_commit(self, instance: object) -> None:
+    async def __aexit__(
+        self, exc_type: type, exc: BaseException, tb: "TracebackType"
+    ) -> None:
+        """
+        Async context exit for DB operations.
+
+        Ensures database connections are closed cleanly.
+
+        Parameters
+        ----------
+        exc_type : type
+            The type of exception thrown inside the context.
+        exc : BaseException
+            The exception instance thrown inside the context.
+        tb : TracebackType
+            The traceback of the exception thrown inside the context.
+
+        Returns
+        -------
+        None
+        """
+        await self.database_manager.close()
+
+    async def handle_commit(self, instance: object) -> None:
         """
         Handle the database commit operation for the given instance.
 
@@ -64,16 +85,16 @@ class DBSessionContext:
             is_entry=True,
         )
         try:
-            self.db.commit()
-            self.db.flush()
-            self.db.expire(instance)
-            self.db.refresh(instance)
-            self.db.invalidate()
+            await instance.save()  # 👈 saves directly
             self.logger.log_function(
                 log_text="database operation",
                 logger_type=LoggingLevelEnum.DEBUG,
                 is_entry=False,
             )
-        except Exception:
-            self.db.rollback()
+        except Exception as e:
+            self.logger.log_function(
+                log_text=f"Database save failed: {e}",
+                logger_type=LoggingLevelEnum.ERROR,
+                is_entry=False,
+            )
             raise

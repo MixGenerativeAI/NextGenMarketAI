@@ -1,7 +1,8 @@
 """This module define BusinessFinanceLog."""
-from revenue.models import BaseFinanceLogModel
 from tortoise.fields import ForeignKeyField
 from tortoise.models import Model
+
+from aibackend.revenue.models import BaseFinanceLogModel
 
 
 class BusinessFinanceLog(BaseFinanceLogModel, Model):

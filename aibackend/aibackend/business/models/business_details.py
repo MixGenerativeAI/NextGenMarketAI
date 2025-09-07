@@ -1,9 +1,15 @@
 """This module defines the BusinessDetails model, which represents business details associated with a user if the user type is Business."""
 from typing import Optional
 
-from common.models import BaseCharLengths, BaseModel, SoftDeleteModel, TimestampModel
 from tortoise.fields import CharField, ForeignKeyField
 from tortoise.models import Model
+
+from aibackend.common.models import (
+    BaseCharLengths,
+    BaseModel,
+    SoftDeleteModel,
+    TimestampModel,
+)
 
 
 class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, Model):

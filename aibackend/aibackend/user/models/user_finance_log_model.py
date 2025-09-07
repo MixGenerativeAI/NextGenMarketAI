@@ -1,9 +1,10 @@
 """This module define UserFinanceLog."""
 from uuid import UUID
 
-from revenue.models import BaseFinanceLogModel
 from tortoise.fields import ForeignKeyField
 from tortoise.models import Model
+
+from aibackend.revenue.models import BaseFinanceLogModel
 
 
 class UserFinanceLog(BaseFinanceLogModel, Model):

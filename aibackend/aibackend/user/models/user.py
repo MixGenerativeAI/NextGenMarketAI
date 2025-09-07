@@ -1,9 +1,10 @@
 """This module contains the User model for the application."""
 
-from common.models import BaseCharLengths, BaseUser
 from tortoise.fields import CharEnumField, CharField, IntField
 from tortoise.models import Model
-from user.enums import Gender, UserType
+
+from aibackend.common.models import BaseCharLengths, BaseUser
+from aibackend.user.enums import Gender, UserType
 
 
 class User(BaseUser, Model):

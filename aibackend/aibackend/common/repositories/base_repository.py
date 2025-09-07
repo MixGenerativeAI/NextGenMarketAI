@@ -42,7 +42,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.model = model
         self.logger = BaseLogger(instance=self)
 
-    def create(
+    async def create(
         self,
         data: Dict[str, Any],
         created_by: Optional[str] = None,
@@ -70,8 +70,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         if hasattr(instance, "created_by") and created_by:
             instance.created_by = created_by
 
-        self.db.add(instance)
-        self.handle_commit(instance)
+        await self.handle_commit(instance)
 
         self.logger.log_function(
             log_text=f"Created instance of {self.model.__name__} with id: {instance.id}",

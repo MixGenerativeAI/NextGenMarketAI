@@ -1,14 +1,12 @@
-"""Define Migrations."""
 from tortoise import BaseDBAsyncClient
 
 
 async def upgrade(db: BaseDBAsyncClient) -> str:
-    """Apply migrations."""
     return """
         CREATE TABLE IF NOT EXISTS "user_user" (
     "id" UUID NOT NULL PRIMARY KEY,
-    "created_at" TIMESTAMPTZ NOT NULL,
-    "updated_at" TIMESTAMPTZ NOT NULL,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "is_deleted" BOOL NOT NULL DEFAULT False,
     "deleted_at" TIMESTAMPTZ NOT NULL,
     "email" VARCHAR(50) NOT NULL UNIQUE,
@@ -36,8 +34,8 @@ CREATE TABLE IF NOT EXISTS "user_user_address" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
     "deleted_at" TIMESTAMPTZ NOT NULL,
-    "created_at" TIMESTAMPTZ NOT NULL,
-    "updated_at" TIMESTAMPTZ NOT NULL,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "city" VARCHAR(20) NOT NULL,
     "state" VARCHAR(32) NOT NULL,
     "country" VARCHAR(20) NOT NULL,
@@ -61,8 +59,8 @@ CREATE TABLE IF NOT EXISTS "user_user_finance_log" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
     "deleted_at" TIMESTAMPTZ NOT NULL,
-    "created_at" TIMESTAMPTZ NOT NULL,
-    "updated_at" TIMESTAMPTZ NOT NULL,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "duration_type" VARCHAR(7) NOT NULL DEFAULT 'Month',
     "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'INCOME',
     "amount" DECIMAL(5,5) NOT NULL,
@@ -88,8 +86,8 @@ CREATE TABLE IF NOT EXISTS "business_business_category" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
     "deleted_at" TIMESTAMPTZ NOT NULL,
-    "created_at" TIMESTAMPTZ NOT NULL,
-    "updated_at" TIMESTAMPTZ NOT NULL,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "category_name" VARCHAR(20) NOT NULL,
     "description" TEXT NOT NULL
 );
@@ -105,8 +103,8 @@ CREATE TABLE IF NOT EXISTS "business_business_sub_category" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
     "deleted_at" TIMESTAMPTZ NOT NULL,
-    "created_at" TIMESTAMPTZ NOT NULL,
-    "updated_at" TIMESTAMPTZ NOT NULL,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "category_name" VARCHAR(20) NOT NULL,
     "description" TEXT NOT NULL,
     "business_category_id" UUID NOT NULL REFERENCES "business_business_category" ("id") ON DELETE CASCADE
@@ -124,8 +122,8 @@ CREATE TABLE IF NOT EXISTS "business_business_details" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
     "deleted_at" TIMESTAMPTZ NOT NULL,
-    "created_at" TIMESTAMPTZ NOT NULL,
-    "updated_at" TIMESTAMPTZ NOT NULL,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "business_name" VARCHAR(50) NOT NULL,
     "business_url" VARCHAR(75) NOT NULL,
     "business_category_id" UUID NOT NULL REFERENCES "business_business_category" ("id") ON DELETE CASCADE,
@@ -147,8 +145,8 @@ CREATE TABLE IF NOT EXISTS "business_business_address" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
     "deleted_at" TIMESTAMPTZ NOT NULL,
-    "created_at" TIMESTAMPTZ NOT NULL,
-    "updated_at" TIMESTAMPTZ NOT NULL,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "city" VARCHAR(20) NOT NULL,
     "state" VARCHAR(32) NOT NULL,
     "country" VARCHAR(20) NOT NULL,
@@ -172,8 +170,8 @@ CREATE TABLE IF NOT EXISTS "business_business_finance_log" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
     "deleted_at" TIMESTAMPTZ NOT NULL,
-    "created_at" TIMESTAMPTZ NOT NULL,
-    "updated_at" TIMESTAMPTZ NOT NULL,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "duration_type" VARCHAR(7) NOT NULL DEFAULT 'Month',
     "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'INCOME',
     "amount" DECIMAL(5,5) NOT NULL,
@@ -192,6 +190,5 @@ COMMENT ON TABLE "business_business_finance_log" IS 'Business Finance Log.';"""
 
 
 async def downgrade(db: BaseDBAsyncClient) -> str:
-    """Revert migrations."""
     return """
         """

@@ -1,9 +1,15 @@
 """This module define BaseFinanceLog."""
 from decimal import Decimal
 
-from common.models import BaseCharLengths, BaseModel, SoftDeleteModel, TimestampModel
-from revenue.enums import DurationType, TransactionType
 from tortoise.fields import CharEnumField, DecimalField
+
+from aibackend.common.models import (
+    BaseCharLengths,
+    BaseModel,
+    SoftDeleteModel,
+    TimestampModel,
+)
+from aibackend.revenue.enums import DurationType, TransactionType
 
 
 class BaseFinanceLogModel(BaseModel, SoftDeleteModel, TimestampModel):

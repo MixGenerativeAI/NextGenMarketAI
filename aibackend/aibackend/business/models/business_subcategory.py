@@ -1,7 +1,13 @@
 """This module defines the business sub-category model."""
-from common.models import BaseCharLengths, BaseModel, SoftDeleteModel, TimestampModel
 from tortoise.fields import CharField, ForeignKeyField, TextField
 from tortoise.models import Model
+
+from aibackend.common.models import (
+    BaseCharLengths,
+    BaseModel,
+    SoftDeleteModel,
+    TimestampModel,
+)
 
 
 class BusinessSubCategory(BaseModel, SoftDeleteModel, TimestampModel, Model):

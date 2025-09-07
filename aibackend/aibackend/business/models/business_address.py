@@ -1,7 +1,8 @@
 """This module defines the BusinessAddress model, which extends the BaseAddress model."""
-from common.models import BaseAddress
 from tortoise.fields import ForeignKeyField
 from tortoise.models import Model
+
+from aibackend.common.models import BaseAddress
 
 
 class BusinessAddress(BaseAddress, Model):
