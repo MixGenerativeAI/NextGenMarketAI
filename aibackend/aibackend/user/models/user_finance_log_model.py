@@ -11,7 +11,7 @@ class UserFinanceLog(BaseFinanceLogModel, Model):
     """Define UserFinanceLog model."""
 
     user_id: UUID = ForeignKeyField(
-        "user.User",
+        "models.User",
         nullable=False,
         description="User ID associated with this finance log.",
     )

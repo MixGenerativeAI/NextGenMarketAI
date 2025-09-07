@@ -23,7 +23,7 @@ class BusinessSubCategory(BaseModel, SoftDeleteModel, TimestampModel, Model):
         description="Business sub-category description.",
     )
     business_category = ForeignKeyField(
-        "business.BusinessCategory",
+        "models.BusinessCategory",
         nullable=False,
         description="Business sub-category ID.",
     )

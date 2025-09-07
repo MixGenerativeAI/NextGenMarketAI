@@ -21,17 +21,17 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, Model):
         description="Business name.",
     )
     user = ForeignKeyField(
-        "user.User",
+        "models.User",
         nullable=False,
         description="User ID who owns this business.",
     )
     business_category = ForeignKeyField(
-        "business.BusinessCategory",
+        "models.BusinessCategory",
         nullable=False,
         description="Business category associated with this business.",
     )
     business_sub_category = ForeignKeyField(
-        "business.BusinessSubCategory",
+        "models.BusinessSubCategory",
         nullable=False,
         description="Business associated with this subcategory.",
     )

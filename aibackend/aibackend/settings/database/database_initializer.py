@@ -3,7 +3,6 @@ from typing import Dict
 
 from tortoise import Tortoise
 
-from aibackend.common.utils import ModelModuleResolver
 from aibackend.settings.base import INSTALLED_APPS
 
 
@@ -26,14 +25,28 @@ class DatabaseInitializer:
         self.apps = INSTALLED_APPS
 
     def generate_tortoise_orm_dict(self) -> Dict:
+        """
+        Generate a dictionary configuration for Tortoise ORM.
+
+        This configuration includes the database connection URL and installed
+        apps for the database. The configuration is used to initialize Tortoise
+        ORM and generate schemas.
+
+        Returns
+        -------
+        Dict
+            A dictionary configuration for Tortoise ORM.
+        """
+        models_list = [f"{app}.models" for app in self.apps]
+        models_list.append("aerich.models")
+
         return {
             "connections": {"default": self.db_url},
             "apps": {
-                app.split(".")[-1]: {  # use last part as app name, e.g. "user"
-                    "models": ModelModuleResolver.modules_for_app(app),
+                "models": {  # 👈 one unified app (matches your working config)
+                    "models": models_list,
                     "default_connection": "default",
-                }
-                for app in self.apps
+                },
             },
         }
 

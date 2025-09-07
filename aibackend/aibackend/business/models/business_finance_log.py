@@ -9,7 +9,7 @@ class BusinessFinanceLog(BaseFinanceLogModel, Model):
     """Define BusinessFinanceLog model."""
 
     business_details_id = ForeignKeyField(
-        "business.BusinessDetails",
+        "models.BusinessDetails",
         nullable=False,
         description="Business ID associated with this finance log.",
     )

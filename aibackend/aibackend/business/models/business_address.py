@@ -9,7 +9,7 @@ class BusinessAddress(BaseAddress, Model):
     """This class represents a business address associated with a business user."""
 
     business_details = ForeignKeyField(
-        "business.BusinessDetails",
+        "models.BusinessDetails",
         nullable=False,
         description="Business details ID associated with a user.",
     )

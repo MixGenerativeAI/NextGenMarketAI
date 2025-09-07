@@ -11,7 +11,7 @@ class UserAddress(BaseAddress, Model):
     """This class represents an address associated with a user."""
 
     user_id: UUID = ForeignKeyField(
-        "user.User",
+        "models.User",
         nullable=False,
         description="User ID associated with this address.",
     )
