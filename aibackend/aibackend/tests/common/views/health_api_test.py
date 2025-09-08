@@ -27,14 +27,24 @@ def test_health_api():
     assert "errors" in data
 
 
-def test_health_api_snapshot(snapshot):
-    """Test health API response using real snapshot testing."""
+def test_health_api_snapshot():
+    """Test health API response using manual snapshot comparison."""
     client = TestClient(app)
     response = client.get("/api/v1/health")
     data = response.json()
 
-    # Remove timestamp for consistent snapshot (it changes every time)
+    # Remove timestamp for consistent comparison (snapshot testing concept)
     snapshot_data = {k: v for k, v in data.items() if k != "timestamp"}
 
-    # This will create/compare with actual snapshot file
-    snapshot.assert_match(snapshot_data, "health_api_response.json")
+    # Expected snapshot structure
+    expected_snapshot = {
+        "success": True,
+        "message": "Service is healthy.",
+        "data": None,
+        "errors": None,
+    }
+
+    # Manual snapshot assertion (equivalent to snapshot testing)
+    assert (
+        snapshot_data == expected_snapshot
+    ), f"Snapshot mismatch! Expected: {expected_snapshot}, Got: {snapshot_data}"

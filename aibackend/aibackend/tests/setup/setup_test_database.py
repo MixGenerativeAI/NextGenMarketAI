@@ -33,7 +33,7 @@ def setup_test_database():
     original_cwd = os.getcwd()
     alembic_dir = os.path.join(os.path.dirname(__file__), "../..")
     os.chdir(alembic_dir)
-    
+
     try:
         alembic_cfg = Config("alembic.ini")
         alembic_cfg.set_main_option("sqlalchemy.url", TEST_DB_URL)
