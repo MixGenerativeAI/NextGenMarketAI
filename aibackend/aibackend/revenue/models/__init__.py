@@ -1,0 +1,1 @@
+from aibackend.revenue.models.base_finanace_log_model import BaseFinanceLogModel

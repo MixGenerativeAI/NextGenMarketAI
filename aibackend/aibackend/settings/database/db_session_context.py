@@ -4,7 +4,8 @@ from typing import TYPE_CHECKING
 
 from common.enums import LoggingLevelEnum
 from common.logger import BaseLogger
-from settings import DatabaseSessionManager
+
+from .database_session_manager import DatabaseSessionManager
 
 if TYPE_CHECKING:
     from sqlalchemy.orm import Session
@@ -33,7 +34,8 @@ class DBSessionContext:
         logger : BaseLogger
             Logger instance configured for the object.
         """
-        self.db: "Session" = DatabaseSessionManager().session
+        self.database_manager = DatabaseSessionManager()
+        self.db: "Session" = self.database_manager.get_session()
         self.logger = BaseLogger(instance=self)
 
     def __enter__(self) -> "Session":
@@ -47,14 +49,15 @@ class DBSessionContext:
         """
         return self.db
 
-    def handle_commit(self) -> None:
+    def handle_commit(self, instance: object) -> None:
         """
-        Handle commit operation to the database.
+        Handle the database commit operation for the given instance.
 
-        This method attempts to perform a commit operation on the database. If the commit fails, it rolls back
-        the operation to maintain database integrity.
+        Attempts to commit the database operations and refresh the given instance, ensuring its state is updated.
+        Rolls back the transaction if an exception occurs during the commit process.
 
-        :raises Exception: If an error occurs during the commit operation.
+        :param instance: The database objects instance to commit and refresh.
+        :return: None
         """
         self.logger.log_function(
             log_text="Executing commit operation",
@@ -63,6 +66,15 @@ class DBSessionContext:
         )
         try:
             self.db.commit()
+            self.db.flush()
+            self.db.expire(instance)
+            self.db.refresh(instance)
+            self.db.invalidate()
+            self.logger.log_function(
+                log_text="database operation",
+                logger_type=LoggingLevelEnum.DEBUG,
+                is_entry=False,
+            )
         except Exception:
             self.db.rollback()
             raise
