@@ -1,11 +1,30 @@
-"""SQL migration for creating user and business related tables."""
 from tortoise import BaseDBAsyncClient
 
 
 async def upgrade(db: BaseDBAsyncClient) -> str:
-    """Upgrade the database by creating the required tables."""
     return """
-        CREATE TABLE IF NOT EXISTS "user_user" (
+        CREATE TABLE IF NOT EXISTS "administrator_app_user" (
+    "id" UUID NOT NULL PRIMARY KEY,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "is_deleted" BOOL NOT NULL DEFAULT False,
+    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "email" VARCHAR(50) NOT NULL UNIQUE,
+    "password" VARCHAR(32) NOT NULL,
+    "is_active" BOOL NOT NULL DEFAULT True,
+    "is_superuser" BOOL NOT NULL DEFAULT False
+);
+COMMENT ON COLUMN "administrator_app_user"."id" IS 'Unique ID associated with this instance.';
+COMMENT ON COLUMN "administrator_app_user"."created_at" IS 'Timestamp when the record was created.';
+COMMENT ON COLUMN "administrator_app_user"."updated_at" IS 'Timestamp when the record was last updated.';
+COMMENT ON COLUMN "administrator_app_user"."is_deleted" IS 'Flag representing whether the object is deleted.';
+COMMENT ON COLUMN "administrator_app_user"."deleted_at" IS 'Timestamp when the object was deleted.';
+COMMENT ON COLUMN "administrator_app_user"."email" IS 'The email address of the user.';
+COMMENT ON COLUMN "administrator_app_user"."password" IS 'The password of the user.';
+COMMENT ON COLUMN "administrator_app_user"."is_active" IS 'The user is active.';
+COMMENT ON COLUMN "administrator_app_user"."is_superuser" IS 'The user is a application superuser.';
+COMMENT ON TABLE "administrator_app_user" IS 'Administrator/System User to manage application data.';
+CREATE TABLE IF NOT EXISTS "user_user" (
     "id" UUID NOT NULL PRIMARY KEY,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -192,16 +211,5 @@ CREATE TABLE IF NOT EXISTS "aerich" (
 
 
 async def downgrade(db: BaseDBAsyncClient) -> str:
-    """
-    Revert the Alembic migration.
-
-    This function is used by Alembic to revert the migration steps.
-
-    Args:
-        db (BaseDBAsyncClient): The database client.
-
-    Returns:
-        str: The SQL queries to revert the migrations.
-    """
     return """
         """

@@ -1,6 +1,6 @@
 """This module defines the AppUserService for managing `AppUser` instances."""
-from administrator.repository import AppUserRepository
-from common.services import BaseService
+from aibackend.administrator.repository import AppUserRepository
+from aibackend.common.services import BaseService
 
 
 class AppUserService(BaseService):

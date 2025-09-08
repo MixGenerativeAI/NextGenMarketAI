@@ -4,24 +4,22 @@ from typing import Dict
 from tortoise import Tortoise
 
 from aibackend.settings.base import INSTALLED_APPS
+from aibackend.settings.env_config import env
 
 
 class DatabaseInitializer:
     """Initialize the database connection and schemas with Tortoise ORM."""
 
-    def __init__(
-        self, db_url: str = "postgres://postgres:root@localhost:5432/nextgen"
-    ) -> None:
+    def __init__(self, db_url: str = None) -> None:
         """
         Initialize the database connection and configuration for Tortoise ORM.
 
         Parameters
         ----------
         db_url : str, optional
-            The PostgreSQL database URL to connect to. Defaults to
-            "postgres://postgres:root@localhost:5432/nextgen".
+            The PostgreSQL database URL to connect to.
         """
-        self.db_url = db_url
+        self.db_url = db_url or env.database_url
         self.apps = INSTALLED_APPS
 
     def generate_tortoise_orm_dict(self) -> Dict:

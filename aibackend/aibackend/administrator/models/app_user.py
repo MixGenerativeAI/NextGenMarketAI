@@ -1,7 +1,8 @@
 """Defines the AppUser model representing an administrator or system user."""
-from common.models import BaseUser
 from tortoise.fields import BooleanField
 from tortoise.models import Model
+
+from aibackend.common.models import BaseUser
 
 
 class AppUser(BaseUser, Model):

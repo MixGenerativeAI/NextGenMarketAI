@@ -1,39 +1,26 @@
-"""Setup and teardown of a test database for the test suite."""
-import os
-
 import pytest
-from alembic import command
-from alembic.config import Config
-from settings.database.database_session_manager import DatabaseSessionManager
+from settings.database import DatabaseInitializer
+from settings.session_managers import DBSessionContext
 from sqlalchemy_utils import create_database, database_exists, drop_database
+from tortoise import Tortoise
 
-TEST_DB_URL = "postgresql+psycopg2://postgres:root@localhost:5432/test_db"
+from aibackend.settings.env_config import env
 
 
 @pytest.fixture(scope="session", autouse=True)
-def setup_test_database():
-    """
-    Set up a test database that is torn down after all tests run.
+async def setup_test_database():
+    test_url_sqlalchemy = env.test_database_url.replace(
+        "postgres://", "postgresql+psycopg2://"
+    )
 
-    This fixture creates a test database at the URL specified in TEST_DB_URL,
-    applies all migrations to it, and then tears it down after all tests have
-    run. The database session is yielded to the tests.
+    if database_exists(test_url_sqlalchemy):
+        drop_database(test_url_sqlalchemy)
+    create_database(test_url_sqlalchemy)
 
-    NOTE: This fixture is marked as autouse=True, so it will be run automatically
-    before all tests, and its result will be available to all tests without
-    needing to be explicitly passed in as an argument.
-    """
-    os.environ["DATABASE_URL"] = TEST_DB_URL
+    initializer = DatabaseInitializer()  # now picks up test DB
+    await Tortoise.init(config=initializer.generate_tortoise_orm_dict())
+    await Tortoise.generate_schemas()
 
-    if database_exists(TEST_DB_URL):
-        drop_database(TEST_DB_URL)
-    create_database(TEST_DB_URL)
+    yield DBSessionContext()
 
-    alembic_cfg = Config("alembic.ini")
-    alembic_cfg.set_main_option("sqlalchemy.url", TEST_DB_URL)
-    command.upgrade(alembic_cfg, "head")
-    database_session = DatabaseSessionManager()
-
-    yield database_session
-
-    drop_database(TEST_DB_URL)
+    await Tortoise.close_connections()
