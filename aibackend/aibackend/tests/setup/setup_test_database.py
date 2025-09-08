@@ -29,9 +29,17 @@ def setup_test_database():
         drop_database(TEST_DB_URL)
     create_database(TEST_DB_URL)
 
-    alembic_cfg = Config("alembic.ini")
-    alembic_cfg.set_main_option("sqlalchemy.url", TEST_DB_URL)
-    command.upgrade(alembic_cfg, "head")
+    # Change to the correct directory for alembic operations
+    original_cwd = os.getcwd()
+    alembic_dir = os.path.join(os.path.dirname(__file__), "../..")
+    os.chdir(alembic_dir)
+    
+    try:
+        alembic_cfg = Config("alembic.ini")
+        alembic_cfg.set_main_option("sqlalchemy.url", TEST_DB_URL)
+        command.upgrade(alembic_cfg, "head")
+    finally:
+        os.chdir(original_cwd)
     database_session = DatabaseSessionManager()
 
     yield database_session
