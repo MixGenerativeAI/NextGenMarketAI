@@ -49,14 +49,14 @@ jobs:
       - name: Install Dependencies
         run: |
           cd aibackend
-          sudo apt-get update
           poetry install
 
       - name: Run Pre-Commit Check
         run: |
-          poetry run --directory aibackend pre-commit run --all-files
+          cd aibackend
+          poetry run pre-commit run --all-files
 
       - name: Run Test
         run: |
           cd aibackend/aibackend
-          poetry run pytest -s -vv
+          poetry run --directory ../ pytest -s -vv
