@@ -4,7 +4,7 @@ from dotenv import load_dotenv
 from pydantic import Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
-load_dotenv(".env")
+load_dotenv(".env", override=False)
 
 
 class EnvConfig(BaseSettings):
@@ -27,12 +27,10 @@ class TestConfig(EnvConfig):
 
 
 def get_env() -> EnvConfig:
-    app_env = os.getenv("APP_ENV")
-    if (
-        app_env != "development"
-    ):  # in future we have to configure for different env and different db urls according to env
-        return DevConfig()
-    return TestConfig()
+    app_env = os.environ.get("APP_ENV")
+    if app_env == "test":
+        return TestConfig()
+    return DevConfig()
 
 
-env = get_env()
+env: EnvConfig = property(lambda self=None: get_env())

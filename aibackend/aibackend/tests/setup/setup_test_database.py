@@ -1,16 +1,21 @@
 import os
+from importlib import reload
 
 import pytest_asyncio
 from settings.database import DatabaseInitializer
 from sqlalchemy_utils import create_database, database_exists, drop_database
 from tortoise import Tortoise
 
-from aibackend.settings.env_config import env
+from aibackend.settings.env_config import get_env
+
+env = get_env()
 
 
 @pytest_asyncio.fixture(scope="session", autouse=True)
 async def setup_test_database():
     os.environ["APP_ENV"] = "test"
+    env = get_env()
+
     test_url_sqlalchemy = env.database_url.replace(
         "postgres://", "postgresql+psycopg2://"
     )

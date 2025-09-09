@@ -4,7 +4,9 @@ from typing import Dict
 from tortoise import Tortoise
 
 from aibackend.settings.base import INSTALLED_APPS
-from aibackend.settings.env_config import env
+from aibackend.settings.env_config import get_env
+
+env = get_env()
 
 
 class DatabaseInitializer:
