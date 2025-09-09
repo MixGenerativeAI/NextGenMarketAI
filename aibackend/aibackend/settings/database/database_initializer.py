@@ -6,8 +6,6 @@ from tortoise import Tortoise
 from aibackend.settings.base import INSTALLED_APPS
 from aibackend.settings.env_config import get_env
 
-env = get_env()
-
 
 class DatabaseInitializer:
     """Initialize the database connection and schemas with Tortoise ORM."""
@@ -21,7 +19,8 @@ class DatabaseInitializer:
         db_url : str, optional
             The PostgreSQL database URL to connect to.
         """
-        self.db_url = db_url or env.database_url
+        self.env = get_env()
+        self.db_url = db_url or self.env.database_url
         self.apps = INSTALLED_APPS
 
     def generate_tortoise_orm_dict(self) -> Dict:

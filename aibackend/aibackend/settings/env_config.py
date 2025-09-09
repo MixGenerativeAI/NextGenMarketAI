@@ -27,10 +27,16 @@ class TestConfig(EnvConfig):
 
 
 def get_env() -> EnvConfig:
-    app_env = os.environ.get("APP_ENV")
+    """
+    Returns the application environment configuration.
+
+    The configuration is based on the environment variable APP_ENV, which can be either "test" or "development".
+    If APP_ENV is not set, the default is "development".
+
+    Returns:
+        EnvConfig: The application environment configuration.
+    """
+    app_env = os.environ.get("APP_ENV", "development")
     if app_env == "test":
         return TestConfig()
     return DevConfig()
-
-
-env: EnvConfig = property(lambda self=None: get_env())

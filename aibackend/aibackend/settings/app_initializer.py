@@ -18,7 +18,6 @@ class AppInitializer:
         events.
         """
         self.app = FastAPI()
-        self.db_initializer = DatabaseInitializer()
         self._configure_routes()
         self._configure_events()
 
@@ -32,12 +31,14 @@ class AppInitializer:
         @self.app.on_event("startup")
         async def startup_event() -> None:
             """Initialize Tortoise ORM and generate database schemas on application startup."""
-            await self.db_initializer.init()
+            db_initializer = DatabaseInitializer()
+            await db_initializer.init()
 
         @self.app.on_event("shutdown")
         async def shutdown_event() -> None:
             """Close Tortoise ORM connections on application shutdown."""
-            await self.db_initializer.close()
+            db_initializer = DatabaseInitializer()
+            await db_initializer.close()
 
     def get_app(self) -> FastAPI:
         """Return the configured FastAPI app instance."""

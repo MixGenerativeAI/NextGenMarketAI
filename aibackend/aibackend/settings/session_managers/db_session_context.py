@@ -1,13 +1,8 @@
 """Manage database sessions and transactions with context management."""
-
-from typing import TYPE_CHECKING
+from tortoise.transactions import in_transaction
 
 from aibackend.common.enums import LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
-from aibackend.settings.database.database_initializer import DatabaseInitializer
-
-if TYPE_CHECKING:
-    from types import TracebackType
 
 
 class DBSessionContext:
@@ -33,40 +28,10 @@ class DBSessionContext:
         logger : BaseLogger
             Logger instance configured for the object.
         """
-        self.database_manager = DatabaseInitializer()
         self.logger = BaseLogger(instance=self)
+        import asyncio
 
-    async def __aenter__(self):
-        """
-        Async context entry for DB operations.
-
-        Ensures the database is initialized and ready.
-        """
-        await self.database_manager.init()
-        return self
-
-    async def __aexit__(
-        self, exc_type: type, exc: BaseException, tb: "TracebackType"
-    ) -> None:
-        """
-        Async context exit for DB operations.
-
-        Ensures database connections are closed cleanly.
-
-        Parameters
-        ----------
-        exc_type : type
-            The type of exception thrown inside the context.
-        exc : BaseException
-            The exception instance thrown inside the context.
-        tb : TracebackType
-            The traceback of the exception thrown inside the context.
-
-        Returns
-        -------
-        None
-        """
-        await self.database_manager.close()
+        print("handle_commit loop id:", id(asyncio.get_running_loop()))
 
     async def handle_commit(self, instance: object) -> None:
         """
@@ -84,7 +49,8 @@ class DBSessionContext:
             is_entry=True,
         )
         try:
-            await instance.save()  # 👈 saves directly
+            async with in_transaction():
+                await instance.save()
             self.logger.log_function(
                 log_text="database operation",
                 logger_type=LoggingLevelEnum.DEBUG,
