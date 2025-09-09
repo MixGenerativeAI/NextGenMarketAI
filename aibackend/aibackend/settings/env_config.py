@@ -28,10 +28,11 @@ class TestConfig(EnvConfig):
 
 def get_env() -> EnvConfig:
     app_env = os.getenv("APP_ENV")
-    if app_env == "test":
-        return TestConfig()
-    return DevConfig()
+    if (
+        app_env != "development"
+    ):  # in future we have to configure for different env and different db urls according to env
+        return DevConfig()
+    return TestConfig()
 
 
 env = get_env()
-print(env.database_url, os.getenv("APP_ENV"), "<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<")

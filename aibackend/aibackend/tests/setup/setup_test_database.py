@@ -1,15 +1,17 @@
-import pytest
+import os
+
+import pytest_asyncio
 from settings.database import DatabaseInitializer
-from settings.session_managers import DBSessionContext
 from sqlalchemy_utils import create_database, database_exists, drop_database
 from tortoise import Tortoise
 
 from aibackend.settings.env_config import env
 
 
-@pytest.fixture(scope="session", autouse=True)
+@pytest_asyncio.fixture(scope="session", autouse=True)
 async def setup_test_database():
-    test_url_sqlalchemy = env.test_database_url.replace(
+    os.environ["APP_ENV"] = "test"
+    test_url_sqlalchemy = env.database_url.replace(
         "postgres://", "postgresql+psycopg2://"
     )
 
@@ -17,10 +19,9 @@ async def setup_test_database():
         drop_database(test_url_sqlalchemy)
     create_database(test_url_sqlalchemy)
 
-    initializer = DatabaseInitializer()  # now picks up test DB
-    await Tortoise.init(config=initializer.generate_tortoise_orm_dict())
+    orm_dict = DatabaseInitializer().generate_tortoise_orm_dict()
+    await Tortoise.init(config=orm_dict)
     await Tortoise.generate_schemas()
-
-    yield DBSessionContext()
-
+    yield
     await Tortoise.close_connections()
+    drop_database(test_url_sqlalchemy)
