@@ -4,7 +4,7 @@ from typing import Dict
 from tortoise import Tortoise
 
 from aibackend.settings.base import INSTALLED_APPS
-from aibackend.settings.env_config import get_env
+from aibackend.settings.env_config import EnvResolver
 
 
 class DatabaseInitializer:
@@ -19,7 +19,7 @@ class DatabaseInitializer:
         db_url : str, optional
             The PostgreSQL database URL to connect to.
         """
-        self.env = get_env()
+        self.env = EnvResolver.get_config()
         self.db_url = db_url or self.env.database_url
         self.apps = INSTALLED_APPS
 
