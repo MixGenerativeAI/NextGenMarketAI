@@ -1,6 +1,5 @@
 """This module defines the BaseAddress model, which serves as a foundational address model for other address models to extend."""
-from fastapi_babel import lazy_gettext as _
-from sqlmodel import Field
+from tortoise.fields import CharEnumField, CharField, TextField
 
 from ..enums import AddressType
 from .base_char_lengths import BaseCharLengths
@@ -9,20 +8,24 @@ from .soft_delete_model import SoftDeleteModel
 from .timestamp_model import TimestampModel
 
 
-class BaseAddress(BaseModel, SoftDeleteModel, TimestampModel, table=False):
+class BaseAddress(BaseModel, SoftDeleteModel, TimestampModel):
     """This class represents a base address model that can be extended by other address models."""
 
-    city: str = Field(
-        max_length=BaseCharLengths.CHAR_LEN_20, description=_("city"), nullable=False
+    city: str = CharField(
+        max_length=BaseCharLengths.CHAR_LEN_20, description="city", nullable=False
     )
-    state: str = Field(
-        max_length=BaseCharLengths.CHAR_LEN_32, description=_("state"), nullable=False
+    state: str = CharField(
+        max_length=BaseCharLengths.CHAR_LEN_32, description="state", nullable=False
     )
-    country: str = Field(
-        max_length=BaseCharLengths.CHAR_LEN_20, description=_("country"), nullable=False
+    country: str = CharField(
+        max_length=BaseCharLengths.CHAR_LEN_20, description="country", nullable=False
     )
-    street_address: str = Field(description=_("street address"), nullable=True)
-    address_type: AddressType = Field(
+    street_address: str = TextField(description="street address", nullable=True)
+    address_type: AddressType = CharEnumField(
+        AddressType,
         default=AddressType.HOME,
-        description=_("Address of the user."),
+        description="Address of the user.",
     )
+
+    class Meta:
+        abstract = True

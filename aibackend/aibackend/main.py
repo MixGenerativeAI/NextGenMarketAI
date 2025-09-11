@@ -1,7 +1,9 @@
 """This module initializes the NextGenAI application."""
-from common.routers.base_api_router import base_api_router
-from fastapi import FastAPI
+import uvicorn
 
-app = FastAPI()
+from aibackend.settings import AppInitializer
 
-app.include_router(base_api_router)
+app = AppInitializer()
+
+if __name__ == "__main__":
+    uvicorn.run("aibackend.main:app", host="127.0.0.1", port=8000, reload=True)

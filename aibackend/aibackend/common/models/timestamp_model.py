@@ -2,13 +2,10 @@
 import datetime
 from typing import Optional
 
-from fastapi_babel import lazy_gettext as _
-from sqlmodel import Field
-
-from .abstract_base_model import AbstractBaseModel
+from tortoise.fields import DatetimeField
 
 
-class TimestampModel(AbstractBaseModel):
+class TimestampModel:
     """
     Handle timestamping for models with creation and update timestamps.
 
@@ -21,12 +18,14 @@ class TimestampModel(AbstractBaseModel):
     :ivar updated_at: Timestamp when the record was last updated. Nullable by default.
     """
 
-    created_at: datetime.datetime = Field(
-        default_factory=datetime.datetime.utcnow,
-        nullable=False,
-        description=_("Timestamp when the record was created."),
+    created_at: datetime.datetime = DatetimeField(
+        auto_now_add=True,
+        description="Timestamp when the record was created.",
     )
-    updated_at: Optional[datetime.datetime] = Field(
-        default=None,
-        description=_("Timestamp when the record was last updated."),
+    updated_at: Optional[datetime.datetime] = DatetimeField(
+        auto_now=True,
+        description="Timestamp when the record was last updated.",
     )
+
+    class Meta:
+        abstract = True

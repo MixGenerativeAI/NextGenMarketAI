@@ -1,6 +1,7 @@
 """This module contains the router for the health endpoint."""
-from common.views.health import HealthView
 from fastapi import APIRouter
+
+from aibackend.common.views.health import HealthView
 
 from .base_api_router import base_api_router
 

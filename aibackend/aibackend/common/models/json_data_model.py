@@ -7,15 +7,10 @@ supported databases, making it suitable for scenarios requiring non-standardized
 """
 from typing import Any, Dict, Optional
 
-from fastapi_babel import lazy_gettext as _
-from sqlalchemy import Column
-from sqlalchemy.dialects.postgresql import JSONB
-from sqlmodel import Field
-
-from .abstract_base_model import AbstractBaseModel
+from tortoise.fields import JSONField
 
 
-class JSONDataModel(AbstractBaseModel):
+class JSONDataModel:
     """
     Represent a data model with additional JSON data support.
 
@@ -25,8 +20,10 @@ class JSONDataModel(AbstractBaseModel):
     :ivar json_data: Additional JSON data for flexible schema support.
     """
 
-    json_data: Optional[Dict[str, Any]] = Field(
-        sa_column=Column(JSONB, nullable=True, default=dict),
+    json_data: Optional[Dict[str, Any]] = JSONField(
         default_factory=dict,
-        description=_("Additional JSON data for data support."),
+        description="Additional JSON data for data support.",
     )
+
+    class Meta:
+        abstract = True
