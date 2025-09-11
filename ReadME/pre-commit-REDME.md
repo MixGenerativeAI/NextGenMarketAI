@@ -39,7 +39,7 @@ Overall, pre-commit hooks are an essential part of a robust version control work
 
 2. Before git commit, run below commnad:
     ```bash
-   poetry run --directory aibackend pre-commit run --all-files
+   poetry run pre-commit run --all-files
     ```
 
 

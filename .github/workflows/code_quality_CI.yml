@@ -54,4 +54,4 @@ jobs:
 
       - name: Run Pre-Commit Check
         run: |
-          poetry run --directory aibackend pre-commit run --all-files
+          poetry run pre-commit run --all-files
