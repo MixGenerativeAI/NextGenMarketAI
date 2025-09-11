@@ -6,12 +6,11 @@ from sqlalchemy import update
 
 from aibackend.common.enums import LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
-from aibackend.settings.session_managers import DBSessionContext
 
 T = TypeVar("T")
 
 
-class BaseRepository(DBSessionContext, Generic[T]):
+class BaseRepository(Generic[T]):
     """
     Provide generic CRUD repository functionality for a specified SQLAlchemy model.
 
@@ -42,7 +41,7 @@ class BaseRepository(DBSessionContext, Generic[T]):
         self.model = model
         self.logger = BaseLogger(instance=self)
 
-    async def create(
+    async def create_instance(
         self,
         data: Dict[str, Any],
         created_by: Optional[str] = None,
@@ -66,11 +65,9 @@ class BaseRepository(DBSessionContext, Generic[T]):
             is_entry=True,
         )
         instance = self.model(**data)
-
+        await instance.create(**data)
         if hasattr(instance, "created_by") and created_by:
             instance.created_by = created_by
-
-        await self.handle_commit(instance)
 
         self.logger.log_function(
             log_text=f"Created instance of {self.model.__name__} with id: {instance.id}",

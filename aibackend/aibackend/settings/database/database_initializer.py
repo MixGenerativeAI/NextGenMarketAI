@@ -3,14 +3,15 @@ from typing import Dict
 
 from tortoise import Tortoise
 
+from aibackend.common.enums import LoggingLevelEnum
+from aibackend.common.logger import BaseLogger
 from aibackend.settings.base import INSTALLED_APPS
-from aibackend.settings.env_config import EnvResolver
 
 
 class DatabaseInitializer:
     """Initialize the database connection and schemas with Tortoise ORM."""
 
-    def __init__(self, db_url: str = None) -> None:
+    def __init__(self, db_url: str) -> None:
         """
         Initialize the database connection and configuration for Tortoise ORM.
 
@@ -19,8 +20,8 @@ class DatabaseInitializer:
         db_url : str, optional
             The PostgreSQL database URL to connect to.
         """
-        self.env = EnvResolver.get_config()
-        self.db_url = db_url or self.env.database_url
+        self.logger = BaseLogger(instance=self)
+        self.db_url = db_url
         self.apps = INSTALLED_APPS
 
     def generate_tortoise_orm_dict(self) -> Dict:
@@ -55,6 +56,12 @@ class DatabaseInitializer:
 
         The configuration is generated using the `_generate_tortoise_orm_dict` method.
         """
+        self.logger.log_function(
+            log_text="Generating Tortoise ORM database configurations",
+            logger_type=LoggingLevelEnum.DEBUG,
+            is_entry=True,
+            arguments={"database": self.db_url},
+        )
         await Tortoise.init(config=self.generate_tortoise_orm_dict())
         await Tortoise.generate_schemas()
 

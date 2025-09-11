@@ -78,6 +78,7 @@ alembic revision --autogenerate -m "your custom message"
 ```
 
 ### To start a project run command
+`Run project in aibackend/`
 ```aiignore
 poetry run uvicorn aibackend.main:app --reload
 ```
@@ -90,8 +91,9 @@ You should now be able to access the application at `http://127.0.0.1:8000/` ğŸš
 ---
 
 ### Run Test case
+`Run test case in aibackend/`
 ```aiignore
-poetry run --directory aibackend pytest -s -vv
+poetry run pytest -s -vv
 ```
 
 ## ğŸ¤ Contributing
