@@ -50,6 +50,22 @@ class DatabaseInitializer:
             },
         }
 
+    # TODO
+    """
+           "connections": {
+                "default": {
+                    "engine": "tortoise.backends.asyncpg",
+                    "credentials": {
+                        "database": "nextgen",
+                        "host": "localhost",
+                        "password": "root",
+                        "port": 5432,
+                        "user": "postgres",
+                    },
+                }
+            }
+            """
+
     async def init(self) -> None:
         """
         Initialize Tortoise ORM and generate schemas.
