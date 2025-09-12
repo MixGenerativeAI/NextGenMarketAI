@@ -41,18 +41,7 @@ class DatabaseInitializer:
         models_list.append("aerich.models")
 
         return {
-            "connections": {"default": self.db_url},
-            "apps": {
-                "models": {  # 👈 one unified app (matches your working config)
-                    "models": models_list,
-                    "default_connection": "default",
-                },
-            },
-        }
-
-    # TODO
-    """
-           "connections": {
+            "connections": {
                 "default": {
                     "engine": "tortoise.backends.asyncpg",
                     "credentials": {
@@ -63,8 +52,14 @@ class DatabaseInitializer:
                         "user": "postgres",
                     },
                 }
-            }
-            """
+            },
+            "apps": {
+                "models": {  # 👈 one unified app (matches your working config)
+                    "models": models_list,
+                    "default_connection": "default",
+                },
+            },
+        }
 
     async def init(self) -> None:
         """
