@@ -1,4 +1,5 @@
 from .business_category_loader import BusinessCategoryLoader
+from .business_details_loader import BusinessDetailsLoader
 from .business_subcategory_loader import BusinessSubcategoryLoader
 from .user_address_loader import UserAddressLoader
 from .user_loader import UserLoader
