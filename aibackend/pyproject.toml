@@ -29,3 +29,8 @@ packages = [{ include = "aibackend" }]
 [build-system]
 requires = ["poetry-core>=2.0.0,<3.0.0"]
 build-backend = "poetry.core.masonry.api"
+
+[tool.aerich]
+tortoise_orm = "aibackend.settings.database.tortoise_config.TORTOISE_ORM"
+location = "./migrations"
+src_folder = "./."

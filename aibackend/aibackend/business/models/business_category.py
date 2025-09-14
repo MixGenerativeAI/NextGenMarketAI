@@ -16,6 +16,7 @@ class BusinessCategory(BaseModel, SoftDeleteModel, TimestampModel, Model):
     category_name: str = CharField(
         max_length=BaseCharLengths.CHAR_LEN_20,
         nullable=False,
+        unique=True,
         description="Business category name.",
     )
     description: str = TextField(
