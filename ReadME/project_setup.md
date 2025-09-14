@@ -64,7 +64,10 @@ cd NextGenMarketAI\aibackend\aibackend>
 ```aiignore
 aerich upgrade
 ```
-
+Populate the database.
+```aiignore
+poetry run populate_db
+```
 
 ### Note
 
