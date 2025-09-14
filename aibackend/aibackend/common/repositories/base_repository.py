@@ -45,7 +45,7 @@ class BaseRepository(Generic[T]):
         self,
         data: Dict[str, Any],
         created_by: Optional[str] = None,
-        defaults: Dict[str, Any] = None,
+        defaults: Optional[Dict[str, Any]] = None,
     ) -> T:
         """
         Create a new instance of the specified model.
@@ -66,7 +66,8 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        instance = await self.model.create(**data, **defaults)
+        values = {**data, **(defaults or {})}
+        instance = await self.model.create(**values)
         if hasattr(instance, "created_by") and created_by:
             instance.created_by = created_by
 
