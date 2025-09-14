@@ -2,7 +2,7 @@
 import uuid
 from typing import Any, Dict, Generic, List, Optional, Tuple, Type, TypeVar
 
-from sqlalchemy import update
+from tortoise.exceptions import DoesNotExist
 
 from aibackend.common.enums import LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
@@ -76,7 +76,7 @@ class BaseRepository(Generic[T]):
         )
         return instance
 
-    def get_by_id(
+    async def get_by_id(
         self,
         obj_id: uuid.UUID | str,
     ) -> Optional[T]:
@@ -95,10 +95,13 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        instance = self.db.get(self.model, obj_id)
-        return instance
+        try:
+            instance = await self.model.get(id=obj_id)
+            return instance
+        except DoesNotExist:
+            raise DoesNotExist
 
-    def get_all(self, filters: Dict[str, Any]) -> List[T]:
+    async def get_all(self, filters: Dict[str, Any]) -> List[T]:
         """
         Retrieve all instances of a model with given filters.
 
@@ -115,9 +118,9 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        queryset = self.db.filter_by(self.model, **filters).all()
+        queryset = self.model.filter(**filters)
         self.logger.log_function(
-            log_text=f"Retrieved {len(queryset)} {self.model.__name__} instances.",
+            log_text=f"Retrieved {self.model.__name__} instances.",
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=False,
         )
@@ -135,9 +138,9 @@ class BaseRepository(Generic[T]):
             filters: A dictionary of filter criteria used to query the database.
         :return: True if the record exists, otherwise False.
         """
-        return self.db.filter_by(self.model, **filters).first() is not None
+        return self.model.filter(**filters).exists()
 
-    def update(
+    async def update(
         self,
         obj_id: uuid.UUID | str,
         data: Dict[str, Any],
@@ -164,24 +167,18 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        instance = self.get_by_id(obj_id)
+        instance = await self.get_by_id(obj_id)
         if not instance:
             return None
 
-        model_fields = {c.name for c in self.model.__table__.columns}
         for key, value in data.items():
-            if key in model_fields:
-                setattr(instance, key, value)
-            else:
-                self.logger.log_function(
-                    log_text=f"Skipping invalid field {key} for {self.model.__name__}",
-                    logger_type=LoggingLevelEnum.WARNING,
-                    is_entry=False,
-                )
-        if hasattr(instance, "last_updated_by") and updated_by:
-            instance.last_updated_by = updated_by
-        self.db.add(instance)
-        self.handle_commit(instance)
+            setattr(instance, key, value)
+
+        if hasattr(instance, "updated_by") and updated_by:
+            setattr(instance, "updated_by", updated_by)
+
+        await instance.save(update_fields=list(data.keys()))
+
         self.logger.log_function(
             log_text=f"Updated instance of {self.model.__name__} with ID {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
@@ -189,7 +186,9 @@ class BaseRepository(Generic[T]):
         )
         return instance
 
-    def update_all(self, filters: Dict[str, Any], update_data: Dict[str, Any]) -> int:
+    async def update_all(
+        self, filters: Dict[str, Any], update_data: Dict[str, Any]
+    ) -> int:
         """
         Update all records in the database model based on the provided filters and update data.
 
@@ -210,15 +209,8 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        stmt = (
-            update(self.model)
-            .where(
-                *[getattr(self.model, key) == value for key, value in filters.items()]
-            )
-            .values(**update_data)
-        )
-        result = self.db.execute(stmt)
-        updated_count = result.rowcount
+        queryset = self.get_all(**filters)
+        updated_count = await queryset.update(**update_data)
         self.logger.log_function(
             log_text=f"Updated {updated_count} {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
@@ -250,7 +242,7 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        instance = await self.model.filter(**data).first()
+        instance = await (await self.get_all(filters=data)).first()
         created = False
 
         if instance:
@@ -271,7 +263,7 @@ class BaseRepository(Generic[T]):
         )
         return instance, created
 
-    def delete(self, obj_id: uuid.UUID | str) -> bool:
+    async def delete(self, obj_id: uuid.UUID | str) -> bool:
         """
         Delete an instance of the model based on the provided ID.
 
@@ -289,9 +281,8 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        instance = self.get_by_id(obj_id)
-        self.db.delete(instance)
-        self.handle_commit(instance)
+        instance = await self.get_by_id(obj_id)
+        await instance.delete()
         self.logger.log_function(
             log_text=f"Deleted instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
@@ -299,8 +290,8 @@ class BaseRepository(Generic[T]):
         )
         return True
 
-    def get_or_create(
-        self, data: Optional[Dict[str, Any]] = None, **lookup: Any
+    async def get_or_create(
+        self, data: Optional[Dict[str, Any]] = None
     ) -> Tuple[T, bool]:
         """
         Retrieve an existing instance or create a new one.
@@ -312,11 +303,10 @@ class BaseRepository(Generic[T]):
 
         :param
             data: Optional dictionary containing data to create a new instance if no match is found.
-            lookup: Additional lookup parameters used to find an existing instance of the model.
         :return:
         A tuple containing the instance of the model and a boolean indicating if a new instance was created.
         """
-        instance = self.db.filter_by(self.model, **lookup).first()
+        instance = await self.get_all(filters=data).first()
         if instance:
             self.logger.log_function(
                 f"Retrieved existing {self.model.__name__} instance with ID: {instance.id}",
@@ -325,9 +315,7 @@ class BaseRepository(Generic[T]):
             )
             return instance, False
 
-        instance = self.model(**{**lookup, **data})
-        self.db.add(instance)
-        self.handle_commit(instance)
+        instance = await self.create_instance(data)
 
         self.logger.log_function(
             f"Created new {self.model.__name__} instance with ID: {instance.id}",
@@ -336,7 +324,7 @@ class BaseRepository(Generic[T]):
         )
         return instance, True
 
-    def bulk_create(self, instances: List[T]) -> None:
+    async def bulk_create_instances(self, instances: List[T]) -> None:
         """
         Perform a bulk creation of provided instances.
 
@@ -352,15 +340,16 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        self.db.add_all(instances)
-        self.handle_commit(instances)
+        await self.model.bulk_create(instances)
         self.logger.log_function(
             f"Bulk created {len(instances)} {self.model.__name__} instances successfully",
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=False,
         )
 
-    def bulk_update(self, instances: List[T], fields: List[str]) -> None:
+    async def bulk_update_instances(
+        self, instances: List[T], fields: List[str]
+    ) -> None:
         """
         Perform bulk update on a list of model instances using specified fields.
 
@@ -378,20 +367,10 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        mappings = []
-        for instance in instances:
-            update_data = {"id": instance.id}
-            for field in fields:
-                if hasattr(instance, field):
-                    update_data[field] = getattr(instance, field)
-            mappings.append(update_data)
-
-        if mappings:
-            self.db.bulk_update_mappings(self.model, mappings)
-            self.db.commit()
+        await self.model.bulk_update(instances, fields=fields)
 
         self.logger.log_function(
-            f"Successfully bulk updated {len(mappings)} {self.model.__name__} instances",
+            f"Successfully bulk updated {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.INFO,
             is_entry=False,
         )
