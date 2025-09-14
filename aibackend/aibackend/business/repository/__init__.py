@@ -1,3 +1,4 @@
+from .business_address_repository import BusinessAddressRepository
 from .business_category_repository import BusinessCategoryRepository
 from .business_details_repository import BusinessDetailsRepository
 from .business_subcategory_repository import BusinessSubcategoryRepository

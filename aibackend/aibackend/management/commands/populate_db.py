@@ -5,6 +5,7 @@ import anyio
 import typer
 
 from aibackend.management.seed_data import (
+    BusinessAddressLoader,
     BusinessCategoryLoader,
     BusinessDetailsLoader,
     BusinessSubcategoryLoader,
@@ -20,6 +21,7 @@ DATA_LOADERS: List = [
     BusinessCategoryLoader,
     BusinessSubcategoryLoader,
     BusinessDetailsLoader,
+    BusinessAddressLoader,
 ]
 
 

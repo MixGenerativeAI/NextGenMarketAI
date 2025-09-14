@@ -1,3 +1,4 @@
+from .business_address_service import BusinessAddressService
 from .business_category_service import BusinessCategoryService
 from .business_details_service import BusinessDetailsService
 from .business_subcategory_service import BusinessSubcategoryService
