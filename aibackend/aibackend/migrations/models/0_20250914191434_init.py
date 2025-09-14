@@ -44,7 +44,7 @@ CREATE TABLE IF NOT EXISTS "user_user" (
     "is_active" BOOL NOT NULL DEFAULT True,
     "username" VARCHAR(20) NOT NULL,
     "gender" VARCHAR(6) NOT NULL DEFAULT 'Male',
-    "phone" INT NOT NULL,
+    "phone" VARCHAR(20) NOT NULL,
     "user_type" VARCHAR(8) NOT NULL DEFAULT 'Consumer'
 );
 COMMENT ON COLUMN "user_user"."id" IS 'Unique ID associated with this instance.';
@@ -71,7 +71,7 @@ CREATE TABLE IF NOT EXISTS "user_user_address" (
     "country" VARCHAR(20) NOT NULL,
     "street_address" TEXT NOT NULL,
     "address_type" VARCHAR(4) NOT NULL DEFAULT 'Home',
-    "user_id_id" UUID NOT NULL REFERENCES "user_user" ("id") ON DELETE CASCADE
+    "user_id" UUID NOT NULL REFERENCES "user_user" ("id") ON DELETE CASCADE
 );
 COMMENT ON COLUMN "user_user_address"."id" IS 'Unique ID associated with this instance.';
 COMMENT ON COLUMN "user_user_address"."is_deleted" IS 'Flag representing whether the object is deleted.';
@@ -83,7 +83,7 @@ COMMENT ON COLUMN "user_user_address"."state" IS 'state';
 COMMENT ON COLUMN "user_user_address"."country" IS 'country';
 COMMENT ON COLUMN "user_user_address"."street_address" IS 'street address';
 COMMENT ON COLUMN "user_user_address"."address_type" IS 'Address of the user.';
-COMMENT ON COLUMN "user_user_address"."user_id_id" IS 'User ID associated with this address.';
+COMMENT ON COLUMN "user_user_address"."user_id" IS 'User ID associated with this address.';
 COMMENT ON TABLE "user_user_address" IS 'Address associated with a user.';
 CREATE TABLE IF NOT EXISTS "user_user_finance_log" (
     "id" UUID NOT NULL PRIMARY KEY,

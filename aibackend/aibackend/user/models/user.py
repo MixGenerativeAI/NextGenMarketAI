@@ -1,6 +1,6 @@
 """This module contains the User model for the application."""
 
-from tortoise.fields import CharEnumField, CharField, IntField
+from tortoise.fields import CharEnumField, CharField
 from tortoise.models import Model
 
 from aibackend.common.models import BaseCharLengths, BaseUser
@@ -20,7 +20,8 @@ class User(BaseUser, Model):
         description="The gender of the user",
     )
 
-    phone: str = IntField(
+    phone: str = CharField(
+        max_length=BaseCharLengths.CHAR_LEN_20,
         description="The phone number of the user.",
     )
 
