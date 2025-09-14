@@ -60,4 +60,5 @@ jobs:
       - name: Run Test
         run: |
           cd aibackend
+          poetry run populate_db
           poetry run pytest -s -vv

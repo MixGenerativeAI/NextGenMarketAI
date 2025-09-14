@@ -1,6 +1,6 @@
 """This module define `BusinessDetailsService`."""
-from business.repository import BusinessDetailsRepository
-from common.services import BaseService
+from aibackend.business.repository import BusinessDetailsRepository
+from aibackend.common.services import BaseService
 
 
 class BusinessDetailsService(BaseService):
@@ -8,4 +8,4 @@ class BusinessDetailsService(BaseService):
 
     def __init__(self):
         """Initialize business details service."""
-        super().__init__(BusinessDetailsRepository)
+        super().__init__(BusinessDetailsRepository())
