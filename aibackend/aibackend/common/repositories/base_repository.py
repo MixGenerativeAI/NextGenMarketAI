@@ -226,7 +226,7 @@ class BaseRepository(Generic[T]):
         )
         return updated_count
 
-    def update_or_create(
+    async def update_or_create(
         self, data: Dict[str, Any], defaults: Optional[Dict[str, Any]]
     ) -> Tuple[T, bool]:
         """
@@ -250,20 +250,17 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        instance = self.db.filter_by(self.model, **data).first()
+        instance = await self.model.filter(**data).first()
         created = False
 
         if instance:
-            if defaults:
-                for key, value in defaults.items():
-                    setattr(instance, key, value)
+            for key, value in defaults.items():
+                setattr(instance, key, value)
+            await instance.save(update_fields=list(defaults.keys()))
         else:
-            create_data = {**data, **(defaults or {})}
-            instance = self.model(**create_data)
+            values = {**data, **defaults}
+            instance = await self.model.create(**values)
             created = True
-
-        self.db.add(instance)
-        self.handle_commit(instance)
         self.logger.log_function(
             log_text=(
                 f"{'Created' if created else 'Updated'} {self.model.__name__} instance"

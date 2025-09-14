@@ -23,7 +23,7 @@ class SoftDeleteModel:
     )
     deleted_at: Optional[datetime.datetime] = DatetimeField(
         description="Timestamp when the object was deleted.",
-        auto_now_add=True,
+        null=True,
     )
 
     class Meta:

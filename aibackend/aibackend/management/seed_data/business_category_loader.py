@@ -26,4 +26,4 @@ class BusinessCategoryLoader(BaseLoader):
             "category_name": row["category_name"],
             "description": row["description"],
         }
-        await BusinessCategoryService().create_instance(data=data)
+        await BusinessCategoryService().update_or_create(data=data, defaults=data)
