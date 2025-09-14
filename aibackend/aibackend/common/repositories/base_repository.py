@@ -262,7 +262,7 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=(
                 f"{'Created' if created else 'Updated'} {self.model.__name__} instance"
-                f" with data: {data}"
+                f" with data: {data} and default data: {defaults}"
             ),
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=False,
