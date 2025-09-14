@@ -1,0 +1,12 @@
+category_name,description,business_category
+Rent,"Monthly housing payments including rent or mortgage",Housing & Utilities
+Electricity,"Charges for household or office electricity usage",Housing & Utilities
+Water,"Expenses for water supply and sewage services",Housing & Utilities
+Groceries,"Spending on food, beverages, and daily household essentials",Food & Living
+Dining Out,"Meals and beverages purchased at restaurants, cafés, or takeaways",Food & Living
+Mobile & Internet,"Recurring costs for mobile plans, internet, and data services",Tech
+Software Subscriptions,"Payments for SaaS products, digital tools, and licensed applications",Tech
+Courses,"Tuition fees or enrollment costs for online and offline learning programs",Education
+Books & Stationery,"Costs for books, study materials, and educational supplies",Education
+Fuel,"Expenses for petrol, diesel, or other fuels used by personal or business vehicles",Transportation
+Public Transport,"Costs for commuting via bus, train, metro, or other public transit services",Transportation

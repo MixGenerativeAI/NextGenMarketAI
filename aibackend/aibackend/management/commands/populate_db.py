@@ -4,12 +4,16 @@ from typing import List
 import anyio
 import typer
 
-from aibackend.management.seed_data import BusinessCategoryLoader
+from aibackend.management.seed_data import (
+    BusinessCategoryLoader,
+    BusinessSubcategoryLoader,
+)
 
 app = typer.Typer()
 
 DATA_LOADERS: List = [
     BusinessCategoryLoader,
+    BusinessSubcategoryLoader,
 ]
 
 

@@ -120,7 +120,7 @@ class BaseRepository(Generic[T]):
         )
         queryset = self.model.filter(**filters)
         self.logger.log_function(
-            log_text=f"Retrieved {self.model.__name__} instances.",
+            log_text=f"Retrieved {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=False,
         )
@@ -209,7 +209,7 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )
-        queryset = self.get_all(**filters)
+        queryset = await self.get_all(**filters)
         updated_count = await queryset.update(**update_data)
         self.logger.log_function(
             log_text=f"Updated {updated_count} {self.model.__name__} instances",
@@ -246,17 +246,23 @@ class BaseRepository(Generic[T]):
         created = False
 
         if instance:
+            update_fields = []
             for key, value in defaults.items():
-                setattr(instance, key, value)
-            await instance.save(update_fields=list(defaults.keys()))
+                field = instance._meta.fields_map.get(key)
+                if field and field.__class__.__name__ == "ForeignKeyFieldInstance":
+                    setattr(instance, f"{key}_id", value.id if value else None)
+                    update_fields.append(f"{key}_id")
+                else:
+                    setattr(instance, key, value)
+                    update_fields.append(key)
+            await instance.save(update_fields=update_fields)
         else:
-            values = {**data, **defaults}
-            instance = await self.model.create(**values)
+            instance = await self.create_instance(data=data)
             created = True
         self.logger.log_function(
             log_text=(
                 f"{'Created' if created else 'Updated'} {self.model.__name__} instance"
-                f"with data: {data} and default data: {defaults}"
+                f" with data: {data}"
             ),
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=False,

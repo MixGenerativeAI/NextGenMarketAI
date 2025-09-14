@@ -62,7 +62,7 @@ Before starting the development server, run the following command to apply datab
 cd NextGenMarketAI\aibackend\aibackend>
 ```
 ```aiignore
-alembic upgrade head
+aerich upgrade
 ```
 
 
@@ -74,7 +74,11 @@ If you want to create new migrations after changing the models or created new mo
 cd NextGenMarketAI\aibackend\aibackend>
 ```
 ```aiignore
-alembic revision --autogenerate -m "your custom message"
+ aerich migrate --name <your_migration_message>
+```
+Apply migrations on database.
+```aiignore
+aerich upgrade
 ```
 
 ### To start a project run command

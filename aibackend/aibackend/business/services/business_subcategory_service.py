@@ -13,4 +13,4 @@ class BusinessSubcategoryService(BaseService):
         The BusinessSubcategoryService is initialized with the BusinessSubcategoryRepository
         which provides the actual database operations.
         """
-        super().__init__(BusinessSubcategoryRepository)
+        super().__init__(BusinessSubcategoryRepository())

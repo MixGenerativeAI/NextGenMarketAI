@@ -8,4 +8,4 @@ class BusinessDetailsService(BaseService):
 
     def __init__(self):
         """Initialize business details service."""
-        super().__init__(BusinessDetailsRepository)
+        super().__init__(BusinessDetailsRepository())

@@ -14,7 +14,7 @@ class BusinessSubCategory(BaseModel, SoftDeleteModel, TimestampModel, Model):
     """Define business category table."""
 
     category_name: str = CharField(
-        max_length=BaseCharLengths.CHAR_LEN_20,
+        max_length=BaseCharLengths.CHAR_LEN_50,
         nullable=False,
         description="Business sub-category name.",
     )

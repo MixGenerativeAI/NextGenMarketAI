@@ -17,7 +17,7 @@ async def upgrade(db: BaseDBAsyncClient) -> str:
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" TIMESTAMPTZ,
     "email" VARCHAR(50) NOT NULL UNIQUE,
     "password" VARCHAR(32) NOT NULL,
     "is_active" BOOL NOT NULL DEFAULT True,
@@ -38,7 +38,7 @@ CREATE TABLE IF NOT EXISTS "user_user" (
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" TIMESTAMPTZ,
     "email" VARCHAR(50) NOT NULL UNIQUE,
     "password" VARCHAR(32) NOT NULL,
     "is_active" BOOL NOT NULL DEFAULT True,
@@ -63,7 +63,7 @@ COMMENT ON TABLE "user_user" IS 'User model';
 CREATE TABLE IF NOT EXISTS "user_user_address" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "city" VARCHAR(20) NOT NULL,
@@ -88,7 +88,7 @@ COMMENT ON TABLE "user_user_address" IS 'Address associated with a user.';
 CREATE TABLE IF NOT EXISTS "user_user_finance_log" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "duration_type" VARCHAR(7) NOT NULL DEFAULT 'Month',
@@ -109,10 +109,10 @@ COMMENT ON TABLE "user_user_finance_log" IS 'User Finance Log of individual user
 CREATE TABLE IF NOT EXISTS "business_business_category" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "category_name" VARCHAR(20) NOT NULL,
+    "category_name" VARCHAR(20) NOT NULL UNIQUE,
     "description" TEXT NOT NULL
 );
 COMMENT ON COLUMN "business_business_category"."id" IS 'Unique ID associated with this instance.';
@@ -126,10 +126,10 @@ COMMENT ON TABLE "business_business_category" IS 'Business category for the busi
 CREATE TABLE IF NOT EXISTS "business_business_sub_category" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "category_name" VARCHAR(20) NOT NULL,
+    "category_name" VARCHAR(50) NOT NULL,
     "description" TEXT NOT NULL,
     "business_category_id" UUID NOT NULL REFERENCES "business_business_category" ("id") ON DELETE CASCADE
 );
@@ -145,7 +145,7 @@ COMMENT ON TABLE "business_business_sub_category" IS 'Business sub-category for 
 CREATE TABLE IF NOT EXISTS "business_business_details" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "business_name" VARCHAR(50) NOT NULL,
@@ -168,7 +168,7 @@ COMMENT ON TABLE "business_business_details" IS 'Business details associated wit
 CREATE TABLE IF NOT EXISTS "business_business_address" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "city" VARCHAR(20) NOT NULL,
@@ -193,7 +193,7 @@ COMMENT ON TABLE "business_business_address" IS 'Business address associated wit
 CREATE TABLE IF NOT EXISTS "business_business_finance_log" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "duration_type" VARCHAR(7) NOT NULL DEFAULT 'Month',
