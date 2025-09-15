@@ -1,10 +1,8 @@
 """This module defines the `BusinessDetailsLoader` class for loading."""
 from pathlib import Path
 
-from aibackend.business.services import (
-    BusinessDetailsService,
-    BusinessSubcategoryService,
-)
+from aibackend.business.services import BusinessDetailsService
+from aibackend.common.services import SubcategoryService
 from aibackend.management.seed_data.base_loader import BaseLoader
 from aibackend.user.services import UserService
 
@@ -19,11 +17,11 @@ class BusinessDetailsLoader(BaseLoader):
         Initialize the BusinessDetailsLoader instance.
 
         This constructor calls the parent class's constructor, then initializes
-        the BusinessSubcategoryService and UserService instances which are used
+        the SubcategoryService and UserService instances which are used
         to create new business details instances.
         """
         super().__init__()
-        self.business_subcategory_service = BusinessSubcategoryService()
+        self.subcategory_service = SubcategoryService()
         self.user_service = UserService()
 
     async def process_row(self, row: dict) -> None:
@@ -38,22 +36,23 @@ class BusinessDetailsLoader(BaseLoader):
         :param row: A dictionary containing the data from a single row in the CSV file.
         :raises NotImplementedError: If not implemented by the subclass.
         """
-        business_subcategory_instance = await (
-            await self.business_subcategory_service.get_all(
-                filters={"category_name": row["business_sub_category"]}
+        subcategory_instance = await (
+            await self.subcategory_service.get_all(
+                filters={"category_name": row["sub_category"]}
             )
         ).first()
         user_instance = await (
             await self.user_service.get_all(filters={"email": row["user"]})
         ).first()
         data: dict = {
-            "business_sub_category": business_subcategory_instance,
-            "business_category": await business_subcategory_instance.business_category,
+            "sub_category": subcategory_instance,
+            "category": await subcategory_instance.category,
             "user": user_instance,
         }
         default_data: dict = {
             "business_name": row["business_name"],
             "business_url": row["business_url"],
+            "established_at": row["established_at"],
         }
         await BusinessDetailsService().update_or_create(
             data=data, defaults=default_data

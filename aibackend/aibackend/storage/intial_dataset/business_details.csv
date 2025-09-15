@@ -1,37 +1,37 @@
-business_sub_category,user,business_name,business_url
-Electricity,jane.smith@example.com,Smith Power Solutions,smithpower.com
-Groceries,david.wilson@example.com,Wilson's Fresh Mart,wilsonsfreshmart.com
-Dining Out,sophia.martin@example.com,Martin's Bistro,martinsbistro.com
-Mobile & Internet,daniel.lee@example.com,Lee Connect,leeconnect.com
-Software Subscriptions,mia.robinson@example.com,Robinson Software,robinsonsoft.com
-Courses,james.young@example.com,Young Learning Academy,youngacademy.edu
-Books & Stationery,benjamin.allen@example.com,Allen Bookstore,allenbooks.com
-Fuel,harper.turner@example.com,Turner Fuels,turnerfuels.com
-Public Transport,jackson.adams@example.com,Adams Transit,adamstransit.com
-Rent,ella.phillips@example.com,Phillips Properties,phillipsproperties.com
-Water,anderson.cooper@example.com,Cooper Water Solutions,cooperwater.com
-Groceries,lily.peterson@example.com,Peterson's Grocery,petersonsgrocery.com
-Dining Out,joseph.bailey@example.com,Bailey's Cafe,baileyscafe.com
-Mobile & Internet,aubrey.howard@example.com,Howard Networks,howardnetworks.com
-Software Subscriptions,christopher.brooks@example.com,Brooks Software,brookssoft.com
-Courses,samantha.foster@example.com,Foster Education Center,fosteredu.com
-Books & Stationery,isaac.watson@example.com,Watson Stationery,watsonstationery.com
-Fuel,zoe.wood@example.com,Wood Fuels,woodfuels.com
-Public Transport,liam.ross@example.com,Ross Transport,rosstransit.com
-Rent,aaliyah.jenkins@example.com,Jenkins Real Estate,jenkinsrealestate.com
-Electricity,owen.long@example.com,Long Energy,longenergy.com
-Water,aubrey.flores@example.com,Flores Water Services,floreswater.com
-Groceries,johnathan.simmons@example.com,Simmons Supermarket,simmonsmarket.com
-Dining Out,audrey.bryant@example.com,Bryant Restaurant,bryantrestaurant.com
-Mobile & Internet,julian.russell@example.com,Russell Telecom,russelltelecom.com
-Software Subscriptions,hazel.hayes@example.com,Hayes Software,hayessoft.com
-Courses,jonathan.hamilton@example.com,Hamilton Institute,hamiltoninstitute.edu
-Books & Stationery,skylar.wallace@example.com,Wallace Books,wallacebooks.com
-Fuel,aaron.west@example.com,West Petroleum,westpetroleum.com
-Public Transport,bella.reynolds@example.com,Reynolds Transit,reynoldstransit.com
-Rent,kevin.harrison@example.com,Harrison Properties,harrisonproperties.com
-Electricity,quinn.cruz@example.com,Cruz Power,cruzpower.com
-Water,asher.henry@example.com,Henry Water,henrywater.com
-Groceries,sarah.mendoza@example.com,Mendoza Market,mendozamarket.com
-Dining Out,jordan.carpenter@example.com,Carpenter's Kitchen,carpenterskitchen.com
-Mobile & Internet,gianna.fowler@example.com,Fowler Communications,fowlercomms.com
+sub_category,user,business_name,business_url,established_at
+Electricity,jane.smith@example.com,Smith Power Solutions,smithpower.com,2008-05-15 09:30:00
+Groceries,david.wilson@example.com,Wilson's Fresh Mart,wilsonsfreshmart.com,2006-11-22 14:15:00
+Dining Out,sophia.martin@example.com,Martin's Bistro,martinsbistro.com,2009-03-08 10:45:00
+Mobile & Internet,daniel.lee@example.com,Lee Connect,leeconnect.com,2007-08-30 08:00:00
+Software Subscriptions,mia.robinson@example.com,Robinson Software,robinsonsoft.com,2005-12-14 16:20:00
+Courses,james.young@example.com,Young Learning Academy,youngacademy.edu,2004-07-19 11:30:00
+Books & Stationery,benjamin.allen@example.com,Allen Bookstore,allenbooks.com,2008-01-25 13:45:00
+Fuel,harper.turner@example.com,Turner Fuels,turnerfuels.com,2006-09-12 15:00:00
+Public Transport,jackson.adams@example.com,Adams Transit,adamstransit.com,2007-04-17 09:15:00
+Rent,ella.phillips@example.com,Phillips Properties,phillipsproperties.com,2005-10-03 14:30:00
+Water,anderson.cooper@example.com,Cooper Water Solutions,cooperwater.com,2009-06-28 10:00:00
+Groceries,lily.peterson@example.com,Peterson's Grocery,petersonsgrocery.com,2007-02-14 12:45:00
+Dining Out,joseph.bailey@example.com,Bailey's Cafe,baileyscafe.com,2008-08-19 16:15:00
+Mobile & Internet,aubrey.howard@example.com,Howard Networks,howardnetworks.com,2006-03-25 08:30:00
+Software Subscriptions,christopher.brooks@example.com,Brooks Software,brookssoft.com,2005-05-11 11:45:00
+Courses,samantha.foster@example.com,Foster Education Center,fosteredu.com,2007-11-07 14:00:00
+Books & Stationery,isaac.watson@example.com,Watson Stationery,watsonstationery.com,2009-09-14 09:30:00
+Fuel,zoe.wood@example.com,Wood Fuels,woodfuels.com,2008-12-03 13:15:00
+Public Transport,liam.ross@example.com,Ross Transport,rosstransit.com,2006-07-21 15:45:00
+Rent,aaliyah.jenkins@example.com,Jenkins Real Estate,jenkinsrealestate.com,2004-10-29 10:20:00
+Electricity,owen.long@example.com,Long Energy,longenergy.com,2007-01-16 12:30:00
+Water,aubrey.flores@example.com,Flores Water Services,floreswater.com,2005-04-23 14:45:00
+Groceries,johnathan.simmons@example.com,Simmons Supermarket,simmonsmarket.com,2008-06-10 08:15:00
+Dining Out,audrey.bryant@example.com,Bryant Restaurant,bryantrestaurant.com,2006-02-27 11:00:00
+Mobile & Internet,julian.russell@example.com,Russell Telecom,russelltelecom.com,2009-08-14 13:30:00
+Software Subscriptions,hazel.hayes@example.com,Hayes Software,hayessoft.com,2007-05-01 15:15:00
+Courses,jonathan.hamilton@example.com,Hamilton Institute,hamiltoninstitute.edu,2005-11-18 09:45:00
+Books & Stationery,skylar.wallace@example.com,Wallace Books,wallacebooks.com,2008-03-05 12:00:00
+Fuel,aaron.west@example.com,West Petroleum,westpetroleum.com,2006-10-22 14:30:00
+Public Transport,bella.reynolds@example.com,Reynolds Transit,reynoldstransit.com,2009-01-09 08:45:00
+Rent,kevin.harrison@example.com,Harrison Properties,harrisonproperties.com,2007-07-26 11:15:00
+Electricity,quinn.cruz@example.com,Cruz Power,cruzpower.com,2005-12-13 13:45:00
+Water,asher.henry@example.com,Henry Water,henrywater.com,2008-04-30 15:00:00
+Groceries,sarah.mendoza@example.com,Mendoza Market,mendozamarket.com,2006-09-16 09:30:00
+Dining Out,jordan.carpenter@example.com,Carpenter's Kitchen,carpenterskitchen.com,2009-05-03 12:15:00
+Mobile & Internet,gianna.fowler@example.com,Fowler Communications,fowlercomms.com,2007-10-20 14:45:00
