@@ -1,7 +1,7 @@
 """This module defines the BaseAddress model, which serves as a foundational address model for other address models to extend."""
 from tortoise.fields import CharEnumField, CharField, TextField
 
-from ..enums import AddressType
+from ..enums import AddressTypeEnum
 from .base_char_lengths import BaseCharLengths
 from .base_model import BaseModel
 from .soft_delete_model import SoftDeleteModel
@@ -21,9 +21,9 @@ class BaseAddress(BaseModel, SoftDeleteModel, TimestampModel):
         max_length=BaseCharLengths.CHAR_LEN_20, description="country", nullable=False
     )
     street_address: str = TextField(description="street address", nullable=True)
-    address_type: AddressType = CharEnumField(
-        AddressType,
-        default=AddressType.HOME,
+    address_type: AddressTypeEnum = CharEnumField(
+        AddressTypeEnum,
+        default=AddressTypeEnum.HOME,
         description="Address of the user.",
     )
 

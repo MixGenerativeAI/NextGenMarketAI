@@ -1,5 +1,7 @@
 """This module define BusinessFinanceLog."""
-from tortoise.fields import ForeignKeyField
+import datetime
+
+from tortoise.fields import DatetimeField, ForeignKeyField
 from tortoise.models import Model
 
 from aibackend.revenue.models import BaseFinanceLogModel
@@ -12,6 +14,16 @@ class BusinessFinanceLog(BaseFinanceLogModel, Model):
         "models.BusinessDetails",
         nullable=False,
         description="Business ID associated with this finance log.",
+    )
+
+    start_date: datetime.datetime = DatetimeField(
+        null=False,
+        description="Timestamp when the record was created.",
+    )
+
+    end_date: datetime.datetime = DatetimeField(
+        null=False,
+        description="Timestamp when the record was created.",
     )
 
     class Meta:

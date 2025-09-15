@@ -2,7 +2,7 @@
 from enum import Enum
 
 
-class AddressType(str, Enum):
+class AddressTypeEnum(str, Enum):
     """Enum for address types."""
 
     WORK = "Work"

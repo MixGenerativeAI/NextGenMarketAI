@@ -1,7 +1,7 @@
 """This module defines the BusinessDetails model, which represents business details associated with a user if the user type is Business."""
-from typing import Optional
+from typing import TYPE_CHECKING, Optional
 
-from tortoise.fields import CharField, ForeignKeyField
+from tortoise.fields import CharField, DatetimeField, ForeignKeyField
 from tortoise.models import Model
 
 from aibackend.common.models import (
@@ -10,6 +10,9 @@ from aibackend.common.models import (
     SoftDeleteModel,
     TimestampModel,
 )
+
+if TYPE_CHECKING:
+    from datetime import datetime
 
 
 class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, Model):
@@ -25,13 +28,13 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, Model):
         nullable=False,
         description="User ID who owns this business.",
     )
-    business_category = ForeignKeyField(
-        "models.BusinessCategory",
+    category = ForeignKeyField(
+        "models.Category",
         nullable=False,
         description="Business category associated with this business.",
     )
-    business_sub_category = ForeignKeyField(
-        "models.BusinessSubCategory",
+    sub_category = ForeignKeyField(
+        "models.SubCategory",
         nullable=False,
         description="Business associated with this subcategory.",
     )
@@ -41,10 +44,15 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, Model):
         description="Business website URL.",
     )
 
+    established_at: "datetime" = DatetimeField(
+        null=False,
+        description="The date the business was established.",
+    )
+
     class Meta:
         """Meta class definition."""
 
         table = "business_business_details"
         table_description = (
-            "Business details associated with a user if user type is Business."
+            "Business details associated with a user(owner) if user type is Business."
         )

@@ -9,17 +9,12 @@ from aibackend.common.models import (
     SoftDeleteModel,
     TimestampModel,
 )
-from aibackend.revenue.enums import DurationType, TransactionType
+from aibackend.revenue.enums import TransactionType
 
 
 class BaseFinanceLogModel(BaseModel, SoftDeleteModel, TimestampModel):
     """Define BaseFinanceLogModel."""
 
-    duration_type: DurationType = CharEnumField(
-        DurationType,
-        default=DurationType.MONTH,
-        description="Duration of transaction duration.",
-    )
     transaction_type: TransactionType = CharEnumField(
         TransactionType,
         default=TransactionType.INCOME,
