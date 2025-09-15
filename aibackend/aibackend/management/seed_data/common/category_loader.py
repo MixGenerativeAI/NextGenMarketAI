@@ -1,14 +1,14 @@
-"""This module defines the `BusinessCategoryLoader` class for loading business category seed data."""
+"""This module defines the `CategoryLoader` class for loading business/expense category seed data."""
 from pathlib import Path
 
-from aibackend.business.services import BusinessCategoryService
+from aibackend.common.services import CategoryService
 from aibackend.management.seed_data.base_loader import BaseLoader
 
 
-class BusinessCategoryLoader(BaseLoader):
-    """Loader for business category seed data."""
+class CategoryLoader(BaseLoader):
+    """Loader for business/expense category seed data."""
 
-    CSV_PATH = Path("aibackend/storage/intial_dataset/business_category.csv")
+    CSV_PATH = Path("aibackend/storage/intial_dataset/category.csv")
 
     async def process_row(self, row: dict) -> None:
         """
@@ -25,6 +25,6 @@ class BusinessCategoryLoader(BaseLoader):
         data = {
             "category_name": row["category_name"],
         }
-        await BusinessCategoryService().update_or_create(
+        await CategoryService().update_or_create(
             data=data, defaults={"description": row["description"]}
         )

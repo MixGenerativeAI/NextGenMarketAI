@@ -6,9 +6,9 @@ import typer
 
 from aibackend.management.seed_data import (
     BusinessAddressLoader,
-    BusinessCategoryLoader,
     BusinessDetailsLoader,
-    BusinessSubcategoryLoader,
+    CategoryLoader,
+    SubcategoryLoader,
     UserAddressLoader,
     UserLoader,
 )
@@ -18,8 +18,8 @@ app = typer.Typer()
 DATA_LOADERS: List = [
     UserLoader,
     UserAddressLoader,
-    BusinessCategoryLoader,
-    BusinessSubcategoryLoader,
+    CategoryLoader,
+    SubcategoryLoader,
     BusinessDetailsLoader,
     BusinessAddressLoader,
 ]
