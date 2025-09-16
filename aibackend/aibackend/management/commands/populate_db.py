@@ -7,6 +7,7 @@ import typer
 from aibackend.management.seed_data import (
     BusinessAddressLoader,
     BusinessDetailsLoader,
+    BusinessFinanceLogLoader,
     CategoryLoader,
     SubcategoryLoader,
     UserAddressLoader,
@@ -22,6 +23,7 @@ DATA_LOADERS: List = [
     SubcategoryLoader,
     BusinessDetailsLoader,
     BusinessAddressLoader,
+    BusinessFinanceLogLoader,
 ]
 
 

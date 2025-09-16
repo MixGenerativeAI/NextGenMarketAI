@@ -21,8 +21,8 @@ class BaseFinanceLogModel(BaseModel, SoftDeleteModel, TimestampModel):
         description="Transaction type of person/business.",
     )
     amount: Decimal = DecimalField(
-        max_digits=BaseCharLengths.CHAR_LEN_5,
-        decimal_places=BaseCharLengths.CHAR_LEN_5,
+        max_digits=BaseCharLengths.CHAR_LEN_10,
+        decimal_places=BaseCharLengths.CHAR_LEN_2,
         nullable=False,
         description="Amount of money paid/spend in the transaction.",
     )

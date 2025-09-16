@@ -127,8 +127,8 @@ CREATE TABLE IF NOT EXISTS "user_user_finance_log" (
     "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'INCOME',
-    "amount" DECIMAL(5,5) NOT NULL,
+    "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'Income',
+    "amount" DECIMAL(10,2) NOT NULL,
     "user_id_id" UUID NOT NULL REFERENCES "user_user" ("id") ON DELETE CASCADE
 );
 COMMENT ON COLUMN "user_user_finance_log"."id" IS 'Unique ID associated with this instance.';
@@ -196,11 +196,11 @@ CREATE TABLE IF NOT EXISTS "business_business_finance_log" (
     "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'INCOME',
-    "amount" DECIMAL(5,5) NOT NULL,
-    "start_date" TIMESTAMPTZ NOT NULL,
-    "end_date" TIMESTAMPTZ NOT NULL,
-    "business_details_id_id" UUID NOT NULL REFERENCES "business_business_details" ("id") ON DELETE CASCADE
+    "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'Income',
+    "amount" DECIMAL(10,2) NOT NULL,
+    "start_date" DATE NOT NULL,
+    "end_date" DATE NOT NULL,
+    "business_details_id" UUID NOT NULL REFERENCES "business_business_details" ("id") ON DELETE CASCADE
 );
 COMMENT ON COLUMN "business_business_finance_log"."id" IS 'Unique ID associated with this instance.';
 COMMENT ON COLUMN "business_business_finance_log"."is_deleted" IS 'Flag representing whether the object is deleted.';
@@ -211,7 +211,7 @@ COMMENT ON COLUMN "business_business_finance_log"."transaction_type" IS 'Transac
 COMMENT ON COLUMN "business_business_finance_log"."amount" IS 'Amount of money paid/spend in the transaction.';
 COMMENT ON COLUMN "business_business_finance_log"."start_date" IS 'Timestamp when the record was created.';
 COMMENT ON COLUMN "business_business_finance_log"."end_date" IS 'Timestamp when the record was created.';
-COMMENT ON COLUMN "business_business_finance_log"."business_details_id_id" IS 'Business ID associated with this finance log.';
+COMMENT ON COLUMN "business_business_finance_log"."business_details_id" IS 'Business ID associated with this finance log.';
 COMMENT ON TABLE "business_business_finance_log" IS 'Business Finance Log.';
 CREATE TABLE IF NOT EXISTS "aerich" (
     "id" SERIAL NOT NULL PRIMARY KEY,

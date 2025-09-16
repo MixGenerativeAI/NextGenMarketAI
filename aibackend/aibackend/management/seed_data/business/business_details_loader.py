@@ -1,4 +1,5 @@
 """This module defines the `BusinessDetailsLoader` class for loading."""
+from datetime import datetime
 from pathlib import Path
 
 from aibackend.business.services import BusinessDetailsService
@@ -52,7 +53,9 @@ class BusinessDetailsLoader(BaseLoader):
         default_data: dict = {
             "business_name": row["business_name"],
             "business_url": row["business_url"],
-            "established_at": row["established_at"],
+            "established_at": datetime.strptime(
+                row["established_at"], "%Y-%m-%d %H:%M:%S"
+            ),
         }
         await BusinessDetailsService().update_or_create(
             data=data, defaults=default_data
