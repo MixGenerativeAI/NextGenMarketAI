@@ -62,7 +62,7 @@ class BaseRepository(Generic[T]):
             The newly created and saved instance of the model.
         """
         self.logger.log_function(
-            log_text=f"Creating new instance of {self.model.__name__} with data: {data}",
+            log_text=f"Creating new instance of {self.model.__name__} with data: {data} and defaults: {defaults}",
             logger_type=LoggingLevelEnum.DEBUG,
             is_entry=True,
         )

@@ -10,7 +10,7 @@ from aibackend.common.models import BaseAddress
 class UserAddress(BaseAddress, Model):
     """This class represents an address associated with a user."""
 
-    user_id: UUID = ForeignKeyField(
+    user: UUID = ForeignKeyField(
         "models.User",
         nullable=False,
         description="User ID associated with this address.",

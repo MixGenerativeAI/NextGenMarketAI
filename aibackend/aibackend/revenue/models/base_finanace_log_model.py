@@ -9,25 +9,20 @@ from aibackend.common.models import (
     SoftDeleteModel,
     TimestampModel,
 )
-from aibackend.revenue.enums import DurationType, TransactionType
+from aibackend.revenue.enums import TransactionType
 
 
 class BaseFinanceLogModel(BaseModel, SoftDeleteModel, TimestampModel):
     """Define BaseFinanceLogModel."""
 
-    duration_type: DurationType = CharEnumField(
-        DurationType,
-        default=DurationType.MONTH,
-        description="Duration of transaction duration.",
-    )
     transaction_type: TransactionType = CharEnumField(
         TransactionType,
         default=TransactionType.INCOME,
         description="Transaction type of person/business.",
     )
     amount: Decimal = DecimalField(
-        max_digits=BaseCharLengths.CHAR_LEN_5,
-        decimal_places=BaseCharLengths.CHAR_LEN_5,
+        max_digits=BaseCharLengths.CHAR_LEN_10,
+        decimal_places=BaseCharLengths.CHAR_LEN_2,
         nullable=False,
         description="Amount of money paid/spend in the transaction.",
     )

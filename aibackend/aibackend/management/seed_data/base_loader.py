@@ -1,6 +1,7 @@
 """This module defines the `BaseLoader` class for loading seed data into the database from a CSV file."""
 import csv
 from pathlib import Path
+from typing import Dict
 
 from aibackend.common.enums import LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
@@ -45,10 +46,8 @@ class BaseLoader:
             is_entry=True,
         )
         await self.db_initializer.init()
-        with open(self.CSV_PATH, newline="", encoding="utf-8") as f:
-            reader = csv.DictReader(f)
-            for row in reader:
-                await self.process_row(row)
+        async for row in self._read_csv():
+            await self.process_row(row)
         self.logger.log_function(
             log_text=f"Populated Data for {self.__class__.__name__}",
             logger_type=LoggingLevelEnum.DEBUG,
@@ -67,3 +66,18 @@ class BaseLoader:
         :raises NotImplementedError: If not implemented by the subclass.
         """
         raise NotImplementedError("Subclasses must implement process_row()")
+
+    async def _read_csv(self) -> Dict:
+        """
+        Read a CSV file asynchronously and yields each row as a dictionary.
+
+        This method opens a CSV file at the path defined by `CSV_PATH` and
+        reads it asynchronously using the `csv` module. It yields each row
+        from the CSV file as a dictionary.
+
+        :yield: dict: A dictionary containing the data from a single row in the CSV file.
+        """
+        with open(self.CSV_PATH, newline="", encoding="utf-8") as f:
+            reader = csv.DictReader(f)
+            for row in reader:
+                yield row

@@ -12,7 +12,43 @@ async def upgrade(db: BaseDBAsyncClient) -> str:
     :rtype: str
     """
     return """
-        CREATE TABLE IF NOT EXISTS "administrator_app_user" (
+        CREATE TABLE IF NOT EXISTS "common_category" (
+    "id" UUID NOT NULL PRIMARY KEY,
+    "is_deleted" BOOL NOT NULL DEFAULT False,
+    "deleted_at" TIMESTAMPTZ,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "category_name" VARCHAR(20) NOT NULL UNIQUE,
+    "description" TEXT NOT NULL
+);
+COMMENT ON COLUMN "common_category"."id" IS 'Unique ID associated with this instance.';
+COMMENT ON COLUMN "common_category"."is_deleted" IS 'Flag representing whether the object is deleted.';
+COMMENT ON COLUMN "common_category"."deleted_at" IS 'Timestamp when the object was deleted.';
+COMMENT ON COLUMN "common_category"."created_at" IS 'Timestamp when the record was created.';
+COMMENT ON COLUMN "common_category"."updated_at" IS 'Timestamp when the record was last updated.';
+COMMENT ON COLUMN "common_category"."category_name" IS 'Business/Expense category name.';
+COMMENT ON COLUMN "common_category"."description" IS 'Business/Expense category description.';
+COMMENT ON TABLE "common_category" IS 'Category for the business/expense details.';
+CREATE TABLE IF NOT EXISTS "common_sub_category" (
+    "id" UUID NOT NULL PRIMARY KEY,
+    "is_deleted" BOOL NOT NULL DEFAULT False,
+    "deleted_at" TIMESTAMPTZ,
+    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    "category_name" VARCHAR(50) NOT NULL,
+    "description" TEXT NOT NULL,
+    "category_id" UUID NOT NULL REFERENCES "common_category" ("id") ON DELETE CASCADE
+);
+COMMENT ON COLUMN "common_sub_category"."id" IS 'Unique ID associated with this instance.';
+COMMENT ON COLUMN "common_sub_category"."is_deleted" IS 'Flag representing whether the object is deleted.';
+COMMENT ON COLUMN "common_sub_category"."deleted_at" IS 'Timestamp when the object was deleted.';
+COMMENT ON COLUMN "common_sub_category"."created_at" IS 'Timestamp when the record was created.';
+COMMENT ON COLUMN "common_sub_category"."updated_at" IS 'Timestamp when the record was last updated.';
+COMMENT ON COLUMN "common_sub_category"."category_name" IS 'Business/Expense sub-category name.';
+COMMENT ON COLUMN "common_sub_category"."description" IS 'Business/Expense sub-category description.';
+COMMENT ON COLUMN "common_sub_category"."category_id" IS 'Business/Expense category ID.';
+COMMENT ON TABLE "common_sub_category" IS 'Business/expense sub-category for the business/expense details.';
+CREATE TABLE IF NOT EXISTS "administrator_app_user" (
     "id" UUID NOT NULL PRIMARY KEY,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
@@ -44,7 +80,7 @@ CREATE TABLE IF NOT EXISTS "user_user" (
     "is_active" BOOL NOT NULL DEFAULT True,
     "username" VARCHAR(20) NOT NULL,
     "gender" VARCHAR(6) NOT NULL DEFAULT 'Male',
-    "phone" INT NOT NULL,
+    "phone" VARCHAR(20) NOT NULL,
     "user_type" VARCHAR(8) NOT NULL DEFAULT 'Consumer'
 );
 COMMENT ON COLUMN "user_user"."id" IS 'Unique ID associated with this instance.';
@@ -71,7 +107,7 @@ CREATE TABLE IF NOT EXISTS "user_user_address" (
     "country" VARCHAR(20) NOT NULL,
     "street_address" TEXT NOT NULL,
     "address_type" VARCHAR(4) NOT NULL DEFAULT 'Home',
-    "user_id_id" UUID NOT NULL REFERENCES "user_user" ("id") ON DELETE CASCADE
+    "user_id" UUID NOT NULL REFERENCES "user_user" ("id") ON DELETE CASCADE
 );
 COMMENT ON COLUMN "user_user_address"."id" IS 'Unique ID associated with this instance.';
 COMMENT ON COLUMN "user_user_address"."is_deleted" IS 'Flag representing whether the object is deleted.';
@@ -83,7 +119,7 @@ COMMENT ON COLUMN "user_user_address"."state" IS 'state';
 COMMENT ON COLUMN "user_user_address"."country" IS 'country';
 COMMENT ON COLUMN "user_user_address"."street_address" IS 'street address';
 COMMENT ON COLUMN "user_user_address"."address_type" IS 'Address of the user.';
-COMMENT ON COLUMN "user_user_address"."user_id_id" IS 'User ID associated with this address.';
+COMMENT ON COLUMN "user_user_address"."user_id" IS 'User ID associated with this address.';
 COMMENT ON TABLE "user_user_address" IS 'Address associated with a user.';
 CREATE TABLE IF NOT EXISTS "user_user_finance_log" (
     "id" UUID NOT NULL PRIMARY KEY,
@@ -91,9 +127,8 @@ CREATE TABLE IF NOT EXISTS "user_user_finance_log" (
     "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "duration_type" VARCHAR(7) NOT NULL DEFAULT 'Month',
-    "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'INCOME',
-    "amount" DECIMAL(5,5) NOT NULL,
+    "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'Income',
+    "amount" DECIMAL(10,2) NOT NULL,
     "user_id_id" UUID NOT NULL REFERENCES "user_user" ("id") ON DELETE CASCADE
 );
 COMMENT ON COLUMN "user_user_finance_log"."id" IS 'Unique ID associated with this instance.';
@@ -101,47 +136,10 @@ COMMENT ON COLUMN "user_user_finance_log"."is_deleted" IS 'Flag representing whe
 COMMENT ON COLUMN "user_user_finance_log"."deleted_at" IS 'Timestamp when the object was deleted.';
 COMMENT ON COLUMN "user_user_finance_log"."created_at" IS 'Timestamp when the record was created.';
 COMMENT ON COLUMN "user_user_finance_log"."updated_at" IS 'Timestamp when the record was last updated.';
-COMMENT ON COLUMN "user_user_finance_log"."duration_type" IS 'Duration of transaction duration.';
 COMMENT ON COLUMN "user_user_finance_log"."transaction_type" IS 'Transaction type of person/business.';
 COMMENT ON COLUMN "user_user_finance_log"."amount" IS 'Amount of money paid/spend in the transaction.';
 COMMENT ON COLUMN "user_user_finance_log"."user_id_id" IS 'User ID associated with this finance log.';
 COMMENT ON TABLE "user_user_finance_log" IS 'User Finance Log of individual user.';
-CREATE TABLE IF NOT EXISTS "business_business_category" (
-    "id" UUID NOT NULL PRIMARY KEY,
-    "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ,
-    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "category_name" VARCHAR(20) NOT NULL UNIQUE,
-    "description" TEXT NOT NULL
-);
-COMMENT ON COLUMN "business_business_category"."id" IS 'Unique ID associated with this instance.';
-COMMENT ON COLUMN "business_business_category"."is_deleted" IS 'Flag representing whether the object is deleted.';
-COMMENT ON COLUMN "business_business_category"."deleted_at" IS 'Timestamp when the object was deleted.';
-COMMENT ON COLUMN "business_business_category"."created_at" IS 'Timestamp when the record was created.';
-COMMENT ON COLUMN "business_business_category"."updated_at" IS 'Timestamp when the record was last updated.';
-COMMENT ON COLUMN "business_business_category"."category_name" IS 'Business category name.';
-COMMENT ON COLUMN "business_business_category"."description" IS 'Business category description.';
-COMMENT ON TABLE "business_business_category" IS 'Business category for the business/business details.';
-CREATE TABLE IF NOT EXISTS "business_business_sub_category" (
-    "id" UUID NOT NULL PRIMARY KEY,
-    "is_deleted" BOOL NOT NULL DEFAULT False,
-    "deleted_at" TIMESTAMPTZ,
-    "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "category_name" VARCHAR(50) NOT NULL,
-    "description" TEXT NOT NULL,
-    "business_category_id" UUID NOT NULL REFERENCES "business_business_category" ("id") ON DELETE CASCADE
-);
-COMMENT ON COLUMN "business_business_sub_category"."id" IS 'Unique ID associated with this instance.';
-COMMENT ON COLUMN "business_business_sub_category"."is_deleted" IS 'Flag representing whether the object is deleted.';
-COMMENT ON COLUMN "business_business_sub_category"."deleted_at" IS 'Timestamp when the object was deleted.';
-COMMENT ON COLUMN "business_business_sub_category"."created_at" IS 'Timestamp when the record was created.';
-COMMENT ON COLUMN "business_business_sub_category"."updated_at" IS 'Timestamp when the record was last updated.';
-COMMENT ON COLUMN "business_business_sub_category"."category_name" IS 'Business sub-category name.';
-COMMENT ON COLUMN "business_business_sub_category"."description" IS 'Business sub-category description.';
-COMMENT ON COLUMN "business_business_sub_category"."business_category_id" IS 'Business sub-category ID.';
-COMMENT ON TABLE "business_business_sub_category" IS 'Business sub-category for the business/business details.';
 CREATE TABLE IF NOT EXISTS "business_business_details" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
@@ -150,8 +148,9 @@ CREATE TABLE IF NOT EXISTS "business_business_details" (
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "business_name" VARCHAR(50) NOT NULL,
     "business_url" VARCHAR(75) NOT NULL,
-    "business_category_id" UUID NOT NULL REFERENCES "business_business_category" ("id") ON DELETE CASCADE,
-    "business_sub_category_id" UUID NOT NULL REFERENCES "business_business_sub_category" ("id") ON DELETE CASCADE,
+    "established_at" TIMESTAMPTZ NOT NULL,
+    "category_id" UUID NOT NULL REFERENCES "common_category" ("id") ON DELETE CASCADE,
+    "sub_category_id" UUID NOT NULL REFERENCES "common_sub_category" ("id") ON DELETE CASCADE,
     "user_id" UUID NOT NULL REFERENCES "user_user" ("id") ON DELETE CASCADE
 );
 COMMENT ON COLUMN "business_business_details"."id" IS 'Unique ID associated with this instance.';
@@ -161,10 +160,11 @@ COMMENT ON COLUMN "business_business_details"."created_at" IS 'Timestamp when th
 COMMENT ON COLUMN "business_business_details"."updated_at" IS 'Timestamp when the record was last updated.';
 COMMENT ON COLUMN "business_business_details"."business_name" IS 'Business name.';
 COMMENT ON COLUMN "business_business_details"."business_url" IS 'Business website URL.';
-COMMENT ON COLUMN "business_business_details"."business_category_id" IS 'Business category associated with this business.';
-COMMENT ON COLUMN "business_business_details"."business_sub_category_id" IS 'Business associated with this subcategory.';
+COMMENT ON COLUMN "business_business_details"."established_at" IS 'The date the business was established.';
+COMMENT ON COLUMN "business_business_details"."category_id" IS 'Business category associated with this business.';
+COMMENT ON COLUMN "business_business_details"."sub_category_id" IS 'Business associated with this subcategory.';
 COMMENT ON COLUMN "business_business_details"."user_id" IS 'User ID who owns this business.';
-COMMENT ON TABLE "business_business_details" IS 'Business details associated with a user if user type is Business.';
+COMMENT ON TABLE "business_business_details" IS 'Business details associated with a user(owner) if user type is Business.';
 CREATE TABLE IF NOT EXISTS "business_business_address" (
     "id" UUID NOT NULL PRIMARY KEY,
     "is_deleted" BOOL NOT NULL DEFAULT False,
@@ -196,20 +196,22 @@ CREATE TABLE IF NOT EXISTS "business_business_finance_log" (
     "deleted_at" TIMESTAMPTZ,
     "created_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
-    "duration_type" VARCHAR(7) NOT NULL DEFAULT 'Month',
-    "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'INCOME',
-    "amount" DECIMAL(5,5) NOT NULL,
-    "business_details_id_id" UUID NOT NULL REFERENCES "business_business_details" ("id") ON DELETE CASCADE
+    "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'Income',
+    "amount" DECIMAL(10,2) NOT NULL,
+    "start_date" DATE NOT NULL,
+    "end_date" DATE NOT NULL,
+    "business_details_id" UUID NOT NULL REFERENCES "business_business_details" ("id") ON DELETE CASCADE
 );
 COMMENT ON COLUMN "business_business_finance_log"."id" IS 'Unique ID associated with this instance.';
 COMMENT ON COLUMN "business_business_finance_log"."is_deleted" IS 'Flag representing whether the object is deleted.';
 COMMENT ON COLUMN "business_business_finance_log"."deleted_at" IS 'Timestamp when the object was deleted.';
 COMMENT ON COLUMN "business_business_finance_log"."created_at" IS 'Timestamp when the record was created.';
 COMMENT ON COLUMN "business_business_finance_log"."updated_at" IS 'Timestamp when the record was last updated.';
-COMMENT ON COLUMN "business_business_finance_log"."duration_type" IS 'Duration of transaction duration.';
 COMMENT ON COLUMN "business_business_finance_log"."transaction_type" IS 'Transaction type of person/business.';
 COMMENT ON COLUMN "business_business_finance_log"."amount" IS 'Amount of money paid/spend in the transaction.';
-COMMENT ON COLUMN "business_business_finance_log"."business_details_id_id" IS 'Business ID associated with this finance log.';
+COMMENT ON COLUMN "business_business_finance_log"."start_date" IS 'Timestamp when the record was created.';
+COMMENT ON COLUMN "business_business_finance_log"."end_date" IS 'Timestamp when the record was created.';
+COMMENT ON COLUMN "business_business_finance_log"."business_details_id" IS 'Business ID associated with this finance log.';
 COMMENT ON TABLE "business_business_finance_log" IS 'Business Finance Log.';
 CREATE TABLE IF NOT EXISTS "aerich" (
     "id" SERIAL NOT NULL PRIMARY KEY,

@@ -5,15 +5,25 @@ import anyio
 import typer
 
 from aibackend.management.seed_data import (
-    BusinessCategoryLoader,
-    BusinessSubcategoryLoader,
+    BusinessAddressLoader,
+    BusinessDetailsLoader,
+    BusinessFinanceLogLoader,
+    CategoryLoader,
+    SubcategoryLoader,
+    UserAddressLoader,
+    UserLoader,
 )
 
 app = typer.Typer()
 
 DATA_LOADERS: List = [
-    BusinessCategoryLoader,
-    BusinessSubcategoryLoader,
+    UserLoader,
+    UserAddressLoader,
+    CategoryLoader,
+    SubcategoryLoader,
+    BusinessDetailsLoader,
+    BusinessAddressLoader,
+    BusinessFinanceLogLoader,
 ]
 
 
