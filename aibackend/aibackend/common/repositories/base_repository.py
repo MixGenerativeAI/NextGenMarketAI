@@ -1,11 +1,11 @@
 """This module defines the `BaseRepository` for managing common CRUD operations."""
-
 import uuid
 from typing import Any, Dict, Generic, List, Optional, Tuple, Type, TypeVar
 
-from common.enums import LogFunctionStateEnum, LoggingLevelEnum
-from common.logger import BaseLogger
 from tortoise.exceptions import DoesNotExist
+
+from aibackend.common.enums import LogFunctionStateEnum, LoggingLevelEnum
+from aibackend.common.logger import BaseLogger
 
 T = TypeVar("T")
 
@@ -174,18 +174,13 @@ class BaseRepository(Generic[T]):
             return None
 
         for key, value in data.items():
-            if key in model_fields:
-                setattr(instance, key, value)
-            else:
-                self.logger.log_function(
-                    log_text=f"Skipping invalid field {key} for {self.model.__name__}",
-                    logger_type=LoggingLevelEnum.WARNING,
-                    is_entry=False,
-                )
-        if hasattr(instance, "last_updated_by") and updated_by:
-            instance.last_updated_by = updated_by
-        self.db.add(instance)
-        self.handle_commit(instance)
+            setattr(instance, key, value)
+
+        if hasattr(instance, "updated_by") and updated_by:
+            setattr(instance, "updated_by", updated_by)
+
+        await instance.save(update_fields=list(data.keys()))
+
         self.logger.log_function(
             log_text=f"Updated instance of {self.model.__name__} with ID {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
@@ -294,9 +289,8 @@ class BaseRepository(Generic[T]):
             logger_type=LoggingLevelEnum.DEBUG,
             state=LogFunctionStateEnum.ENTRY,
         )
-        instance = self.get_by_id(obj_id)
-        self.db.delete(instance)
-        self.handle_commit(instance)
+        instance = await self.get_by_id(obj_id)
+        await instance.delete()
         self.logger.log_function(
             log_text=f"Deleted instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
