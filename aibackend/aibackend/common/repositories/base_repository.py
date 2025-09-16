@@ -3,11 +3,9 @@
 import uuid
 from typing import Any, Dict, Generic, List, Optional, Tuple, Type, TypeVar
 
-from common.enums import LoggingLevelEnum
+from common.enums import LogFunctionStateEnum, LoggingLevelEnum
 from common.logger import BaseLogger
-from sqlalchemy import update
-
-from aibackend.settings import DBSessionContext
+from tortoise.exceptions import DoesNotExist
 
 T = TypeVar("T")
 

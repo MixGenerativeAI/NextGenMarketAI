@@ -13,7 +13,7 @@ from main import app  # noqa: E402
 def test_health_api():
     """Test health API endpoint functionality."""
     print("🧪 Testing Health API endpoint...")
-    
+
     client = TestClient(app)
     response = client.get("/api/v1/health")
 
@@ -23,11 +23,13 @@ def test_health_api():
     # Check response data
     data = response.json()
     assert data["success"] is True, f"Expected success=True, got {data['success']}"
-    assert data["message"] == "Service is healthy.", f"Expected 'Service is healthy.', got {data['message']}"
+    assert (
+        data["message"] == "Service is healthy."
+    ), f"Expected 'Service is healthy.', got {data['message']}"
     assert "timestamp" in data, "Timestamp field missing"
     assert "data" in data, "Data field missing"
     assert "errors" in data, "Errors field missing"
-    
+
     print("✅ Health API test passed!")
     print(f"📝 Response: {data}")
     return True
@@ -36,7 +38,7 @@ def test_health_api():
 def test_health_api_snapshot():
     """Test health API response using manual snapshot comparison."""
     print("📸 Testing Health API snapshot...")
-    
+
     client = TestClient(app)
     response = client.get("/api/v1/health")
     data = response.json()
@@ -53,8 +55,10 @@ def test_health_api_snapshot():
     }
 
     # Manual snapshot assertion (equivalent to snapshot testing)
-    assert snapshot_data == expected_snapshot, f"Snapshot mismatch! Expected: {expected_snapshot}, Got: {snapshot_data}"
-    
+    assert (
+        snapshot_data == expected_snapshot
+    ), f"Snapshot mismatch! Expected: {expected_snapshot}, Got: {snapshot_data}"
+
     print("✅ Health API snapshot test passed!")
     print(f"📸 Snapshot data: {snapshot_data}")
     return True
@@ -65,21 +69,21 @@ def run_all_tests():
     print("=" * 60)
     print("🚀 HEALTH API TEST SUITE")
     print("=" * 60)
-    
+
     try:
         # Test 1: Basic functionality
         test_health_api()
         print()
-        
+
         # Test 2: Snapshot testing
         test_health_api_snapshot()
         print()
-        
+
         print("=" * 60)
         print("🎉 ALL TESTS PASSED! Health API is working correctly.")
         print("=" * 60)
         return True
-        
+
     except Exception as e:
         print(f"❌ TEST FAILED: {e}")
         print("=" * 60)
