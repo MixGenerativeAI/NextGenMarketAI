@@ -1,27 +1,31 @@
 """This module define BusinessFinanceLog."""
-from typing import TYPE_CHECKING
-from uuid import UUID
+import datetime
 
-from common.utils import ModelPrefixRegistry
-from fastapi_babel import lazy_gettext as _
-from revenue.models import BaseFinanceLogModel
-from sqlmodel import Field, Relationship
+from tortoise.fields import DateField, ForeignKeyField
+from tortoise.models import Model
 
-if TYPE_CHECKING:
-    from .business_details import BusinessDetails
+from aibackend.revenue.models import BaseFinanceLogModel
 
 
-class BusinessFinanceLog(BaseFinanceLogModel, table=True):
+class BusinessFinanceLog(BaseFinanceLogModel, Model):
     """Define BusinessFinanceLog model."""
 
-    __tablename__ = ModelPrefixRegistry.resolve(__name__, "business_finance_log")
-    __table_args__ = {"comment": "Business Finance Log."}
-
-    business_details_id: UUID = Field(
-        foreign_key=ModelPrefixRegistry.resolve(__name__, "business_details") + ".id",
+    business_details = ForeignKeyField(
+        "models.BusinessDetails",
         nullable=False,
-        description=_("Business ID associated with this finance log."),
+        description="Business ID associated with this finance log.",
     )
-    business_details: "BusinessDetails" = Relationship(
-        back_populates="business_finance_log"
+
+    start_date: datetime.datetime = DateField(
+        null=False,
+        description="Timestamp when the record was created.",
     )
+
+    end_date: datetime.datetime = DateField(
+        null=False,
+        description="Timestamp when the record was created.",
+    )
+
+    class Meta:
+        table = "business_business_finance_log"
+        table_description = "Business Finance Log."

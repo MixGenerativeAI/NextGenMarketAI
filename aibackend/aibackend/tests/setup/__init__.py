@@ -1,2 +1,2 @@
-from .setup_test_database import setup_test_database
+from .setup_test_database import *
 from .test_client import TestClient

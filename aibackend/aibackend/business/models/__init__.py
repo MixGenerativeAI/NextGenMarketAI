@@ -1,3 +1,3 @@
-from aibackend.business.models.business_address import BusinessAddress
-from aibackend.business.models.business_details import BusinessDetails
-from aibackend.business.models.business_finance_log import BusinessFinanceLog
+from .business_address import BusinessAddress
+from .business_details import BusinessDetails
+from .business_finance_log import BusinessFinanceLog

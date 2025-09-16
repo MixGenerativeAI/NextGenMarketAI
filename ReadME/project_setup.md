@@ -62,9 +62,12 @@ Before starting the development server, run the following command to apply datab
 cd NextGenMarketAI\aibackend\aibackend>
 ```
 ```aiignore
-alembic upgrade head
+aerich upgrade
 ```
-
+Populate the database.
+```aiignore
+poetry run populate_db
+```
 
 ### Note
 
@@ -74,10 +77,15 @@ If you want to create new migrations after changing the models or created new mo
 cd NextGenMarketAI\aibackend\aibackend>
 ```
 ```aiignore
-alembic revision --autogenerate -m "your custom message"
+ aerich migrate --name <your_migration_message>
+```
+Apply migrations on database.
+```aiignore
+aerich upgrade
 ```
 
 ### To start a project run command
+`Run project in aibackend/`
 ```aiignore
 poetry run uvicorn aibackend.main:app --reload
 ```
@@ -90,8 +98,9 @@ You should now be able to access the application at `http://127.0.0.1:8000/` ğŸš
 ---
 
 ### Run Test case
+`Run test case in aibackend/`
 ```aiignore
-poetry run --directory aibackend pytest -s -vv
+poetry run pytest -s -vv
 ```
 
 ## ğŸ¤ Contributing

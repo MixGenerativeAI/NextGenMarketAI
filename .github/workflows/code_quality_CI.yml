@@ -54,9 +54,15 @@ jobs:
 
       - name: Run Pre-Commit Check
         run: |
-          poetry run --directory aibackend pre-commit run --all-files
+          cd aibackend
+          poetry run pre-commit run --all-files
+
+      - name: Populate Database
+        run: |
+          cd aibackend
+          poetry run populate_db
 
       - name: Run Test
         run: |
-          cd aibackend/aibackend
+          cd aibackend
           poetry run pytest -s -vv

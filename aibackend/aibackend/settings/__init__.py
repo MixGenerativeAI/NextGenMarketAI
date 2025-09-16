@@ -1,1 +1,1 @@
-from .database import *
+from .app_initializer import AppInitializer

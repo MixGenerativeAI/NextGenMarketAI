@@ -1,42 +1,58 @@
 """This module defines the BusinessDetails model, which represents business details associated with a user if the user type is Business."""
-from typing import TYPE_CHECKING, List
-from uuid import UUID
+from typing import TYPE_CHECKING, Optional
 
-from common.models import BaseCharLengths, BaseModel, SoftDeleteModel, TimestampModel
-from common.utils import ModelPrefixRegistry
-from fastapi_babel import lazy_gettext as _
-from sqlmodel import Field, Relationship
+from tortoise.fields import CharField, DatetimeField, ForeignKeyField
+from tortoise.models import Model
+
+from aibackend.common.models import (
+    BaseCharLengths,
+    BaseModel,
+    SoftDeleteModel,
+    TimestampModel,
+)
 
 if TYPE_CHECKING:
-    from user.models import User
-
-    from .business_address import BusinessAddress
-    from .business_finance_log import BusinessFinanceLog
+    from datetime import datetime
 
 
-class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, table=True):
+class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, Model):
     """This class represents business details associated with a user if the user type is Business."""
 
-    __tablename__ = ModelPrefixRegistry.resolve(__name__, "business_details")
-    __table_args__ = {
-        "comment": "Business details associated with a user if user type is Business."
-    }
-
-    business_name: str = Field(
+    business_name: str = CharField(
         max_length=BaseCharLengths.CHAR_LEN_50,
         nullable=False,
-        description=_("Business name."),
+        description="Business name.",
     )
-    user_id: UUID = Field(
-        foreign_key=ModelPrefixRegistry.resolve("aibackend.user.models.user", "user")
-        + ".id",
+    user = ForeignKeyField(
+        "models.User",
         nullable=False,
-        description=_("User ID who owns this business."),
+        description="User ID who owns this business.",
     )
-    user: "User" = Relationship(back_populates="business_details")
-    business_address: List["BusinessAddress"] = Relationship(
-        back_populates="business_details"
+    category = ForeignKeyField(
+        "models.Category",
+        nullable=False,
+        description="Business category associated with this business.",
     )
-    business_finance_log: List["BusinessFinanceLog"] = Relationship(
-        back_populates="business_details"
+    sub_category = ForeignKeyField(
+        "models.SubCategory",
+        nullable=False,
+        description="Business associated with this subcategory.",
     )
+    business_url: Optional[str] = CharField(
+        max_length=BaseCharLengths.CHAR_LEN_75,
+        nullable=True,
+        description="Business website URL.",
+    )
+
+    established_at: "datetime" = DatetimeField(
+        null=False,
+        description="The date the business was established.",
+    )
+
+    class Meta:
+        """Meta class definition."""
+
+        table = "business_business_details"
+        table_description = (
+            "Business details associated with a user(owner) if user type is Business."
+        )

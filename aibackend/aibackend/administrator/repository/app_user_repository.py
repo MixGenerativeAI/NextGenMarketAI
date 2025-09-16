@@ -1,6 +1,6 @@
 """This module defines the AppUserRepository for managing `AppUser` instances."""
-from administrator.models import AppUser
-from common.repositories import BaseRepository
+from aibackend.administrator.models import AppUser
+from aibackend.common.repositories import BaseRepository
 
 
 class AppUserRepository(BaseRepository):

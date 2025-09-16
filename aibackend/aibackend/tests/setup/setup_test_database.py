@@ -1,47 +1,43 @@
-"""Setup and teardown of a test database for the test suite."""
-import os
-
+"""Pytest fixtures for setting up and tearing down a test database."""
 import pytest
-from alembic import command
-from alembic.config import Config
-from settings.database.database_session_manager import DatabaseSessionManager
-from sqlalchemy_utils import create_database, database_exists, drop_database
+from tests.setup.test_database_helper import manage_db
 
-TEST_DB_URL = "postgresql+psycopg2://postgres:root@localhost:5432/test_db"
+from aibackend.settings.database import DatabaseInitializer
+
+
+@pytest.fixture(scope="session")
+def anyio_backend():
+    """
+    Pytest fixture that specifies the anyio backend to use.
+
+    This fixture is used to tell pytest which anyio backend to use when running tests. In this case, we are using
+    the "asyncio" backend which is the default anyio backend. This fixture is marked as `scope="session"` which means
+    that it will only be run once for the entire test session.
+    """
+    return "asyncio"
 
 
 @pytest.fixture(scope="session", autouse=True)
-def setup_test_database():
+async def db_session():
     """
-    Set up a test database that is torn down after all tests run.
+    Pytest fixture that creates a test database before running all tests and removes it after all tests have finished.
 
-    This fixture creates a test database at the URL specified in TEST_DB_URL,
-    applies all migrations to it, and then tears it down after all tests have
-    run. The database session is yielded to the tests.
+    This fixture creates a test database before running all tests. It also ensures that the database is properly cleaned up
+    after all tests have finished. This fixture is marked as `autouse=True` which means that pytest will automatically
+    run this fixture for all tests in this package without needing to explicitly reference it in the test.
 
-    NOTE: This fixture is marked as autouse=True, so it will be run automatically
-    before all tests, and its result will be available to all tests without
-    needing to be explicitly passed in as an argument.
+    The fixture is also marked as `scope="session"` which means that it will only be run once for the entire test session.
+    This is important because creating a database is an expensive operation that shouldn't be repeated for each test.
     """
-    os.environ["DATABASE_URL"] = TEST_DB_URL
+    test_db_name = "test_db"
+    test_db_url = f"postgres://postgres:root@localhost:5432/{test_db_name}"
 
-    if database_exists(TEST_DB_URL):
-        drop_database(TEST_DB_URL)
-    create_database(TEST_DB_URL)
+    await manage_db(f"DROP DATABASE IF EXISTS {test_db_name} WITH (FORCE)")
+    await manage_db(f"CREATE DATABASE {test_db_name}")
 
-    # Change to the correct directory for alembic operations
-    original_cwd = os.getcwd()
-    alembic_dir = os.path.join(os.path.dirname(__file__), "../..")
-    os.chdir(alembic_dir)
-
-    try:
-        alembic_cfg = Config("alembic.ini")
-        alembic_cfg.set_main_option("sqlalchemy.url", TEST_DB_URL)
-        command.upgrade(alembic_cfg, "head")
-    finally:
-        os.chdir(original_cwd)
-    database_session = DatabaseSessionManager()
-
-    yield database_session
-
-    drop_database(TEST_DB_URL)
+    db_initializer = DatabaseInitializer(db_url=test_db_url)
+    db_initializer.generate_tortoise_orm_dict()
+    await db_initializer.init()
+    yield
+    await db_initializer.close()
+    await manage_db(f"DROP DATABASE {test_db_name} WITH (FORCE)")
