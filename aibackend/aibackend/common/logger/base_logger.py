@@ -36,7 +36,6 @@ class BaseLogger:
         logger_type: "LoggingLevelEnum" = LoggingLevelEnum.INFO,
         arguments: Optional[dict] = None,
         state: Optional["LogFunctionStateEnum"] = None,
-        
     ) -> None:
         """
         Log a message indicating the state of function execution.
@@ -62,7 +61,9 @@ class BaseLogger:
             None, as the function performs logging without returning any value.
         """
         function_name = inspect.currentframe().f_back.f_code.co_name
-        state_message = self.state_messages.get(state, "Executing")  # fallback to "Executing"
+        state_message = self.state_messages.get(
+            state, "Executing"
+        )  # fallback to "Executing"
         message = f"__{state_message} function__: {function_name}"
         if log_text:
             message += f" : {log_text}."
