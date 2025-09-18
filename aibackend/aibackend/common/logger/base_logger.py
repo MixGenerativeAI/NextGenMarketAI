@@ -23,6 +23,12 @@ class BaseLogger:
         self.instance = instance
         self.class_name = self.instance.__class__.__name__
         self.logger = structlog.get_logger(self.instance.__module__)
+        self.state_messages = {
+            LogFunctionStateEnum.ENTRY: "Execution started",
+            LogFunctionStateEnum.EXIT: "Executed",
+            LogFunctionStateEnum.IN_PROCESSING: "Processing",
+            LogFunctionStateEnum.ERROR: "Error in",
+        }
         self._log_initialization()
 
     def _log_initialization(self) -> None:
