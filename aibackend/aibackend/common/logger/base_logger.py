@@ -36,7 +36,7 @@ class BaseLogger:
         logger_type: "LoggingLevelEnum" = LoggingLevelEnum.INFO,
         arguments: Optional[dict] = None,
         state: Optional["LogFunctionStateEnum"] = None,
-        is_entry: Optional[bool] = None,
+        
     ) -> None:
         """
         Log a message indicating the state of function execution.
@@ -62,30 +62,8 @@ class BaseLogger:
             None, as the function performs logging without returning any value.
         """
         function_name = inspect.currentframe().f_back.f_code.co_name
-
-        # Handle backward compatibility with is_entry parameter
-        if state is None:
-            if is_entry is None:
-                # Default to ENTRY if nothing specified
-                state = LogFunctionStateEnum.ENTRY
-            else:
-                # Convert old is_entry boolean to new enum
-                state = (
-                    LogFunctionStateEnum.ENTRY
-                    if is_entry
-                    else LogFunctionStateEnum.EXIT
-                )
-
-        # Map state enum to appropriate message prefix
-        state_messages = {
-            LogFunctionStateEnum.ENTRY: "Executing",
-            LogFunctionStateEnum.EXIT: "Executed",
-            LogFunctionStateEnum.IN_PROCESSING: "Processing",
-            LogFunctionStateEnum.ERROR: "Error in",
-        }
-
-        state_prefix = state_messages.get(state, "Executing")
-        message = f"__{state_prefix} function__: {function_name}"
+        state_message = self.state_messages.get(state, "Executing")  # fallback to "Executing"
+        message = f"__{state_message} function__: {function_name}"
         if log_text:
             message += f" : {log_text}."
         return self._log(logger_type.value.lower(), message, arguments)
