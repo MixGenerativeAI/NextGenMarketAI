@@ -3,7 +3,7 @@ from typing import Dict
 
 from tortoise import Tortoise
 
-from aibackend.common.enums import LoggingLevelEnum
+from aibackend.common.enums import LoggingLevelEnum, LogFunctionStateEnum
 from aibackend.common.logger import BaseLogger
 from aibackend.settings.base import INSTALLED_APPS
 
@@ -59,7 +59,7 @@ class DatabaseInitializer:
         self.logger.log_function(
             log_text="Generating Tortoise ORM database configurations",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
             arguments={"database": self.db_url},
         )
         await Tortoise.init(config=self.generate_tortoise_orm_dict())
