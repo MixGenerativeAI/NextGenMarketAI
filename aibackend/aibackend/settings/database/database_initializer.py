@@ -3,7 +3,7 @@ from typing import Dict
 
 from tortoise import Tortoise
 
-from aibackend.common.enums import LoggingLevelEnum, LogFunctionStateEnum
+from aibackend.common.enums import LogFunctionStateEnum, LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
 from aibackend.settings.base import INSTALLED_APPS
 

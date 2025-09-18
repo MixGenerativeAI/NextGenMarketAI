@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 from typing import Dict
 
-from aibackend.common.enums import LoggingLevelEnum, LogFunctionStateEnum
+from aibackend.common.enums import LogFunctionStateEnum, LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
 from aibackend.settings.database import DatabaseInitializer
 from aibackend.settings.env_config import EnvResolver

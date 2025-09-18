@@ -3,7 +3,7 @@ from typing import Any
 
 from fastapi import FastAPI
 
-from aibackend.common.enums import LoggingLevelEnum, LogFunctionStateEnum
+from aibackend.common.enums import LogFunctionStateEnum, LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
 from aibackend.common.routers.base_api_router import base_api_router
 from aibackend.settings.database.database_initializer import DatabaseInitializer
