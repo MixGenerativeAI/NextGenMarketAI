@@ -10,14 +10,16 @@ class BaseAPIResponse:
     Represent a standard API response.
 
     This class is designed to encapsulate the common structure of an API response, including success status,
-    message, optional data, errors, and a timestamp. It provides a method to easily convert its instance
-    into a dictionary for serialization or logging purposes.
+    message, optional data, errors, version information, and a timestamp. It provides a method to easily convert 
+    its instance into a dictionary for serialization or logging purposes.
 
     :ivar success: Indicates the success status of the API response.
     :ivar message: Provides a descriptive message about the API response.
     :ivar data: Contains optional data associated with the API response.
     :ivar errors: Holds optional error details in a dictionary format.
     :ivar timestamp: Captures the time the response was created, in ISO 8601 format.
+    :ivar version: API version information in semantic versioning format.
+    :ivar api_status: Current API status and support information for enterprise users.
     """
 
     success: bool
@@ -25,6 +27,8 @@ class BaseAPIResponse:
     data: Optional[Any] = None
     errors: Optional[Dict[str, Any]] = None
     timestamp: str = field(default_factory=lambda: datetime.utcnow().isoformat())
+    version: str = "v0.1.0-beta"
+    api_status: str = "Beta Release - Features may be subject to change. For support, contact our development team."
 
     def to_dict(self) -> Dict[str, Any]:
         """
