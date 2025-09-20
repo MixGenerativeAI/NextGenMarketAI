@@ -124,6 +124,12 @@ class BaseRepository(Generic[T]):
             state=LogFunctionStateEnum.ENTRY,
         )
         queryset = self.model.filter(**filters)
+        if only_fields:
+            queryset = (
+                queryset.values_list(*only_fields, flat=True)
+                if len(only_fields) == 1
+                else queryset.values(*only_fields)
+            )
         self.logger.log_function(
             log_text=f"Retrieved {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,

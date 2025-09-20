@@ -20,6 +20,7 @@ class BaseValidator:
         """
         self.field_name = field_name
         self.value = value
+        self.field_type = None
 
     @classmethod
     def validate(cls, data: BaseModel) -> BaseModel:
@@ -40,32 +41,14 @@ class BaseValidator:
         """
         provided_fields = data.model_dump(exclude_unset=True)
         for field_name, value in provided_fields.items():
-            field_type = data.__annotations__.get(field_name)
-            cls._is_optional(field_type, field_name)
             validator = cls(field_name, value)
             validator.validate_no_injection()
             validator.validate_required()
         return data
 
     @staticmethod
-    def _is_optional(field_type: Any, field_name: str) -> bool:
-        """
-        Check if a field is optional.
-
-        This method takes a field type and field name as input and checks if the field type is a Union and if None is one of the Union's arguments.
-        If so, it raises an HTTPException with a status code of 400 and a detail message indicating that the field is required.
-
-        :param
-            field_type: The type of the field to be checked.
-        :param
-            field_name: The name of the field to be checked.
-        :return:
-            bool: True if the field is optional, False otherwise.
-        :raises
-            HTTPException: If the field is not optional.
-        """
-        if get_origin(field_type) is Union and type(None) in get_args(field_type):
-            raise HTTPException(status_code=400, detail=f"{field_name} is required")
+    def _is_optional(field_type: Any) -> bool:
+        return get_origin(field_type) is Union and type(None) in get_args(field_type)
 
     def validate_required(self) -> Any:
         """
@@ -80,7 +63,7 @@ class BaseValidator:
         :raises
             HTTPException: If the input value is None.
         """
-        if self.value is None:
+        if not self._is_optional(self.field_type) and self.value is None:
             raise HTTPException(
                 status_code=400, detail=f"{self.field_name} is required"
             )
