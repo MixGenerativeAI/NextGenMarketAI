@@ -2,6 +2,9 @@
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, Any, Dict, List
 
+from ..enums import LoggingLevelEnum
+from ..logger import BaseLogger
+
 if TYPE_CHECKING:
     from pydantic import BaseModel
 
@@ -24,6 +27,7 @@ class BaseApiView(ABC):
         :param input_data: Input data to be processed by the view.
         """
         self.input_data = input_data
+        self.logger = BaseLogger(instance=self)
 
     @classmethod
     def from_input(cls, input_data: Dict[str, Any]) -> "BaseApiView":
@@ -57,6 +61,23 @@ class BaseApiView(ABC):
         if self.validator_class:
             return self.validator_class.validate(input_data)
         raise Exception("Validator class not defined.")
+
+    def process_request(self) -> None:
+        """
+        Process the input request.
+
+        This method logs the input request using the logger and then calls the process_view method to process the input data.
+
+        :param self: The BaseApiView object.
+        :return: None
+        """
+        self.logger.log_function(
+            log_text=f"{self.__class__.__name__.upper()}_REQUEST Received",
+            logger_type=LoggingLevelEnum.INFO,
+            is_entry=True,
+            arguments={"input_data": self.input_data},
+        )
+        return self.process_view()
 
     @abstractmethod
     def process_view(self) -> NotImplementedError:

@@ -21,4 +21,4 @@ def get_revenue(input_data: RevenueInputType) -> Dict[str, Any]:
     :rtype: Dict[str, Any]
     """
     view = RevenueView.from_input(input_data)
-    return view.process_view()
+    return view.process_request()
