@@ -10,7 +10,7 @@ class BaseAPIResponse:
     Represent a standard API response.
 
     This class is designed to encapsulate the common structure of an API response, including success status,
-    message, optional data, errors, version information, and a timestamp. It provides a method to easily convert 
+    message, optional data, errors, version information, and a timestamp. It provides a method to easily convert
     its instance into a dictionary for serialization or logging purposes.
 
     :ivar success: Indicates the success status of the API response.
