@@ -1,11 +1,11 @@
-"""This module defines the `BaseAPIResponse` class."""
+"""This module defines the `BaseResponseType` class."""
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from typing import Any, Dict, Optional
 
 
 @dataclass
-class BaseAPIResponse:
+class BaseResponseType:
     """
     Represent a standard API response.
 
@@ -21,7 +21,7 @@ class BaseAPIResponse:
     """
 
     success: bool
-    message: str
+    message: Optional[Any] = None
     data: Optional[Any] = None
     errors: Optional[Dict[str, Any]] = None
     timestamp: str = field(default_factory=lambda: datetime.utcnow().isoformat())

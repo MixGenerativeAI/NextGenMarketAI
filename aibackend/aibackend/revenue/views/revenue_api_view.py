@@ -1,23 +1,30 @@
-from fastapi.responses import JSONResponse
+"""This module provides the RevenueView class, which handles the revenue report view."""
+from typing import Any, Dict
 
 from aibackend.common.views import BaseApiView
 
 from .input_data_type import RevenueInputType
+from .response_data_type import RevenueResponseType
 from .validators import RevenueValidator
 
 
 class RevenueView(BaseApiView):
+    """This class handles the revenue report view."""
+
     input_type = RevenueInputType
     validator_class = RevenueValidator
     description = ["Fetch revenue report"]
 
-    def process_view(self):
-        return JSONResponse(
-            content={
-                "success": True,
-                "city": self.input_data.city,
-                "period": f"{self.input_data.start_date} to {self.input_data.end_date}"
-                if self.input_data.start_date and self.input_data.end_date
-                else "All Time",
-            }
-        )
+    def process_view(self) -> Dict[str, Any]:
+        """
+        Process revenue report view.
+
+        This method processes the revenue report view, returning a dictionary containing the company name and success status.
+
+        :return: A dictionary containing the company name and success status.
+        :rtype: Dict[str, Any]
+        """
+        return RevenueResponseType(
+            company_name="Revenue",
+            success=True,
+        ).to_dict()

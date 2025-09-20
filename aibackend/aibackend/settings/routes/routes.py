@@ -1,3 +1,4 @@
+"""This module defines the main API router for the application."""
 from fastapi import APIRouter
 
 from aibackend.common.routers import health_router
