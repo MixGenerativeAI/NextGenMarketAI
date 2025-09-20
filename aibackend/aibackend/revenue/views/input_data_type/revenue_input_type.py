@@ -1,12 +1,11 @@
 from dataclasses import dataclass
-from typing import TYPE_CHECKING, Optional
+from datetime import date
+from typing import Optional
 
-if TYPE_CHECKING:
-    from datetime import date
+from pydantic import BaseModel
 
 
-@dataclass
-class RevenueInputType:
+class RevenueInputType(BaseModel):
     city: str
-    start_date: Optional["date"] = None
-    end_date: Optional["date"] = None
+    start_date: Optional[date] = None
+    end_date: Optional[date] = None

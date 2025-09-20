@@ -11,16 +11,13 @@ class RevenueView(BaseApiView):
     validator_class = RevenueValidator
     description = ["Fetch revenue report"]
 
-    def __init__(self, input_data: RevenueInputType):
-        self.input_data = self.run_validation(input_data)
-
     def process_view(self):
         return JSONResponse(
             content={
                 "success": True,
-                "city": self.input_type.city,
-                "period": f"{self.input_type.start_date} to {self.input_type.end_date}"
-                if self.input_type.start_date and self.input_type.end_date
+                "city": self.input_data.city,
+                "period": f"{self.input_data.start_date} to {self.input_data.end_date}"
+                if self.input_data.start_date and self.input_data.end_date
                 else "All Time",
             }
         )
