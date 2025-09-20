@@ -2,7 +2,7 @@
 from abc import ABC, abstractmethod
 from typing import TYPE_CHECKING, Any, Dict, List
 
-from ..enums import LoggingLevelEnum
+from ..enums import LogFunctionStateEnum, LoggingLevelEnum
 from ..logger import BaseLogger
 
 if TYPE_CHECKING:
@@ -19,6 +19,46 @@ class BaseApiView(ABC):
     permission_classes: List = []
     description: List[str]
     input_data: Dict = None
+
+    def __init_subclass__(cls, **kwargs: Any) -> None:
+        """Initialize a subclass of BaseApiView."""
+        super().__init_subclass__(**kwargs)
+        cls.__check_description_added(cls)
+        cls.__check_validator_class_added(cls)
+
+    @staticmethod
+    def __check_description_added(subclass: "BaseApiView") -> None:
+        """
+        Check if the given subclass has a valid 'description' attribute.
+
+        A valid 'description' attribute is a non-empty list of strings with at least one non-empty string.
+
+        If the 'description' attribute is invalid, a TypeError is raised with a message indicating the problem.
+        """
+        desc = getattr(subclass, "description", None)
+        if not bool(
+            desc
+            and isinstance(desc, list)
+            and any(isinstance(d, str) and d.strip() for d in desc)
+        ):
+            raise TypeError(
+                f"{subclass.__name__} must define a non-empty 'description' attribute."
+            )
+
+    @staticmethod
+    def __check_validator_class_added(subclass: "BaseApiView") -> None:
+        """
+        Check if the given subclass has a valid 'validator_class' attribute.
+
+        :param subclass: The subclass to be checked.
+        :return: None
+        :raises TypeError: If the 'validator_class' attribute is invalid.
+        """
+        validator = getattr(subclass, "validator_class", None)
+        if validator is None:
+            raise TypeError(
+                f"{subclass.__name__} must define a 'validator_class' attribute."
+            )
 
     def __init__(self, input_data: Dict = None) -> None:
         """
@@ -62,19 +102,19 @@ class BaseApiView(ABC):
             return self.validator_class.validate(input_data)
         raise Exception("Validator class not defined.")
 
-    def process_request(self) -> None:
+    def process_request(self) -> NotImplementedError:
         """
         Process the input request.
 
         This method logs the input request using the logger and then calls the process_view method to process the input data.
 
         :param self: The BaseApiView object.
-        :return: None
+        :return: NotImplementedError
         """
         self.logger.log_function(
             log_text=f"{self.__class__.__name__.upper()}_REQUEST Received",
             logger_type=LoggingLevelEnum.INFO,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
             arguments={"input_data": self.input_data},
         )
         return self.process_view()

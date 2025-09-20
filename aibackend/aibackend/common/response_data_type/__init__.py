@@ -1,1 +1,1 @@
-from .base_api_response import BaseResponseType
+from .base_response_type import BaseResponseType
