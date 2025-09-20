@@ -10,7 +10,7 @@ revenue_router = APIRouter(prefix="/get_revenue", tags=["Revenue"])
 
 
 @revenue_router.post("", tags=["Revenue"])
-def get_revenue(input_data: RevenueInputType) -> Dict[str, Any]:
+async def get_revenue(input_data: RevenueInputType) -> Dict[str, Any]:
     """
     Get the revenue report based on the given input data.
 
@@ -21,4 +21,4 @@ def get_revenue(input_data: RevenueInputType) -> Dict[str, Any]:
     :rtype: Dict[str, Any]
     """
     view = RevenueView.from_input(input_data)
-    return view.process_request()
+    return await view.process_request()

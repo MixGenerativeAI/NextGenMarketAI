@@ -102,7 +102,7 @@ class BaseApiView(ABC):
             return self.validator_class.validate(input_data)
         raise Exception("Validator class not defined.")
 
-    def process_request(self) -> NotImplementedError:
+    async def process_request(self) -> NotImplementedError:
         """
         Process the input request.
 
@@ -117,10 +117,10 @@ class BaseApiView(ABC):
             state=LogFunctionStateEnum.ENTRY,
             arguments={"input_data": self.input_data},
         )
-        return self.process_view()
+        return await self.process_view()
 
     @abstractmethod
-    def process_view(self) -> NotImplementedError:
+    async def process_view(self) -> NotImplementedError:
         """
         Process input data according to the view's logic.
 
