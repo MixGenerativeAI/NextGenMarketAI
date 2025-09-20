@@ -4,7 +4,7 @@ from typing import Any, Dict, Generic, List, Optional, Tuple, Type, TypeVar
 
 from tortoise.exceptions import DoesNotExist
 
-from aibackend.common.enums import LoggingLevelEnum
+from aibackend.common.enums import LogFunctionStateEnum, LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
 
 T = TypeVar("T")
@@ -64,7 +64,7 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Creating new instance of {self.model.__name__} with data: {data} and defaults: {defaults}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         values = {**data, **(defaults or {})}
         instance = await self.model.create(**values)
@@ -74,7 +74,7 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Created instance of {self.model.__name__} with id: {instance.id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return instance
 
@@ -95,7 +95,7 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Retrieving instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         try:
             instance = await self.model.get(id=obj_id)
@@ -118,13 +118,13 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Retrieving instances of {self.model.__name__} with filters: {filters}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         queryset = self.model.filter(**filters)
         self.logger.log_function(
             log_text=f"Retrieved {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return queryset
 
@@ -167,7 +167,7 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Updating instance of {self.model.__name__} with ID {obj_id} using data: {data}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         instance = await self.get_by_id(obj_id)
         if not instance:
@@ -184,7 +184,7 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Updated instance of {self.model.__name__} with ID {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return instance
 
@@ -209,14 +209,14 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Updating instance of {self.model.__name__} matching filters: {filters} with data: {update_data}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         queryset = await self.get_all(**filters)
         updated_count = await queryset.update(**update_data)
         self.logger.log_function(
             log_text=f"Updated {updated_count} {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return updated_count
 
@@ -242,7 +242,7 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Updating or creating instance of {self.model.__name__} with data: {data} and default data: {defaults}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         instance = await (await self.get_all(filters=data)).first()
         created = False
@@ -267,7 +267,7 @@ class BaseRepository(Generic[T]):
                 f" with data: {data} and default data: {defaults}"
             ),
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return instance, created
 
@@ -287,14 +287,14 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Deleting instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         instance = await self.get_by_id(obj_id)
         await instance.delete()
         self.logger.log_function(
             log_text=f"Deleted instance of {self.model.__name__} with ID: {obj_id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return True
 
@@ -319,7 +319,7 @@ class BaseRepository(Generic[T]):
             self.logger.log_function(
                 f"Retrieved existing {self.model.__name__} instance with ID: {instance.id}",
                 logger_type=LoggingLevelEnum.DEBUG,
-                is_entry=True,
+                state=LogFunctionStateEnum.ENTRY,
             )
             return instance, False
 
@@ -328,7 +328,7 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             f"Created new {self.model.__name__} instance with ID: {instance.id}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         return instance, True
 
@@ -346,13 +346,13 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             f"Bulk creating {len(instances)} {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         await self.model.bulk_create(instances)
         self.logger.log_function(
             f"Bulk created {len(instances)} {self.model.__name__} instances successfully",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
 
     async def bulk_update_instances(
@@ -373,12 +373,12 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             f"Bulk updating {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         await self.model.bulk_update(instances, fields=fields)
 
         self.logger.log_function(
             f"Successfully bulk updated {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.INFO,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )

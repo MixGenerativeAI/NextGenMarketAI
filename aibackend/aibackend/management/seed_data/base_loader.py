@@ -3,7 +3,7 @@ import csv
 from pathlib import Path
 from typing import Dict
 
-from aibackend.common.enums import LoggingLevelEnum
+from aibackend.common.enums import LogFunctionStateEnum, LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
 from aibackend.settings.database import DatabaseInitializer
 from aibackend.settings.env_config import EnvResolver
@@ -43,7 +43,7 @@ class BaseLoader:
         self.logger.log_function(
             log_text=f"Populating Data for {self.__class__.__name__}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=True,
+            state=LogFunctionStateEnum.ENTRY,
         )
         await self.db_initializer.init()
         async for row in self._read_csv():
@@ -51,7 +51,7 @@ class BaseLoader:
         self.logger.log_function(
             log_text=f"Populated Data for {self.__class__.__name__}",
             logger_type=LoggingLevelEnum.DEBUG,
-            is_entry=False,
+            state=LogFunctionStateEnum.EXIT,
         )
         await self.db_initializer.close()
 

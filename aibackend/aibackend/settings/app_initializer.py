@@ -3,7 +3,7 @@ from typing import Any
 
 from fastapi import FastAPI
 
-from aibackend.common.enums import LoggingLevelEnum
+from aibackend.common.enums import LogFunctionStateEnum, LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
 from aibackend.settings.database.database_initializer import DatabaseInitializer
 from aibackend.settings.env_config import EnvResolver
@@ -47,7 +47,7 @@ class AppInitializer(FastAPI):
             self.logger.log_function(
                 log_text="Starting Tortoise ORM database initialization",
                 logger_type=LoggingLevelEnum.DEBUG,
-                is_entry=True,
+                state=LogFunctionStateEnum.ENTRY,
             )
             db_initializer = DatabaseInitializer(self.env.database_url)
             await db_initializer.init()
@@ -58,7 +58,7 @@ class AppInitializer(FastAPI):
             self.logger.log_function(
                 log_text="Shutting down Tortoise ORM connections",
                 logger_type=LoggingLevelEnum.DEBUG,
-                is_entry=True,
+                state=LogFunctionStateEnum.EXIT,
             )
             db_initializer = DatabaseInitializer(self.env.database_url)
             await db_initializer.close()
