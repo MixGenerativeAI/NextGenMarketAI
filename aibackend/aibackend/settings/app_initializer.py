@@ -5,9 +5,9 @@ from fastapi import FastAPI
 
 from aibackend.common.enums import LoggingLevelEnum
 from aibackend.common.logger import BaseLogger
-from aibackend.common.routers.base_api_router import base_api_router
 from aibackend.settings.database.database_initializer import DatabaseInitializer
 from aibackend.settings.env_config import EnvResolver
+from aibackend.settings.routes import router
 
 
 class AppInitializer(FastAPI):
@@ -36,7 +36,7 @@ class AppInitializer(FastAPI):
 
     def _configure_routes(self) -> None:
         """Register application routes."""
-        self.include_router(base_api_router)
+        self.include_router(router)
 
     def _configure_events(self) -> None:
         """Register startup and shutdown events."""

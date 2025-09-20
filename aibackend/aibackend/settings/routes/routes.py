@@ -1,0 +1,9 @@
+from fastapi import APIRouter
+
+from aibackend.common.routers import health_router
+from aibackend.revenue.routers import revenue_router
+
+router = APIRouter(prefix="/api/v1")
+
+router.include_router(health_router)
+router.include_router(revenue_router)
