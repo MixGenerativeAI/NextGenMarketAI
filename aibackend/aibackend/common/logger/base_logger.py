@@ -59,10 +59,7 @@ class BaseLogger:
                 Defaults to None.
         :param
             state: Indicates the state of function execution using LogFunctionStateEnum.
-                Defaults to LogFunctionStateEnum.ENTRY if neither state nor is_entry is provided.
-        :param
-            is_entry: DEPRECATED. Use 'state' parameter instead.
-                Indicates whether the log is for function start (True) or completion (False).
+                Defaults to LogFunctionStateEnum.ENTRY if not provided.
         :return:
             None, as the function performs logging without returning any value.
         """
