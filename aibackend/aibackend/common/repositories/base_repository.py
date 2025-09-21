@@ -103,7 +103,9 @@ class BaseRepository(Generic[T]):
         except DoesNotExist:
             raise DoesNotExist
 
-    async def get_all(self, filters: Dict[str, Any]) -> List[T]:
+    async def get_all(
+        self, filters: Dict[str, Any], only_fields: List = None
+    ) -> List[T]:
         """
         Retrieve all instances of a model with given filters.
 
@@ -115,12 +117,19 @@ class BaseRepository(Generic[T]):
         :return:
             A list of model instances that match the filtering criteria.
         """
+        filters = {k: v for k, v in filters.items() if v is not None}
         self.logger.log_function(
-            log_text=f"Retrieving instances of {self.model.__name__} with filters: {filters}",
+            log_text=f"Retrieving instances of {self.model.__name__} with filters: {filters} and only fields: {only_fields}",
             logger_type=LoggingLevelEnum.DEBUG,
             state=LogFunctionStateEnum.ENTRY,
         )
         queryset = self.model.filter(**filters)
+        if only_fields:
+            queryset = (
+                queryset.values_list(*only_fields, flat=True)
+                if len(only_fields) == 1
+                else queryset.values(*only_fields)
+            )
         self.logger.log_function(
             log_text=f"Retrieved {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,
