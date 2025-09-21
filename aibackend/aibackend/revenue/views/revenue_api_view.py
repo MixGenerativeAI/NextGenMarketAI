@@ -1,12 +1,15 @@
 """This module provides the RevenueView class, which handles the revenue report view."""
-from typing import Any, Dict
+from typing import TYPE_CHECKING
 
 from aibackend.business.services import BusinessServices
 from aibackend.common.views import BaseApiView
 
 from .input_data_type import RevenueInputType
-from .response_data_type import RevenueResponseType
+from .resolver import RevenueResolver
 from .validators import RevenueValidator
+
+if TYPE_CHECKING:
+    from .response_data_type import RevenueResponseType
 
 
 class RevenueView(BaseApiView):
@@ -15,9 +18,8 @@ class RevenueView(BaseApiView):
     input_type = RevenueInputType
     validator_class = RevenueValidator
     description = ["Fetch revenue report"]
-    business_services = BusinessServices()
 
-    async def process_view(self) -> Dict[str, Any]:
+    async def process_view(self) -> "RevenueResponseType":
         """
         Process revenue report view.
 
@@ -26,9 +28,7 @@ class RevenueView(BaseApiView):
         :return: A dictionary containing the company name and success status.
         :rtype: Dict[str, Any]
         """
-        await self.business_services.get_revenue_metrics(self.input_data)
-
-        return RevenueResponseType(
-            company_name="Revenue",
-            success=True,
-        ).to_dict()
+        response = await RevenueResolver(business_services=BusinessServices()).execute(
+            self.input_data
+        )
+        return response

@@ -1,7 +1,9 @@
 """This module defines the `BaseResponseType` class."""
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, field
 from datetime import datetime
 from typing import Any, Dict, Optional
+
+from pydantic.dataclasses import dataclass
 
 
 @dataclass
@@ -15,15 +17,13 @@ class BaseResponseType:
 
     :ivar success: Indicates the success status of the API response.
     :ivar message: Provides a descriptive message about the API response.
-    :ivar data: Contains optional data associated with the API response.
     :ivar errors: Holds optional error details in a dictionary format.
     :ivar timestamp: Captures the time the response was created, in ISO 8601 format.
     """
 
     success: bool
     message: Optional[Any] = None
-    data: Optional[Any] = None
-    errors: Optional[Dict[str, Any]] = None
+    errors: Optional[str] = None
     timestamp: str = field(default_factory=lambda: datetime.utcnow().isoformat())
 
     def to_dict(self) -> Dict[str, Any]:

@@ -1,19 +1,16 @@
 """This module defines the response data type for revenue report."""
-from dataclasses import dataclass
-from typing import TYPE_CHECKING, Any, Optional
+from typing import List
+
+from pydantic.dataclasses import dataclass
+from pydantic.fields import Field
 
 from aibackend.common.response_data_type import BaseResponseType
 
-if TYPE_CHECKING:
-    from decimal import Decimal
+from .revenue_item import RevenueItem
 
 
 @dataclass
 class RevenueResponseType(BaseResponseType):
     """Response data type for revenue report."""
 
-    company_name: Optional[Any] = None
-    revenue: Optional[Any] = None
-    profit_margin: Optional[Any] = None
-    location: Optional[Any] = None
-    rating: Optional["Decimal"] = None
+    revenue: List[RevenueItem] = Field(default_factory=list)

@@ -1,5 +1,5 @@
 """This module contains the BusinessServices class which is used to create new business finance log."""
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, List
 
 from .business_address_service import BusinessAddressService
 from .business_details_service import BusinessDetailsService
@@ -29,7 +29,16 @@ class BusinessServices:
     async def get_revenue_metrics(
         self, input_data: "RevenueInputType"
     ) -> "BusinessFinanceLog":
-        only_fields = [
+        """
+        Get all business finance log instances for a given city and date range.
+
+        This method retrieves all business finance log instances for a given city and date range.
+        It takes a RevenueInputType instance as input and returns a list of BusinessFinanceLog instances.
+
+        :param input_data: The input data for the revenue report.
+        :return: A list of BusinessFinanceLog instances.
+        """
+        only_fields: List = [
             "amount",
             "business_details__business_name",
             "business_details__business_business_addresss__city",
@@ -44,5 +53,4 @@ class BusinessServices:
                 only_fields=only_fields,
             )
         )
-        print(business_finance_log_instances)
         return business_finance_log_instances
