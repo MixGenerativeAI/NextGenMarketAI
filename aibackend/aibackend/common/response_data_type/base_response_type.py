@@ -30,7 +30,7 @@ class BaseResponseType:
     errors: Optional[str] = None
     timestamp: str = field(default_factory=lambda: datetime.utcnow().isoformat())
     version: str = field(default_factory=lambda: EnvResolver.get_config().api_version)
-    beta_version: str = "BETA version: This is experimental. Data is simulated and features may change without notice. For support, contact our development team."
+    beta_version: str = "BETA: Experimental. Data is simulated; features may change anytime. For support, contact the dev team."
 
     def to_dict(self) -> Dict[str, Any]:
         """
