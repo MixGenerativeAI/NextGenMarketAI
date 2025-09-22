@@ -34,7 +34,7 @@ class BaseLogger:
     def _log_initialization(self) -> None:
         """Log the initialization of the logger with class and file name."""
         file_name = self.instance.__module__.split(".")[-1]
-        self._log("info", f"__Initialized class__: {self.class_name}:{file_name}.")
+        self._log("info", f"__Initialized class__: {self.class_name}: {file_name}.")
 
     def log_function(
         self,

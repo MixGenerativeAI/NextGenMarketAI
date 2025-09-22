@@ -1,7 +1,7 @@
 """Provide health-related functionalities for a service."""
 from typing import Dict
 
-from aibackend.common.dataclass import BaseAPIResponse
+from aibackend.common.response_data_type import BaseResponseType
 
 
 class HealthView:
@@ -21,4 +21,4 @@ class HealthView:
 
         :return: A dictionary containing the health status of the service.
         """
-        return BaseAPIResponse(success=True, message="Service is healthy.").to_dict()
+        return BaseResponseType(success=True, message="Service is healthy.").to_dict()
