@@ -1,7 +1,10 @@
 """This module defines the `BaseAPIResponse` class."""
+import os
 from dataclasses import asdict, dataclass, field
 from datetime import datetime
 from typing import Any, Dict, Optional
+
+from aibackend.settings.env_config import EnvResolver
 
 
 @dataclass
@@ -18,8 +21,8 @@ class BaseAPIResponse:
     :ivar data: Contains optional data associated with the API response.
     :ivar errors: Holds optional error details in a dictionary format.
     :ivar timestamp: Captures the time the response was created, in ISO 8601 format.
-    :ivar version: API version information in semantic versioning format.
-    :ivar api_status: Current API status and support information for enterprise users.
+    :ivar version: API version information from environment configuration.
+    :ivar beta_version: Current API status and support information from environment.
     """
 
     success: bool
@@ -27,8 +30,8 @@ class BaseAPIResponse:
     data: Optional[Any] = None
     errors: Optional[Dict[str, Any]] = None
     timestamp: str = field(default_factory=lambda: datetime.utcnow().isoformat())
-    version: str = "v0.1.0-beta"
-    api_status: str = "Beta Release - Features may be subject to change. For support, contact our development team."
+    version: str = field(default_factory=lambda: EnvResolver.get_config().api_version)
+    beta_version: str = "BETA version: This is experimental. Data is simulated and features may change without notice. For support, contact our development team."
 
     def to_dict(self) -> Dict[str, Any]:
         """
