@@ -46,7 +46,7 @@ class BusinessServices:
         business_finance_log_instances = await (
             await self.business_finance_log_service.get_all(
                 filters={
-                    "business_details__business_business_addresss__city": input_data.city,
+                    "business_details__business_business_addresss__city__iexact": input_data.city,
                     "start_date": input_data.start_date,
                     "end_date": input_data.end_date,
                 },
