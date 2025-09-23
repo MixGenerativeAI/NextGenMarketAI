@@ -1,5 +1,5 @@
 """This module defines the response data type for revenue report."""
-from typing import List
+from typing import List, Optional
 
 from pydantic.dataclasses import dataclass
 from pydantic.fields import Field
@@ -13,4 +13,6 @@ from .revenue_item import RevenueItem
 class RevenueResponseType(BaseResponseType):
     """Response data type for revenue report."""
 
-    revenue: List[RevenueItem] = Field(default_factory=list)
+    revenues: List[RevenueItem] = Field(default_factory=list)
+    leading_business: Optional[RevenueItem] = None
+    trailing_business: Optional[RevenueItem] = None

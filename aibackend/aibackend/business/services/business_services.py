@@ -1,5 +1,6 @@
 """This module contains the BusinessServices class which is used to create new business finance log."""
-from typing import TYPE_CHECKING, List
+from decimal import Decimal
+from typing import TYPE_CHECKING, Dict, List
 
 from .business_address_service import BusinessAddressService
 from .business_details_service import BusinessDetailsService
@@ -27,7 +28,7 @@ class BusinessServices:
         self.business_finance_log_service = BusinessFinanceLogService()
 
     async def get_revenue_metrics(
-        self, input_data: "RevenueInputType"
+            self, input_data: "RevenueInputType"
     ) -> "BusinessFinanceLog":
         """
         Get all business finance log instances for a given city and date range.
@@ -54,3 +55,11 @@ class BusinessServices:
             )
         )
         return business_finance_log_instances
+
+    @staticmethod
+    def analyze_revenue_spectrum(
+            revenues: "BusinessFinanceLog",
+    ):
+        best_revenue = max(revenues, key=lambda r: r.get("amount") or Decimal("0"))
+        worst_revenue = min(revenues, key=lambda r: r.get("amount") or Decimal("0"))
+        return best_revenue, worst_revenue
