@@ -1,6 +1,8 @@
 """Provide a base service class that delegates attribute access to a repository object."""
 from typing import TYPE_CHECKING, Any
 
+from aibackend.common.logger import BaseLogger
+
 if TYPE_CHECKING:
     from common.repositories import BaseRepository
 
@@ -26,6 +28,7 @@ class BaseService:
         :param repository: The repository instance to manage data operations.
         """
         self.repository = repository
+        self.logger = BaseLogger(instance=self)
 
     def __getattr__(self, name: str) -> Any:
         """

@@ -69,6 +69,6 @@ class BusinessServices:
         :param revenues: A list of BusinessFinanceLog instances.
         :return: A tuple containing the best and worst revenue instances.
         """
-        best_revenue = max(revenues, key=lambda r: r.get("amount") or Decimal("0"))
-        worst_revenue = min(revenues, key=lambda r: r.get("amount") or Decimal("0"))
-        return best_revenue, worst_revenue
+        leading_business = max(revenues, key=lambda r: r.get("amount") or Decimal("0"))
+        trailing_business = min(revenues, key=lambda r: r.get("amount") or Decimal("0"))
+        return leading_business, trailing_business
