@@ -119,8 +119,9 @@ class BaseRepository(Generic[T]):
         """
         filters = {k: v for k, v in filters.items() if v is not None}
         self.logger.log_function(
-            log_text=f"Retrieving instances of {self.model.__name__} with filters: {filters} and only fields: {only_fields}",
+            log_text=f"Retrieving instances of {self.model.__name__}",
             logger_type=LoggingLevelEnum.DEBUG,
+            arguments={"filters": filters, "only_fields": only_fields},
             state=LogFunctionStateEnum.ENTRY,
         )
         queryset = self.model.filter(**filters)

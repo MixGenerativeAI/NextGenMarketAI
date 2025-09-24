@@ -1,7 +1,7 @@
 """This module defines the BusinessDetails model, which represents business details associated with a user if the user type is Business."""
 from typing import TYPE_CHECKING, Optional
 
-from tortoise.fields import CharField, DatetimeField, ForeignKeyField
+from tortoise.fields import CharField, DatetimeField, FloatField, ForeignKeyField
 from tortoise.models import Model
 
 from aibackend.common.models import (
@@ -47,6 +47,11 @@ class BusinessDetails(BaseModel, SoftDeleteModel, TimestampModel, Model):
     established_at: "datetime" = DatetimeField(
         null=False,
         description="The date the business was established.",
+    )
+
+    rating: float = FloatField(
+        null=True,
+        description="The rating of the business.",
     )
 
     class Meta:
