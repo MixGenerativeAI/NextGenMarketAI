@@ -57,9 +57,28 @@ class RevenueResolver(BaseResolver):
             for instance in business_finance_log_instances
         ]
 
-        leading_business, trailing_business = self.business_services.analyze_revenue_spectrum(business_finance_log_instances)
-        leading_business = next((r for r in revenues if r.amount == leading_business.get("amount")), None) if leading_business else None
-        trailing_business = next((r for r in revenues if r.amount == trailing_business.get("amount")), None) if trailing_business else None
+        (
+            leading_business,
+            trailing_business,
+        ) = self.business_services.analyze_revenue_spectrum(
+            business_finance_log_instances
+        )
+        leading_business = (
+            next(
+                (r for r in revenues if r.amount == leading_business.get("amount")),
+                None,
+            )
+            if leading_business
+            else None
+        )
+        trailing_business = (
+            next(
+                (r for r in revenues if r.amount == trailing_business.get("amount")),
+                None,
+            )
+            if trailing_business
+            else None
+        )
 
         return RevenueResponseType(
             success=True,

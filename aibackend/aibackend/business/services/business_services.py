@@ -1,6 +1,6 @@
 """This module contains the BusinessServices class which is used to create new business finance log."""
 from decimal import Decimal
-from typing import TYPE_CHECKING, Dict, List
+from typing import TYPE_CHECKING, List, Tuple
 
 from .business_address_service import BusinessAddressService
 from .business_details_service import BusinessDetailsService
@@ -28,7 +28,7 @@ class BusinessServices:
         self.business_finance_log_service = BusinessFinanceLogService()
 
     async def get_revenue_metrics(
-            self, input_data: "RevenueInputType"
+        self, input_data: "RevenueInputType"
     ) -> "BusinessFinanceLog":
         """
         Get all business finance log instances for a given city and date range.
@@ -58,8 +58,17 @@ class BusinessServices:
 
     @staticmethod
     def analyze_revenue_spectrum(
-            revenues: "BusinessFinanceLog",
-    ):
+        revenues: "BusinessFinanceLog",
+    ) -> Tuple["BusinessFinanceLog", "BusinessFinanceLog"]:
+        """
+        Analyze the revenue spectrum and return the best and worst revenue instances.
+
+        This method takes a list of BusinessFinanceLog instances and analyzes the revenue spectrum.
+        It returns the best and worst revenue instances based on the amount of each instance.
+
+        :param revenues: A list of BusinessFinanceLog instances.
+        :return: A tuple containing the best and worst revenue instances.
+        """
         best_revenue = max(revenues, key=lambda r: r.get("amount") or Decimal("0"))
         worst_revenue = min(revenues, key=lambda r: r.get("amount") or Decimal("0"))
         return best_revenue, worst_revenue
