@@ -5,10 +5,12 @@ from ..views.input_data_type import RevenueInputType
 from ..views.response_data_type import RevenueResponseType
 from ..views.revenue_api_view import RevenueView
 
-revenue_router = APIRouter(prefix="/get_revenue", tags=["Revenue"])
+revenue_router = APIRouter(prefix="/revenue", tags=["Revenue"])
 
 
-@revenue_router.post("", tags=["Revenue"], response_model=RevenueResponseType)
+@revenue_router.post(
+    "/get_revenue", tags=["Revenue"], response_model=RevenueResponseType
+)
 async def get_revenue(input_data: RevenueInputType) -> RevenueResponseType:
     """
     Get the revenue report based on the given input data.

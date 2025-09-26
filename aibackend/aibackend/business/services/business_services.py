@@ -9,7 +9,8 @@ from .business_finance_log_service import BusinessFinanceLogService
 if TYPE_CHECKING:
     from aibackend.revenue.views.input_data_type import RevenueInputType
 
-    from ..models import BusinessFinanceLog
+    from ..models import BusinessDetails, BusinessFinanceLog
+    from ..views.input_data_type import BusinessDetailInputType
 
 
 class BusinessServices:
@@ -72,3 +73,11 @@ class BusinessServices:
         leading_business = max(revenues, key=lambda r: r.get("amount") or Decimal("0"))
         trailing_business = min(revenues, key=lambda r: r.get("amount") or Decimal("0"))
         return leading_business, trailing_business
+
+    async def get_business_details(
+        self, input_data: "BusinessDetailInputType"
+    ) -> "BusinessDetails":
+        queryset = await self.business_details_service.get_all(
+            filters={"business_name": input_data.business_name}
+        )
+        return await queryset.first()

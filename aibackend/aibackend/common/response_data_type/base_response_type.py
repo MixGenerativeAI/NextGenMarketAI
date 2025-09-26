@@ -6,7 +6,7 @@ from typing import Any, Dict, Optional
 from pydantic.dataclasses import dataclass
 
 
-@dataclass
+@dataclass(kw_only=True)
 class BaseResponseType:
     """
     Represent a standard API response.
