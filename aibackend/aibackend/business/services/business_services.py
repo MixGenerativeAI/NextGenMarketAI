@@ -9,7 +9,8 @@ from .business_finance_log_service import BusinessFinanceLogService
 if TYPE_CHECKING:
     from aibackend.revenue.views.input_data_type import RevenueInputType
 
-    from ..models import BusinessFinanceLog
+    from ..models import BusinessDetails, BusinessFinanceLog
+    from ..views.input_data_type import BusinessDetailInputType
 
 
 class BusinessServices:
@@ -72,3 +73,24 @@ class BusinessServices:
         leading_business = max(revenues, key=lambda r: r.get("amount") or Decimal("0"))
         trailing_business = min(revenues, key=lambda r: r.get("amount") or Decimal("0"))
         return leading_business, trailing_business
+
+    async def get_business_details(
+        self, input_data: "BusinessDetailInputType"
+    ) -> "BusinessDetails":
+        """
+        Get business details based on the given input data.
+
+        This method takes a BusinessDetailInputType instance and returns a BusinessDetails instance
+        based on the business name.
+
+        :param input_data: The input data for the business detail.
+        :return: A BusinessDetails instance containing business details.
+        """
+        queryset = await self.business_details_service.get_all(
+            filters={"business_name": input_data.business_name},
+            fetch_related=["category", "sub_category", "user"],
+        )
+        instance = await queryset.first()
+        if not instance:
+            raise ValueError(f"Business with name {input_data.business_name} not found")
+        return await instance
