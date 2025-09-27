@@ -104,7 +104,10 @@ class BaseRepository(Generic[T]):
             raise DoesNotExist
 
     async def get_all(
-        self, filters: Dict[str, Any], only_fields: List = None
+        self,
+        filters: Dict[str, Any],
+        fetch_related: List = None,
+        only_fields: List = None,
     ) -> List[T]:
         """
         Retrieve all instances of a model with given filters.
@@ -121,7 +124,11 @@ class BaseRepository(Generic[T]):
         self.logger.log_function(
             log_text=f"Retrieving instances of {self.model.__name__}",
             logger_type=LoggingLevelEnum.DEBUG,
-            arguments={"filters": filters, "only_fields": only_fields},
+            arguments={
+                "filters": filters,
+                "only_fields": only_fields,
+                "related": fetch_related,
+            },
             state=LogFunctionStateEnum.ENTRY,
         )
         queryset = self.model.filter(**filters)
@@ -131,6 +138,8 @@ class BaseRepository(Generic[T]):
                 if len(only_fields) == 1
                 else queryset.values(*only_fields)
             )
+        if fetch_related:
+            queryset = queryset.prefetch_related(*fetch_related)
         self.logger.log_function(
             log_text=f"Retrieved {self.model.__name__} instances",
             logger_type=LoggingLevelEnum.DEBUG,

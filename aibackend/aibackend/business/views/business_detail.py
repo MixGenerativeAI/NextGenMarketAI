@@ -1,3 +1,4 @@
+"""View for fetching business details."""
 from typing import TYPE_CHECKING
 
 from aibackend.business.services import BusinessServices
@@ -19,6 +20,15 @@ class BusinessDetailView(BaseApiView):
     description = ["Fetch business details."]
 
     async def process_view(self) -> "BusinessDetailResponseType":
+        """
+        Process the business detail view.
+
+        This method processes the business detail view, executing the resolver
+        with the given input data.
+
+        :return: A BusinessDetailResponseType instance containing business details.
+        :rtype: BusinessDetailResponseType
+        """
         response = await BusinessDetailResolver(
             business_services=BusinessServices()
         ).execute(self.input_data)

@@ -1,3 +1,4 @@
+"""Validator for business detail input data."""
 from aibackend.common.views.validators import BaseValidator
 
 from ..input_data_type import BusinessDetailInputType

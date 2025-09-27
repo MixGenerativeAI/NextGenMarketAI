@@ -7,7 +7,7 @@ from ..views.response_data_type import BusinessDetailResponseType
 
 business_router = APIRouter(prefix="/business", tags=["BusinessDetail"])
 
-# 11258017088
+
 @business_router.post(
     "/business_detail", tags=["Revenue"], response_model=BusinessDetailResponseType
 )

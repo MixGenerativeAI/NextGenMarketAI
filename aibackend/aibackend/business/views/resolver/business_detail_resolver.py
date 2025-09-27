@@ -41,5 +41,12 @@ class BusinessDetailResolver(BaseResolver):
             input_data
         )
         return BusinessDetailResponseType(
-            business_name=business_instance.business_name, success=True
+            business_name=business_instance.business_name,
+            success=True,
+            category=business_instance.category.category_name,
+            sub_category=business_instance.sub_category.category_name,
+            business_url=business_instance.business_url,
+            established_at=business_instance.established_at,
+            user=business_instance.user.username,
+            rating=business_instance.rating,
         )

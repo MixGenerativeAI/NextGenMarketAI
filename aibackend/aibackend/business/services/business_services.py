@@ -77,7 +77,17 @@ class BusinessServices:
     async def get_business_details(
         self, input_data: "BusinessDetailInputType"
     ) -> "BusinessDetails":
+        """
+        Get business details based on the given input data.
+
+        This method takes a BusinessDetailInputType instance and returns a BusinessDetails instance
+        based on the business name.
+
+        :param input_data: The input data for the business detail.
+        :return: A BusinessDetails instance containing business details.
+        """
         queryset = await self.business_details_service.get_all(
-            filters={"business_name": input_data.business_name}
+            filters={"business_name": input_data.business_name},
+            fetch_related=["category", "sub_category", "user"],
         )
         return await queryset.first()
