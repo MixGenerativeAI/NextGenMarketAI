@@ -11,10 +11,10 @@ from aibackend.common.response_data_type import BaseResponseType
 class BusinessDetailResponseType(BaseResponseType):
     """Response data type for business detail."""
 
-    business_name: str
-    user: str
-    category: str
-    sub_category: str
-    business_url: str
-    established_at: datetime
+    business_name: Optional[str]
+    user: Optional[str]
+    category: Optional[str]
+    sub_category: Optional[str]
+    business_url: Optional[str]
+    established_at: Optional[datetime]
     rating: Optional[float]

@@ -90,4 +90,7 @@ class BusinessServices:
             filters={"business_name": input_data.business_name},
             fetch_related=["category", "sub_category", "user"],
         )
-        return await queryset.first()
+        instance = await queryset.first()
+        if not instance:
+            raise ValueError(f"Business with name {input_data.business_name} not found")
+        return await instance
