@@ -51,6 +51,7 @@ class BusinessServices:
                     "business_details__business_business_addresss__city": input_data.city,
                     "start_date": input_data.start_date,
                     "end_date": input_data.end_date,
+                    "business_details__sub_category__category_name": input_data.category,
                 },
                 only_fields=only_fields,
             )
