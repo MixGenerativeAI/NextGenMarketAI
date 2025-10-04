@@ -2,6 +2,8 @@
 from decimal import Decimal
 from typing import TYPE_CHECKING, Any, List, Optional, Tuple
 
+from aibackend.revenue.enums import TransactionType
+
 from .business_address_service import BusinessAddressService
 from .business_details_service import BusinessDetailsService
 from .business_finance_log_service import BusinessFinanceLogService
@@ -51,7 +53,7 @@ class BusinessServices:
                     "business_details__business_business_addresss__city": input_data.city,
                     "start_date": input_data.start_date,
                     "end_date": input_data.end_date,
-                    "business_details__sub_category__category_name": input_data.category,
+                    "transaction_type": TransactionType.INCOME,
                 },
                 only_fields=only_fields,
             )
