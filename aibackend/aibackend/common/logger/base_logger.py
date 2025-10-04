@@ -1,6 +1,7 @@
 """This module proides a base logger class for logging functionality in the application."""
 
 import inspect
+import logging
 from typing import Optional
 
 import structlog
@@ -8,7 +9,7 @@ import structlog
 from ..enums import LogFunctionStateEnum, LoggingLevelEnum
 
 
-class BaseLogger:
+class BaseLogger(logging.Handler):
     """Base class for logging functionality in the application."""
 
     def __init__(self, instance: "object") -> None:
@@ -20,7 +21,9 @@ class BaseLogger:
         Returns:
             None
         """
+        super().__init__()
         self.instance = instance
+        self.enable_sql_logging = True  # TODO: Add this to ENV file
         self.class_name = self.instance.__class__.__name__
         self.logger = structlog.get_logger(self.instance.__module__)
         self.state_messages = {
@@ -29,7 +32,29 @@ class BaseLogger:
             LogFunctionStateEnum.IN_PROCESSING: "Processing",
             LogFunctionStateEnum.ERROR: "Error in",
         }
+        self.tortoise_logger = logging.getLogger("tortoise")
+        self.tortoise_logger.setLevel(logging.DEBUG)
+        self.tortoise_logger.addHandler(self)
         self._log_initialization()
+
+    def emit(self, record: logging.LogRecord) -> None:
+        """
+        Handle a logging record emitted by a logger.
+
+        This method is called by a logger when a record is emitted. It formats the record into a log message
+        and logs it at the specified logging level. If SQL logging is enabled, it also logs the SQL query
+        with the required parameters.
+
+        :param record: The logging.LogRecord instance to log.
+        """
+        if self.enable_sql_logging:
+            log_msg = self.format(record)
+            self.log_function(
+                log_text="SQL query",
+                logger_type=LoggingLevelEnum.DEBUG,
+                state=LogFunctionStateEnum.IN_PROCESSING,
+                arguments={"query": log_msg},
+            )
 
     def _log_initialization(self) -> None:
         """Log the initialization of the logger with class and file name."""
