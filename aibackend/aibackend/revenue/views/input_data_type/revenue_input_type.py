@@ -11,3 +11,4 @@ class RevenueInputType(BaseModel):
     city: str
     start_date: Optional[date] = None
     end_date: Optional[date] = None
+    category: Optional[str] = None

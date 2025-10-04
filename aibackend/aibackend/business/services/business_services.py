@@ -1,6 +1,10 @@
 """This module contains the BusinessServices class which is used to create new business finance log."""
 from decimal import Decimal
-from typing import TYPE_CHECKING, List, Tuple
+from typing import TYPE_CHECKING, Any, List, Optional, Tuple
+
+from aibackend.revenue.enums import TransactionType
+
+from aibackend.revenue.enums import TransactionType
 
 from .business_address_service import BusinessAddressService
 from .business_details_service import BusinessDetailsService
@@ -51,6 +55,7 @@ class BusinessServices:
                     "business_details__business_business_addresss__city": input_data.city,
                     "start_date": input_data.start_date,
                     "end_date": input_data.end_date,
+                    "transaction_type": TransactionType.INCOME,
                 },
                 only_fields=only_fields,
             )
@@ -60,7 +65,7 @@ class BusinessServices:
     @staticmethod
     def analyze_revenue_spectrum(
         revenues: "BusinessFinanceLog",
-    ) -> Tuple["BusinessFinanceLog", "BusinessFinanceLog"]:
+    ) -> Optional[Tuple["BusinessFinanceLog" | Any, "BusinessFinanceLog" | Any]]:
         """
         Analyze the revenue spectrum and return the best and worst revenue instances.
 
@@ -70,6 +75,8 @@ class BusinessServices:
         :param revenues: A list of BusinessFinanceLog instances.
         :return: A tuple containing the best and worst revenue instances.
         """
+        if not revenues:
+            return None
         leading_business = max(revenues, key=lambda r: r.get("amount") or Decimal("0"))
         trailing_business = min(revenues, key=lambda r: r.get("amount") or Decimal("0"))
         return leading_business, trailing_business
