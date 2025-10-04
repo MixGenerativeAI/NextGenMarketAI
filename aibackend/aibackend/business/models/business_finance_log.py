@@ -26,6 +26,12 @@ class BusinessFinanceLog(BaseFinanceLogModel, Model):
         description="Timestamp when the record was created.",
     )
 
+    expense_category_type = ForeignKeyField(
+        "models.SubCategory",
+        null=True,
+        description="Expense category type, if transaction type is Expense.",
+    )
+
     class Meta:
         table = "business_business_finance_log"
         table_description = "Business Finance Log."
