@@ -1,7 +1,16 @@
+"""Migration script to upgrade the database schema from version 0 to 1."""
 from tortoise import BaseDBAsyncClient
 
 
 async def upgrade(db: BaseDBAsyncClient) -> str:
+    """
+    Upgrade the database schema from version 0 to 1.
+
+    :param db: The database client
+    :type db: BaseDBAsyncClient
+    :return: The SQL statements to upgrade the database schema
+    :rtype: str
+    """
     return """
         CREATE TABLE IF NOT EXISTS "common_category" (
     "id" UUID NOT NULL PRIMARY KEY,
@@ -213,5 +222,14 @@ CREATE TABLE IF NOT EXISTS "aerich" (
 
 
 async def downgrade(db: BaseDBAsyncClient) -> str:
+    """
+    Revert the changes made by the upgrade script.
+
+    Args:
+    db (BaseDBAsyncClient): The database client.
+
+    Returns:
+    str: The SQL queries to be executed to revert the changes.
+    """
     return """
         """

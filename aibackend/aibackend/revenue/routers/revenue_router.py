@@ -29,5 +29,13 @@ async def get_revenue(input_data: RevenueInputType) -> RevenueResponseType:
     "/get_net_profit", tags=["NetProfit"], response_model=NetProfitResponseType
 )
 async def get_net_profit(input_data: NetProfitInputType) -> NetProfitResponseType:
+    """
+    Get the net profit based on the given input data.
+
+    This endpoint processes the given input data and returns the net profit.
+
+    :param input_data: The input data to be processed
+    :return: The net profit
+    """
     view = NetProfitView.from_input(input_data)
     return await view.process_request()

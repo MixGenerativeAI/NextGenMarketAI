@@ -54,8 +54,7 @@ class BusinessServices:
             await self.business_finance_log_service.get_all(
                 filters={
                     "business_details__business_business_addresss__city": input_data.city,
-                    "created_at": input_data.created_at,
-                    "end_date": input_data.end_date,
+                    "created_at__range": [input_data.start_date, input_data.end_date],
                     "transaction_type": TransactionType.INCOME,
                 },
                 only_fields=only_fields,
@@ -106,7 +105,14 @@ class BusinessServices:
     async def _compute_total_by_type(
         self, input_data: "NetProfitInputType", transaction_type: TransactionType
     ) -> Decimal:
-        """Reusable helper to compute total amount for a given transaction type."""
+        """
+        Compute the total amount of a given transaction type for a business.
+
+        This method takes a NetProfitInputType instance and a TransactionType as arguments.
+        It returns the total amount of the given transaction type for the business, which is calculated
+        as the sum of the amounts of all BusinessFinanceLog instances for the given transaction type
+        and date range.
+        """
         business_finance_log_instances = await (
             await self.business_finance_log_service.get_all(
                 filters={
@@ -119,11 +125,31 @@ class BusinessServices:
         )
         return sum(amount for amount in business_finance_log_instances)
 
-    async def get_net_profit(self, input_data: "NetProfitInputType") -> Decimal:
-        total_revenue = await self._compute_total_by_type(
-            input_data, TransactionType.INCOME
-        )
+    async def get_net_profit(
+        self, input_data: "NetProfitInputType", revenue: Decimal
+    ) -> Decimal:
+        """
+        Compute the net profit of a business based on the given input data and revenue.
+
+        This method takes a NetProfitInputType instance and a Decimal revenue value as arguments.
+        It returns the net profit of the business, which is calculated as the difference between the revenue and total expense.
+        """
         total_expense = await self._compute_total_by_type(
             input_data, TransactionType.EXPENSE
         )
-        return total_revenue - total_expense
+        return revenue - total_expense
+
+    async def get_profit_margin(self, input_data: "NetProfitInputType") -> Decimal:
+        """
+        Compute the profit margin of a business based on the given input data.
+
+        This method takes a NetProfitInputType instance and returns the profit margin of the business.
+        The profit margin is calculated as (net_profit / total_revenue) * 100.
+        """
+        total_revenue = await self._compute_total_by_type(
+            input_data, TransactionType.INCOME
+        )
+        if total_revenue == 0:
+            return Decimal("0.00")
+        net_profit = await self.get_net_profit(input_data, total_revenue)
+        return (net_profit / total_revenue) * 100

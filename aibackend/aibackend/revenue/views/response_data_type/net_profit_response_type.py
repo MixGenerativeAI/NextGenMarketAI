@@ -11,4 +11,4 @@ from aibackend.common.response_data_type import BaseResponseType
 class NetProfitResponseType(BaseResponseType):
     """Response data type for net profit."""
 
-    amount: Decimal
+    net_profit: Decimal
