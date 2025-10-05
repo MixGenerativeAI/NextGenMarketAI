@@ -1,4 +1,5 @@
 """Module for loading business finance log data from a CSV file into the database."""
+from datetime import datetime
 from pathlib import Path
 
 from aibackend.business.services import (
@@ -50,11 +51,9 @@ class BusinessFinanceLogLoader(BaseLoader):
                 filters={"category_name": row["sub_category"]}
             )
         ).first()
-
         data: dict = {
             "business_details": business_details_instance,
-            "start_date": row["start_date"],
-            "end_date": row["end_date"],
+            "created_at": datetime.strptime(row["created_at"], "%Y-%m-%d"),
             "expense_category_type": await subcategory_instance
             if subcategory_instance
             else None,

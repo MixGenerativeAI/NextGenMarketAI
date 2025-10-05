@@ -1,10 +1,10 @@
 """This module defines the RevenueInputType data model for revenue report input."""
 from typing import Optional
 
-from .date_range_input_type import DateRangeInputType
+from .date_input_type import DateInputType
 
 
-class RevenueInputType(DateRangeInputType):
+class RevenueInputType(DateInputType):
     """Input data type for revenue report."""
 
     city: str

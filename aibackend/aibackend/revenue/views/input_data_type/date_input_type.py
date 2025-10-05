@@ -5,6 +5,6 @@ from typing import Optional
 from pydantic import BaseModel
 
 
-class DateRangeInputType(BaseModel):
+class DateInputType(BaseModel):
     start_date: Optional[date] = None
     end_date: Optional[date] = None

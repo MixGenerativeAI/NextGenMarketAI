@@ -1,8 +1,8 @@
 """This module defines the NetProfitInputType input."""
 from typing import Optional
 
-from .date_range_input_type import DateRangeInputType
+from .date_input_type import DateInputType
 
 
-class NetProfitInputType(DateRangeInputType):
+class NetProfitInputType(DateInputType):
     business_name: Optional[str]

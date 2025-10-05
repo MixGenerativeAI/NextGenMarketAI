@@ -54,7 +54,7 @@ class BusinessServices:
             await self.business_finance_log_service.get_all(
                 filters={
                     "business_details__business_business_addresss__city": input_data.city,
-                    "start_date": input_data.start_date,
+                    "created_at": input_data.created_at,
                     "end_date": input_data.end_date,
                     "transaction_type": TransactionType.INCOME,
                 },
@@ -111,7 +111,7 @@ class BusinessServices:
             await self.business_finance_log_service.get_all(
                 filters={
                     "business_details__business_name": input_data.business_name,
-                    "start_date__range": [input_data.start_date, input_data.end_date],
+                    "created_at__range": [input_data.start_date, input_data.end_date],
                     "transaction_type": transaction_type,
                 },
                 only_fields=["amount"],
