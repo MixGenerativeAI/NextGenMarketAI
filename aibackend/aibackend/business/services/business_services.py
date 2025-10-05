@@ -103,18 +103,27 @@ class BusinessServices:
             raise ValueError(f"Business with name {input_data.business_name} not found")
         return await instance
 
-    async def compute_revenue_total(self, input_data: "NetProfitInputType") -> Decimal:
-        only_fields: List = ["amount"]
+    async def _compute_total_by_type(
+        self, input_data: "NetProfitInputType", transaction_type: TransactionType
+    ) -> Decimal:
+        """Reusable helper to compute total amount for a given transaction type."""
         business_finance_log_instances = await (
             await self.business_finance_log_service.get_all(
                 filters={
                     "business_details__business_name": input_data.business_name,
-                    # "start_date": input_data.start_date,
-                    # "end_date": input_data.end_date,
-                    "transaction_type": TransactionType.INCOME,
+                    "start_date__range": [input_data.start_date, input_data.end_date],
+                    "transaction_type": transaction_type,
                 },
-                only_fields=only_fields,
+                only_fields=["amount"],
             )
         )
-        total_revenue = sum([amount for amount in business_finance_log_instances])
-        return total_revenue
+        return sum(amount for amount in business_finance_log_instances)
+
+    async def get_net_profit(self, input_data: "NetProfitInputType") -> Decimal:
+        total_revenue = await self._compute_total_by_type(
+            input_data, TransactionType.INCOME
+        )
+        total_expense = await self._compute_total_by_type(
+            input_data, TransactionType.EXPENSE
+        )
+        return total_revenue - total_expense

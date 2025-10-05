@@ -20,5 +20,5 @@ class NetProfitResolver(BaseResolver):
     async def resolve(
         self, input_data: "NetProfitInputType"
     ) -> "NetProfitResponseType":
-        total_revenue = await self.business_services.compute_revenue_total(input_data)
-        return NetProfitResponseType(amount=total_revenue, success=True)
+        net_profit = await self.business_services.get_net_profit(input_data)
+        return NetProfitResponseType(amount=net_profit, success=True)

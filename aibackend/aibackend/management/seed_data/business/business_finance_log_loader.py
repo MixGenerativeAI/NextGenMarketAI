@@ -53,13 +53,13 @@ class BusinessFinanceLogLoader(BaseLoader):
 
         data: dict = {
             "business_details": business_details_instance,
+            "start_date": row["start_date"],
+            "end_date": row["end_date"],
             "expense_category_type": await subcategory_instance
             if subcategory_instance
             else None,
         }
         default_data: dict = {
-            "start_date": row["start_date"],
-            "end_date": row["end_date"],
             "transaction_type": row["transaction_type"],
             "amount": row["amount"],
         }
