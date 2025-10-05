@@ -1,1 +1,2 @@
+from .net_profit_validator import NetProfitValidator
 from .revenue_validator import RevenueValidator

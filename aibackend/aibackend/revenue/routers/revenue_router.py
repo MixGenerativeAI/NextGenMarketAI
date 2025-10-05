@@ -1,9 +1,9 @@
 """This module defines the API router for revenue-related endpoints."""
 from fastapi import APIRouter
 
-from ..views.input_data_type import RevenueInputType
-from ..views.response_data_type import RevenueResponseType
-from ..views.revenue_api_view import RevenueView
+from ..views import NetProfitView, RevenueView
+from ..views.input_data_type import NetProfitInputType, RevenueInputType
+from ..views.response_data_type import NetProfitResponseType, RevenueResponseType
 
 revenue_router = APIRouter(prefix="/revenue", tags=["Revenue"])
 
@@ -22,4 +22,20 @@ async def get_revenue(input_data: RevenueInputType) -> RevenueResponseType:
     :rtype: Dict[str, Any]
     """
     view = RevenueView.from_input(input_data)
+    return await view.process_request()
+
+
+@revenue_router.post(
+    "/get_net_profit", tags=["NetProfit"], response_model=NetProfitResponseType
+)
+async def get_net_profit(input_data: NetProfitInputType) -> NetProfitResponseType:
+    """
+    Get the net profit based on the given input data.
+
+    This endpoint processes the given input data and returns the net profit.
+
+    :param input_data: The input data to be processed
+    :return: The net profit
+    """
+    view = NetProfitView.from_input(input_data)
     return await view.process_request()

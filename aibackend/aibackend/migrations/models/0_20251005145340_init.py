@@ -149,6 +149,7 @@ CREATE TABLE IF NOT EXISTS "business_business_details" (
     "business_name" VARCHAR(50) NOT NULL,
     "business_url" VARCHAR(75) NOT NULL,
     "established_at" TIMESTAMPTZ NOT NULL,
+    "rating" DOUBLE PRECISION,
     "category_id" UUID NOT NULL REFERENCES "common_category" ("id") ON DELETE CASCADE,
     "sub_category_id" UUID NOT NULL REFERENCES "common_sub_category" ("id") ON DELETE CASCADE,
     "user_id" UUID NOT NULL REFERENCES "user_user" ("id") ON DELETE CASCADE
@@ -161,6 +162,7 @@ COMMENT ON COLUMN "business_business_details"."updated_at" IS 'Timestamp when th
 COMMENT ON COLUMN "business_business_details"."business_name" IS 'Business name.';
 COMMENT ON COLUMN "business_business_details"."business_url" IS 'Business website URL.';
 COMMENT ON COLUMN "business_business_details"."established_at" IS 'The date the business was established.';
+COMMENT ON COLUMN "business_business_details"."rating" IS 'The rating of the business.';
 COMMENT ON COLUMN "business_business_details"."category_id" IS 'Business category associated with this business.';
 COMMENT ON COLUMN "business_business_details"."sub_category_id" IS 'Business associated with this subcategory.';
 COMMENT ON COLUMN "business_business_details"."user_id" IS 'User ID who owns this business.';
@@ -198,9 +200,8 @@ CREATE TABLE IF NOT EXISTS "business_business_finance_log" (
     "updated_at" TIMESTAMPTZ NOT NULL DEFAULT CURRENT_TIMESTAMP,
     "transaction_type" VARCHAR(7) NOT NULL DEFAULT 'Income',
     "amount" DECIMAL(10,2) NOT NULL,
-    "start_date" DATE NOT NULL,
-    "end_date" DATE NOT NULL,
-    "business_details_id" UUID NOT NULL REFERENCES "business_business_details" ("id") ON DELETE CASCADE
+    "business_details_id" UUID NOT NULL REFERENCES "business_business_details" ("id") ON DELETE CASCADE,
+    "expense_category_type_id" UUID REFERENCES "common_sub_category" ("id") ON DELETE CASCADE
 );
 COMMENT ON COLUMN "business_business_finance_log"."id" IS 'Unique ID associated with this instance.';
 COMMENT ON COLUMN "business_business_finance_log"."is_deleted" IS 'Flag representing whether the object is deleted.';
@@ -209,9 +210,8 @@ COMMENT ON COLUMN "business_business_finance_log"."created_at" IS 'Timestamp whe
 COMMENT ON COLUMN "business_business_finance_log"."updated_at" IS 'Timestamp when the record was last updated.';
 COMMENT ON COLUMN "business_business_finance_log"."transaction_type" IS 'Transaction type of person/business.';
 COMMENT ON COLUMN "business_business_finance_log"."amount" IS 'Amount of money paid/spend in the transaction.';
-COMMENT ON COLUMN "business_business_finance_log"."start_date" IS 'Timestamp when the record was created.';
-COMMENT ON COLUMN "business_business_finance_log"."end_date" IS 'Timestamp when the record was created.';
 COMMENT ON COLUMN "business_business_finance_log"."business_details_id" IS 'Business ID associated with this finance log.';
+COMMENT ON COLUMN "business_business_finance_log"."expense_category_type_id" IS 'Expense category type, if transaction type is Expense.';
 COMMENT ON TABLE "business_business_finance_log" IS 'Business Finance Log.';
 CREATE TABLE IF NOT EXISTS "aerich" (
     "id" SERIAL NOT NULL PRIMARY KEY,

@@ -1,1 +1,2 @@
+from .net_profit_input_type import NetProfitInputType
 from .revenue_input_type import RevenueInputType

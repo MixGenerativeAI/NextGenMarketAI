@@ -1,10 +1,12 @@
 """Module for loading business finance log data from a CSV file into the database."""
+from datetime import datetime
 from pathlib import Path
 
 from aibackend.business.services import (
     BusinessDetailsService,
     BusinessFinanceLogService,
 )
+from aibackend.common.services import SubcategoryService
 from aibackend.management.seed_data.base_loader import BaseLoader
 
 
@@ -24,6 +26,7 @@ class BusinessFinanceLogLoader(BaseLoader):
         super().__init__()
         self.business_details_service = BusinessDetailsService()
         self.business_finance_log_service = BusinessFinanceLogService()
+        self.subcategory_service = SubcategoryService()
 
     async def process_row(self, row: dict) -> None:
         """
@@ -42,12 +45,20 @@ class BusinessFinanceLogLoader(BaseLoader):
                 filters={"business_name": row["business_details"]}
             )
         ).first()
+
+        subcategory_instance = await (
+            await self.subcategory_service.get_all(
+                filters={"category_name": row["sub_category"]}
+            )
+        ).first()
         data: dict = {
             "business_details": business_details_instance,
+            "created_at": datetime.strptime(row["created_at"], "%Y-%m-%d"),
+            "expense_category_type": await subcategory_instance
+            if subcategory_instance
+            else None,
         }
         default_data: dict = {
-            "start_date": row["start_date"],
-            "end_date": row["end_date"],
             "transaction_type": row["transaction_type"],
             "amount": row["amount"],
         }
