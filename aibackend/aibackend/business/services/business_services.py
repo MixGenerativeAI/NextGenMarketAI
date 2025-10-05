@@ -9,7 +9,10 @@ from .business_details_service import BusinessDetailsService
 from .business_finance_log_service import BusinessFinanceLogService
 
 if TYPE_CHECKING:
-    from aibackend.revenue.views.input_data_type import RevenueInputType
+    from aibackend.revenue.views.input_data_type import (
+        NetProfitInputType,
+        RevenueInputType,
+    )
 
     from ..models import BusinessDetails, BusinessFinanceLog
     from ..views.input_data_type import BusinessDetailInputType
@@ -99,3 +102,19 @@ class BusinessServices:
         if not instance:
             raise ValueError(f"Business with name {input_data.business_name} not found")
         return await instance
+
+    async def compute_revenue_total(self, input_data: "NetProfitInputType") -> Decimal:
+        only_fields: List = ["amount"]
+        business_finance_log_instances = await (
+            await self.business_finance_log_service.get_all(
+                filters={
+                    "business_details__business_name": input_data.business_name,
+                    # "start_date": input_data.start_date,
+                    # "end_date": input_data.end_date,
+                    "transaction_type": TransactionType.INCOME,
+                },
+                only_fields=only_fields,
+            )
+        )
+        total_revenue = sum([amount for amount in business_finance_log_instances])
+        return total_revenue

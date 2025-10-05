@@ -40,6 +40,7 @@ class BaseRepository(Generic[T]):
         super().__init__()
         self.model = model
         self.logger = BaseLogger(instance=self)
+        self.manager = model
 
     async def create_instance(
         self,
@@ -123,7 +124,7 @@ class BaseRepository(Generic[T]):
         filters = {k: v for k, v in filters.items() if v is not None}
         self.logger.log_function(
             log_text=f"Retrieving instances of {self.model.__name__}",
-            logger_type=LoggingLevelEnum.DEBUG,
+            logger_type=LoggingLevelEnum.INFO,
             arguments={
                 "filters": filters,
                 "only_fields": only_fields,

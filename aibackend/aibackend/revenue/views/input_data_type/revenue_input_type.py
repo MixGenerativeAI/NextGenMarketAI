@@ -1,14 +1,11 @@
 """This module defines the RevenueInputType data model for revenue report input."""
-from datetime import date
 from typing import Optional
 
-from pydantic import BaseModel
+from .date_range_input_type import DateRangeInputType
 
 
-class RevenueInputType(BaseModel):
+class RevenueInputType(DateRangeInputType):
     """Input data type for revenue report."""
 
     city: str
-    start_date: Optional[date] = None
-    end_date: Optional[date] = None
     category: Optional[str] = None

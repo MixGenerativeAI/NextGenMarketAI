@@ -42,7 +42,7 @@ class BaseLoader:
         """
         self.logger.log_function(
             log_text=f"Populating Data for {self.__class__.__name__}",
-            logger_type=LoggingLevelEnum.DEBUG,
+            logger_type=LoggingLevelEnum.INFO,
             state=LogFunctionStateEnum.ENTRY,
         )
         await self.db_initializer.init()
@@ -50,7 +50,7 @@ class BaseLoader:
             await self.process_row(row)
         self.logger.log_function(
             log_text=f"Populated Data for {self.__class__.__name__}",
-            logger_type=LoggingLevelEnum.DEBUG,
+            logger_type=LoggingLevelEnum.INFO,
             state=LogFunctionStateEnum.EXIT,
         )
         await self.db_initializer.close()
