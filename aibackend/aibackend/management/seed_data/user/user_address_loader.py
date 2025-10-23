@@ -2,13 +2,18 @@
 from pathlib import Path
 
 from aibackend.management.seed_data.base_loader import BaseLoader
-from aibackend.user.services import UserAddressService, UserService
+from aibackend.user.services import UserServices
 
 
 class UserAddressLoader(BaseLoader):
     """Processor for loading user address data from a CSV file."""
 
     CSV_PATH = Path("aibackend/storage/intial_dataset/user_address.csv")
+
+    def __init__(self):
+        """Initialize user address loader."""
+        super().__init__()
+        self.user_services = UserServices()
 
     async def process_row(self, row: dict) -> None:
         """
@@ -23,7 +28,9 @@ class UserAddressLoader(BaseLoader):
         :raises NotImplementedError: If not implemented by the subclass.
         """
         user_instance = await (
-            await UserService().get_all(filters={"email": row["email"]})
+            await self.user_services.user_service.get_all(
+                filters={"email": row["email"]}
+            )
         ).first()
         data: dict = {"user": user_instance}
         user_address_data: dict = {
@@ -33,6 +40,6 @@ class UserAddressLoader(BaseLoader):
             "street_address": row["street_address"],
             "address_type": row["address_type"],
         }
-        await UserAddressService().update_or_create(
+        await self.user_services.user_address_service.update_or_create(
             data=data, defaults=user_address_data
         )

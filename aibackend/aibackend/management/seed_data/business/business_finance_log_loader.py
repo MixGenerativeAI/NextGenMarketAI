@@ -3,7 +3,7 @@ from datetime import datetime
 from pathlib import Path
 
 from aibackend.business.services import BusinessServices
-from aibackend.common.services import SubcategoryService
+from aibackend.common.services import CommonServices
 from aibackend.management.seed_data.base_loader import BaseLoader
 
 
@@ -22,7 +22,7 @@ class BusinessFinanceLogLoader(BaseLoader):
         """
         super().__init__()
         self.business_services = BusinessServices()
-        self.subcategory_service = SubcategoryService()
+        self.common_services = CommonServices()
 
     async def process_row(self, row: dict) -> None:
         """
@@ -43,7 +43,7 @@ class BusinessFinanceLogLoader(BaseLoader):
         ).first()
 
         subcategory_instance = await (
-            await self.subcategory_service.get_all(
+            await self.common_services.subcategory_service.get_all(
                 filters={"category_name": row["sub_category"]}
             )
         ).first()
