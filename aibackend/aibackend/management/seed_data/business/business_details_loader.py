@@ -2,7 +2,7 @@
 from datetime import datetime
 from pathlib import Path
 
-from aibackend.business.services import BusinessDetailsService
+from aibackend.business.services import BusinessServices
 from aibackend.common.services import SubcategoryService
 from aibackend.management.seed_data.base_loader import BaseLoader
 from aibackend.user.services import UserService
@@ -23,6 +23,7 @@ class BusinessDetailsLoader(BaseLoader):
         """
         super().__init__()
         self.subcategory_service = SubcategoryService()
+        self.business_service = BusinessServices()
         self.user_service = UserService()
 
     async def process_row(self, row: dict) -> None:
@@ -57,6 +58,6 @@ class BusinessDetailsLoader(BaseLoader):
                 row["established_at"], "%Y-%m-%d %H:%M:%S"
             ),
         }
-        await BusinessDetailsService().update_or_create(
+        await self.business_service.business_details_service.update_or_create(
             data=data, defaults=default_data
         )
