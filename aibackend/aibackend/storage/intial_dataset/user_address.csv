@@ -1,0 +1,105 @@
+email,city,state,country,street_address,address_type
+john.doe@example.com,Mumbai,Maharashtra,India,101 Shivaji Nagar,Home
+jane.smith@example.com,Pune,Maharashtra,India,25 MG Road,Work
+michael.brown@example.com,Nagpur,Maharashtra,India,78 Gandhi Chowk,Home
+emily.johnson@example.com,Thane,Maharashtra,India,43 Palm Beach Road,Home
+david.wilson@example.com,Nashik,Maharashtra,India,12 College Road,Work
+sophia.martin@example.com,Aurangabad,Maharashtra,India,56 Station Road,Work
+robert.king@example.com,Solapur,Maharashtra,India,89 Market Yard,Home
+olivia.davis@example.com,Amravati,Maharashtra,India,34 Rajapeth,Home
+daniel.lee@example.com,Kolhapur,Maharashtra,India,67 Rankala Road,Work
+isabella.white@example.com,Sangli,Maharashtra,India,90 Miraj Road,Home
+alexander.green@example.com,Mumbai,Maharashtra,India,112 Bandra West,Work
+mia.robinson@example.com,Pune,Maharashtra,India,45 Koregaon Park,Work
+william.clark@example.com,Nagpur,Maharashtra,India,23 Sitabuldi,Home
+ava.lewis@example.com,Thane,Maharashtra,India,78 Hiranandani,Home
+james.young@example.com,Nashik,Maharashtra,India,33 Gangapur Road,Work
+charlotte.hall@example.com,Aurangabad,Maharashtra,India,89 Jalna Road,Home
+benjamin.allen@example.com,Solapur,Maharashtra,India,44 Akkalkot Road,Work
+amelia.scott@example.com,Amravati,Maharashtra,India,11 Badnera Road,Home
+lucas.wright@example.com,Kolhapur,Maharashtra,India,66 Shivaji Road,Home
+harper.turner@example.com,Sangli,Maharashtra,India,99 Tasgaon Road,Work
+henry.hill@example.com,Mumbai,Maharashtra,India,201 Andheri East,Home
+evelyn.mitchell@example.com,Pune,Maharashtra,India,54 Kothrud,Work
+jackson.adams@example.com,Nagpur,Maharashtra,India,32 Dharampeth,Home
+abigail.campbell@example.com,Thane,Maharashtra,India,76 Ghodbunder Road,Home
+samuel.carter@example.com,Nashik,Maharashtra,India,21 Pathardi Road,Work
+ella.phillips@example.com,Aurangabad,Maharashtra,India,67 CIDCO,Work
+dylan.evans@example.com,Solapur,Maharashtra,India,98 Pandharpur Road,Home
+scarlett.rivera@example.com,Amravati,Maharashtra,India,43 Morshi Road,Home
+anderson.cooper@example.com,Kolhapur,Maharashtra,India,12 Ichalkaranji Road,Work
+grace.murphy@example.com,Sangli,Maharashtra,India,55 Vita Road,Home
+sebastian.rogers@example.com,Mumbai,Maharashtra,India,301 Borivali West,Work
+lily.peterson@example.com,Pune,Maharashtra,India,88 Hinjewadi,Work
+david.morris@example.com,Nagpur,Maharashtra,India,34 Civil Lines,Home
+chloe.reed@example.com,Thane,Maharashtra,India,67 Kasarvadavali,Home
+joseph.bailey@example.com,Nashik,Maharashtra,India,44 Satpur,Work
+zoey.bell@example.com,Aurangabad,Maharashtra,India,22 Chikalthana,Home
+matthew.kelly@example.com,Solapur,Maharashtra,India,77 Barshi Road,Home
+aubrey.howard@example.com,Amravati,Maharashtra,India,33 Chandur Railway,Work
+andrew.ward@example.com,Kolhapur,Maharashtra,India,66 Kagal Road,Work
+hannah.cox@example.com,Sangli,Maharashtra,India,99 Islampur Road,Home
+christopher.brooks@example.com,Mumbai,Maharashtra,India,401 Malad West,Work
+aria.russell@example.com,Pune,Maharashtra,India,123 Baner,Home
+joshua.ortiz@example.com,Nagpur,Maharashtra,India,45 Kamptee Road,Home
+samantha.foster@example.com,Thane,Maharashtra,India,88 Balkum,Work
+ryan.gray@example.com,Nashik,Maharashtra,India,56 Mumbai Naka,Work
+natalie.james@example.com,Aurangabad,Maharashtra,India,34 Kanchanwadi,Home
+isaac.watson@example.com,Solapur,Maharashtra,India,67 Mangalwedha Road,Work
+layla.morgan@example.com,Amravati,Maharashtra,India,90 Daryapur Road,Home
+nathan.bennett@example.com,Kolhapur,Maharashtra,India,43 Gadhinglaj Road,Work
+zoe.wood@example.com,Sangli,Maharashtra,India,76 Kavathe Mahankal,Work
+carter.ramirez@example.com,Mumbai,Maharashtra,India,501 Chembur East,Home
+hailey.barnes@example.com,Pune,Maharashtra,India,132 Wakad,Home
+liam.ross@example.com,Nagpur,Maharashtra,India,54 Koradi Road,Work
+victoria.henderson@example.com,Thane,Maharashtra,India,87 Manpada,Work
+ethan.coleman@example.com,Nashik,Maharashtra,India,65 Upnagar,Home
+aaliyah.jenkins@example.com,Aurangabad,Maharashtra,India,38 Garkheda,Work
+gabriel.perry@example.com,Solapur,Maharashtra,India,71 Akluj Road,Home
+brooklyn.powell@example.com,Amravati,Maharashtra,India,29 Anjangaon Road,Home
+owen.long@example.com,Kolhapur,Maharashtra,India,62 Ajra Road,Work
+riley.patterson@example.com,Sangli,Maharashtra,India,95 Jath Road,Work
+luke.hughes@example.com,Mumbai,Maharashtra,India,601 Ghatkopar West,Home
+aubrey.flores@example.com,Pune,Maharashtra,India,143 Pimple Saudagar,Work
+jayden.washington@example.com,Nagpur,Maharashtra,India,76 Katol Road,Home
+savannah.butler@example.com,Thane,Maharashtra,India,59 Ovala,Home
+johnathan.simmons@example.com,Nashik,Maharashtra,India,82 Ambad,Work
+clara.foster@example.com,Aurangabad,Maharashtra,India,47 Mukundwadi,Work
+leah.gonzales@example.com,Solapur,Maharashtra,India,93 Mohol Road,Home
+audrey.bryant@example.com,Amravati,Maharashtra,India,64 Dhamangaon Road,Work
+anthony.alexander@example.com,Kolhapur,Maharashtra,India,37 Bhudargad Road,Home
+aria.russell2@example.com,Sangli,Maharashtra,India,86 Khanapur Road,Home
+julian.russell@example.com,Mumbai,Maharashtra,India,701 Kandivali East,Work
+eleanor.griffin@example.com,Pune,Maharashtra,India,154 Aundh,Work
+levi.diaz@example.com,Nagpur,Maharashtra,India,68 Umrer Road,Home
+hazel.hayes@example.com,Thane,Maharashtra,India,51 Majiwada,Home
+christian.myers@example.com,Nashik,Maharashtra,India,74 Govind Nagar,Work
+stella.ford@example.com,Aurangabad,Maharashtra,India,57 Paithan Road,Work
+jonathan.hamilton@example.com,Solapur,Maharashtra,India,84 Karmala Road,Home
+paisley.graham@example.com,Amravati,Maharashtra,India,39 Nandgaon Road,Home
+eli.sullivan@example.com,Kolhapur,Maharashtra,India,72 Radhanagari Road,Work
+skylar.wallace@example.com,Sangli,Maharashtra,India,97 Atpadi Road,Work
+landon.woods@example.com,Mumbai,Maharashtra,India,801 Powai,Home
+violet.cole@example.com,Pune,Maharashtra,India,165 Kharadi,Home
+aaron.west@example.com,Nagpur,Maharashtra,India,79 Hingna Road,Work
+madeline.jordan@example.com,Thane,Maharashtra,India,62 Khopat,Work
+adrian.owens@example.com,Nashik,Maharashtra,India,85 Indira Nagar,Home
+bella.reynolds@example.com,Aurangabad,Maharashtra,India,69 Jalna Road,Work
+jaxon.fisher@example.com,Solapur,Maharashtra,India,94 Madha Road,Home
+penelope.ellis@example.com,Amravati,Maharashtra,India,44 Daryapur Road,Home
+kevin.harrison@example.com,Kolhapur,Maharashtra,India,77 Hatkanangale Road,Work
+anna.gibson@example.com,Sangli,Maharashtra,India,88 Tasgaon Road,Work
+tyler.mcdonald@example.com,Mumbai,Maharashtra,India,901 Borivali East,Home
+quinn.cruz@example.com,Pune,Maharashtra,India,176 Viman Nagar,Work
+brandon.marshall@example.com,Nagpur,Maharashtra,India,81 Kamthi Road,Home
+kylie.ortiz@example.com,Thane,Maharashtra,India,73 Naupada,Home
+asher.henry@example.com,Nashik,Maharashtra,India,96 Panchavati,Work
+lillian.crawford@example.com,Aurangabad,Maharashtra,India,58 Ganesh Colony,Work
+jace.johnston@example.com,Solapur,Maharashtra,India,83 Sangola Road,Home
+sarah.mendoza@example.com,Amravati,Maharashtra,India,49 Achalpur Road,Work
+dominic.dunn@example.com,Kolhapur,Maharashtra,India,72 Kagal Road,Home
+leilani.riley@example.com,Sangli,Maharashtra,India,97 Miraj Road,Home
+jordan.carpenter@example.com,Mumbai,Maharashtra,India,1001 Goregaon West,Work
+makayla.lane@example.com,Pune,Maharashtra,India,187 Hadapsar,Work
+robert.hart@example.com,Nagpur,Maharashtra,India,92 Wardha Road,Home
+gianna.fowler@example.com,Thane,Maharashtra,India,65 Shilphata,Work

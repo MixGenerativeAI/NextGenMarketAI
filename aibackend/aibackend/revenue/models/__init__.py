@@ -1,0 +1,1 @@
+from .base_finanace_log_model import BaseFinanceLogModel

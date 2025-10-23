@@ -1,0 +1,68 @@
+name: Code Quality Checks
+
+on:
+  push:
+    branches:
+      - '*'
+      - '*/*'
+      - '**'
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend-code-quality:
+    name: Lint and Test
+    runs-on: ubuntu-latest
+
+    services:
+      postgres:
+        image: postgres:14
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: root
+          POSTGRES_DB: nextgen
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd="pg_isready -U postgres"
+          --health-interval=10s
+          --health-timeout=5s
+          --health-retries=5
+
+    steps:
+      - uses: actions/checkout@v2
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python 3.10
+        uses: actions/setup-python@v2
+        with:
+          python-version: "3.10"
+
+      - name: Install Poetry
+        uses: snok/install-poetry@v1
+        with:
+          version: 2.1.3
+
+      - name: Install Dependencies
+        run: |
+          cd aibackend
+          sudo apt-get update
+          poetry install
+
+      - name: Run Pre-Commit Check
+        run: |
+          cd aibackend
+          poetry run pre-commit run --all-files
+
+      - name: Populate Database
+        run: |
+          cd aibackend
+          poetry run populate_db
+
+      - name: Run Test
+        run: |
+          cd aibackend
+          poetry run pytest -s -vv
