@@ -2,13 +2,18 @@
 from pathlib import Path
 
 from aibackend.management.seed_data.base_loader import BaseLoader
-from aibackend.user.services import UserService
+from aibackend.user.services import UserServices
 
 
 class UserLoader(BaseLoader):
     """Processor for loading user data from a CSV file."""
 
     CSV_PATH = Path("aibackend/storage/intial_dataset/user.csv")
+
+    def __init__(self):
+        """Initialize user loader."""
+        super().__init__()
+        self.user_services = UserServices()
 
     async def process_row(self, row: dict) -> None:
         """
@@ -30,4 +35,6 @@ class UserLoader(BaseLoader):
             "user_type": row["user_type"],
             "password": row["password"],
         }
-        await UserService().update_or_create(data=data, defaults=defaults)
+        await self.user_services.user_service.update_or_create(
+            data=data, defaults=defaults
+        )

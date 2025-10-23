@@ -1,7 +1,7 @@
 """Module for loading business/expense subcategory data from a CSV file."""
 from pathlib import Path
 
-from aibackend.common.services import CategoryService, SubcategoryService
+from aibackend.common.services import CommonServices
 from aibackend.management.seed_data.base_loader import BaseLoader
 
 
@@ -9,6 +9,11 @@ class SubcategoryLoader(BaseLoader):
     """Processor for loading business/expense subcategory data from a CSV file."""
 
     CSV_PATH = Path("aibackend/storage/intial_dataset/subcategory.csv")
+
+    def __init__(self):
+        """Initialize sub-category loader."""
+        super().__init__()
+        self.common_services = CommonServices()
 
     async def process_row(self, row: dict) -> None:
         """
@@ -23,13 +28,15 @@ class SubcategoryLoader(BaseLoader):
         :raises NotImplementedError: If not implemented by the subclass.
         """
         category_instance = await (
-            await CategoryService().get_all(filters={"category_name": row["category"]})
+            await self.common_services.category_service.get_all(
+                filters={"category_name": row["category"]}
+            )
         ).first()
         data = {
             "category_name": row["category_name"],
             "category": category_instance,
         }
-        await SubcategoryService().update_or_create(
+        await self.common_services.subcategory_service.update_or_create(
             data=data,
             defaults={
                 "description": row["description"],

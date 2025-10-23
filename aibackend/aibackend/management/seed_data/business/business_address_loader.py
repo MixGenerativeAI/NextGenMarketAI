@@ -1,7 +1,7 @@
 """Module for loading business address data from a CSV file into the database."""
 from pathlib import Path
 
-from aibackend.business.services import BusinessAddressService, BusinessDetailsService
+from aibackend.business.services import BusinessServices
 from aibackend.management.seed_data.base_loader import BaseLoader
 
 
@@ -19,8 +19,7 @@ class BusinessAddressLoader(BaseLoader):
         to create new business address instances.
         """
         super().__init__()
-        self.business_address_service = BusinessAddressService()
-        self.business_details_service = BusinessDetailsService()
+        self.business_service = BusinessServices()
 
     async def process_row(self, row: dict) -> None:
         """
@@ -35,7 +34,7 @@ class BusinessAddressLoader(BaseLoader):
         :raises NotImplementedError: If not implemented by the subclass.
         """
         business_details_instance = await (
-            await self.business_details_service.get_all(
+            await self.business_service.business_details_service.get_all(
                 filters={"business_name": row["business_details"]}
             )
         ).first()
@@ -49,6 +48,6 @@ class BusinessAddressLoader(BaseLoader):
             "street_address": row["street_address"],
             "address_type": row["address_type"],
         }
-        await self.business_address_service.update_or_create(
+        await self.business_service.business_address_service.update_or_create(
             data=data, defaults=default_data
         )

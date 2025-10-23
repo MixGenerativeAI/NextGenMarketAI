@@ -2,10 +2,10 @@
 from datetime import datetime
 from pathlib import Path
 
-from aibackend.business.services import BusinessDetailsService
-from aibackend.common.services import SubcategoryService
+from aibackend.business.services import BusinessServices
+from aibackend.common.services import CommonServices
 from aibackend.management.seed_data.base_loader import BaseLoader
-from aibackend.user.services import UserService
+from aibackend.user.services import UserServices
 
 
 class BusinessDetailsLoader(BaseLoader):
@@ -18,12 +18,13 @@ class BusinessDetailsLoader(BaseLoader):
         Initialize the BusinessDetailsLoader instance.
 
         This constructor calls the parent class's constructor, then initializes
-        the SubcategoryService and UserService instances which are used
+        the CommonServices and UserService instances which are used
         to create new business details instances.
         """
         super().__init__()
-        self.subcategory_service = SubcategoryService()
-        self.user_service = UserService()
+        self.common_services = CommonServices()
+        self.business_service = BusinessServices()
+        self.user_services = UserServices()
 
     async def process_row(self, row: dict) -> None:
         """
@@ -38,12 +39,14 @@ class BusinessDetailsLoader(BaseLoader):
         :raises NotImplementedError: If not implemented by the subclass.
         """
         subcategory_instance = await (
-            await self.subcategory_service.get_all(
+            await self.common_services.subcategory_service.get_all(
                 filters={"category_name": row["sub_category"]}
             )
         ).first()
         user_instance = await (
-            await self.user_service.get_all(filters={"email": row["user"]})
+            await self.user_services.user_service.get_all(
+                filters={"email": row["user"]}
+            )
         ).first()
         data: dict = {
             "sub_category": subcategory_instance,
@@ -57,6 +60,6 @@ class BusinessDetailsLoader(BaseLoader):
                 row["established_at"], "%Y-%m-%d %H:%M:%S"
             ),
         }
-        await BusinessDetailsService().update_or_create(
+        await self.business_service.business_details_service.update_or_create(
             data=data, defaults=default_data
         )
