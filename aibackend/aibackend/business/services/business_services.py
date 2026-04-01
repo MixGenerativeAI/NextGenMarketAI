@@ -1,6 +1,6 @@
 """This module contains the BusinessServices class which is used to create new business finance log."""
 from decimal import Decimal
-from typing import TYPE_CHECKING, Any, List, Optional, Tuple
+from typing import TYPE_CHECKING, Any, Dict, List, Optional, Tuple, Union
 
 from aibackend.revenue.enums import TransactionType
 
@@ -33,6 +33,27 @@ class BusinessServices:
         self.business_address_service = BusinessAddressService()
         self.business_finance_log_service = BusinessFinanceLogService()
 
+    async def get_business_finance_log_instances(
+        self,
+        filters: Dict,
+        input_data: Union["RevenueInputType", "NetProfitInputType"],
+        only_fields: List[str] = ["amount"],
+    ):
+        only_fields.append("amount")
+        filters.update(
+            {
+                "created_at__range": [input_data.start_date, input_data.end_date],
+                "transaction_type": TransactionType.INCOME,
+            }
+        )
+        business_finance_log_instances = await (
+            await self.business_finance_log_service.get_all(
+                filters=filters,
+                only_fields=only_fields,
+            )
+        )
+        return business_finance_log_instances
+
     async def get_revenue_metrics(
         self, input_data: "RevenueInputType"
     ) -> "BusinessFinanceLog":
@@ -45,20 +66,15 @@ class BusinessServices:
         :param input_data: The input data for the revenue report.
         :return: A list of BusinessFinanceLog instances.
         """
-        only_fields: List = [
-            "amount",
-            "business_details__business_name",
-            "business_details__business_business_addresss__city",
-        ]
-        business_finance_log_instances = await (
-            await self.business_finance_log_service.get_all(
-                filters={
-                    "business_details__business_business_addresss__city": input_data.city,
-                    "created_at__range": [input_data.start_date, input_data.end_date],
-                    "transaction_type": TransactionType.INCOME,
-                },
-                only_fields=only_fields,
-            )
+        business_finance_log_instances = await self.get_business_finance_log_instances(
+            filters={
+                "business_details__business_business_addresss__city": input_data.city,
+            },
+            only_fields=[
+                "business_details__business_name",
+                "business_details__business_business_addresss__city",
+            ],
+            input_data=input_data,
         )
         return business_finance_log_instances
 
@@ -113,15 +129,9 @@ class BusinessServices:
         as the sum of the amounts of all BusinessFinanceLog instances for the given transaction type
         and date range.
         """
-        business_finance_log_instances = await (
-            await self.business_finance_log_service.get_all(
-                filters={
-                    "business_details__business_name": input_data.business_name,
-                    "created_at__range": [input_data.start_date, input_data.end_date],
-                    "transaction_type": transaction_type,
-                },
-                only_fields=["amount"],
-            )
+        business_finance_log_instances = await self.get_business_finance_log_instances(
+            filters={"business_details__business_name": input_data.business_name},
+            input_data=input_data,
         )
         return sum(amount for amount in business_finance_log_instances)
 
